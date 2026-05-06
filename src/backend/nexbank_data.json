@@ -1,0 +1,17 @@
+{
+  "employees": [
+    {"id":"EMP-006", "name":"Rajan Pillai"},
+    {"id":"EMP-005", "name":"Kavita Rao"},
+    {"id":"EMP-004", "name":"Suresh Mehta"},
+    {"id":"EMP-003", "name":"Pooja Nair"},
+    {"id":"EMP-002", "name":"Rohit Desai"},
+    {"id":"EMP-001", "name":"Anjali Kapoor"}
+  ],
+  "customers": [
+    {"acc_no":"NB-10042027", "balance":88200},
+    {"acc_no":"NB-10042026", "balance":450000},
+    {"acc_no":"NB-10042025", "balance":112300},
+    {"acc_no":"NB-10042028", "balance":22100},
+    {"acc_no":"NB-10042024", "balance":284750}
+  ]
+}

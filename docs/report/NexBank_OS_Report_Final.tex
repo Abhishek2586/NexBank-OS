@@ -1,0 +1,1173 @@
+% ============================================================
+% PART 1: PREAMBLE + TITLE PAGE
+% ============================================================
+\documentclass[a4paper,12pt]{report}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{tikz}
+\setlength{\headheight}{14pt}
+\addtolength{\topmargin}{-2pt}
+
+% --- Fix text wrapping in tables ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{W}{>{\raggedright\arraybackslash\small}X}
+
+% Allow monospace text to break at underscores and parens
+\makeatletter
+\renewcommand{\texttt}[1]{{\ttfamily\hyphenchar\font=`\-\sloppy #1}}
+\makeatother
+
+\lstdefinestyle{textstyle}{
+    basicstyle=\ttfamily\footnotesize,
+    frame=single,
+    numbers=none,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    backgroundcolor=\color{backcolour}
+}
+
+% --- Page Geometry ---
+\geometry{a4paper, margin=1in, top=1.2in, bottom=1.2in}
+
+% --- Colors ---
+\definecolor{codeblue}{RGB}{0,102,204}
+\definecolor{codegray}{RGB}{128,128,128}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codepurple}{RGB}{128,0,128}
+\definecolor{backcolour}{RGB}{245,245,245}
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{vitblue}{RGB}{0,51,153}
+
+% --- Code Listing Style ---
+\lstdefinestyle{cppstyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{codeblue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    language=C++,
+    frame=single,
+    rulecolor=\color{codegray}
+}
+\lstset{style=cppstyle}
+
+% --- Header/Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small NexBank}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- Chapter Title Format ---
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{12pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+% --- Hyperlinks ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    urlcolor=codeblue,
+    citecolor=darkblue,
+    breaklinks=true
+}
+
+% Allow URLs to break at any character
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds}
+\makeatother
+
+% --- Line Spacing ---
+\onehalfspacing
+
+% ============================================================
+% DOCUMENT START
+% ============================================================
+\begin{document}
+\sloppy
+% --- Title Page ---
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    {\Large\textbf{VISHWAKARMA INSTITUTE OF TECHNOLOGY, PUNE}}\\[0.3cm]
+    {\large Department of Computer Science and Engineering}\\[0.1cm]
+    {\large (Artificial Intelligence and Machine Learning)}\\[1.5cm]
+
+    \rule{\textwidth}{1.5pt}\\[0.5cm]
+    {\Huge\textbf{NexBank --- Employee Banking Portal}}\\[0.3cm]
+    {\Large\textit{A Full-Stack Banking System Demonstrating\\Operating System Concepts}}\\[0.5cm]
+    \rule{\textwidth}{1.5pt}\\[1.5cm]
+
+    {\large\textbf{Course Project Report}}\\[0.3cm]
+    {\normalsize Submitted in partial fulfillment of the requirements for the}\\[0.1cm]
+    {\large\textbf{Operating Systems Course}}\\[1.5cm]
+
+    \begin{minipage}[t]{0.45\textwidth}
+        \raggedright
+        {\textbf{Submitted By:}}\\[0.3cm]
+        Abhishek Bhangdiya (Roll No: 54)\\
+        Sanskar Bhandari (Roll No: 53)\\
+        Snehal Bandgar (Roll No: 40)\\
+        Pranav Bhandare (Roll No: 52)\\
+        Krushnamegh Chakke (Roll No: 70)\\
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \raggedleft
+        {\textbf{Under the Guidance of:}}\\[0.3cm]
+        Prof. Dr. Amruta Amune\\[0.5cm]
+        {\textbf{Academic Year:}}\\[0.1cm]
+        2025--2026\\
+    \end{minipage}
+
+    \vfill
+    {\large April 2026}
+\end{titlepage}
+% ============================================================
+% PART 2: TABLE OF CONTENTS + INTRODUCTION
+% ============================================================
+
+% --- Table of Contents ---
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+
+% ============================================================
+% CHAPTER 1: INTRODUCTION
+% ============================================================
+\chapter{Introduction}
+
+\section{Overview of the System}
+
+\textbf{NexBank --- Employee / Internal Banking Portal} is a full-stack banking application that demonstrates \textbf{13 core Operating System concepts} through a real-world enterprise banking system. The project is designed to bridge the gap between theoretical Operating System concepts taught in the classroom and their practical application in building concurrent, safe, and performant software systems.
+
+The system is built using a client-server architecture where a \textbf{C++ POSIX backend} communicates with a premium \textbf{HTML/CSS/JS frontend} via TCP sockets. The backend leverages real POSIX system calls --- \texttt{pthread\_create()}, \texttt{pthread\_mutex\_lock()}, \texttt{sem\_wait()}, \texttt{pipe()}, \texttt{socket()}, \texttt{bind()}, \texttt{listen()}, and \texttt{accept()} --- to implement operating system concepts in a practical banking context.
+
+\section{System Components}
+
+The NexBank system consists of two major components:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{C++ POSIX Backend:} A multi-threaded TCP server implementing threads, mutexes, semaphores, Banker's Algorithm, priority scheduling, memory pools, pipes, and TCP sockets across 13 source files comprising approximately 1800 lines of C++ code.
+
+    \item \textbf{Premium HTML/CSS/JS Frontend:} An 8-page Single Page Application (SPA) providing a banking interface consisting of Login, Dashboard, Customer Accounts, Transactions, Approvals, Employee Management, Attendance, and Payroll modules.
+\end{enumerate}
+
+\section{Project Structure}
+
+The project follows a clean separation of concerns with the following directory layout:
+
+\begin{verbatim}
+NexBank_Complete/
++-- frontend/
+|   +-- index.html            ← 8-page SPA
++-- backend/
+|   +-- main.cpp              ← Entry point
+|   +-- memory_pool.h         ← Slab Allocator
+|   +-- audit_logger.h/.cpp   ← IPC via Pipe
+|   +-- employee.h/.cpp       ← Auth, Sessions (Mutex)
+|   +-- customer.h/.cpp       ← Transfers (Mutex+Sem+Banker's)
+|   +-- attendance.h/.cpp     ← Attendance (Mutex)
+|   +-- payroll.h/.cpp        ← Payroll (Thread-safe)
+|   +-- approval.h/.cpp       ← Priority Scheduling + Cond Var
+|   +-- emp_server.h/.cpp     ← TCP Socket Server
+|   +-- database.h/.cpp       ← File I/O (JSON)
+|   +-- Makefile              ← Build configuration
+|   +-- nexbank_data.json     ← Persistent data store
++-- README.md
+\end{verbatim}
+
+\section{Why This Qualifies as an OS Project}
+
+This project uses \textbf{real POSIX system calls} --- not simulations. Every OS concept is implemented using actual operating system APIs. The C++ backend runs as a real multi-threaded TCP server handling concurrent requests with proper synchronization. The project covers all 6 units of the Operating Systems syllabus and integrates 13 distinct OS concepts into a cohesive, working application.
+% ============================================================
+% PART 3: OBJECTIVES
+% ============================================================
+
+\chapter{Objectives}
+
+\section{Main Objectives}
+
+The primary objectives of the NexBank project are:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Demonstrate Process Management:} Implement a multi-threaded TCP server using POSIX threads (\texttt{pthread\_create}, \texttt{pthread\_detach}, \texttt{pthread\_join}) following the thread-per-client architecture model.
+
+    \item \textbf{Implement Thread Synchronization:} Use mutex locks (\texttt{pthread\_mutex\_t}) at multiple granularity levels --- map-level, per-object, and module-level --- to protect shared data structures from race conditions.
+
+    \item \textbf{Apply Counting Semaphores:} Throttle concurrent resource access using POSIX semaphores (\texttt{sem\_t}) to limit simultaneous fund transfers (max 5) and approval processing (max 3).
+
+    \item \textbf{Implement Deadlock Prevention:} Eliminate circular wait conditions through ordered mutex acquisition during fund transfers involving two accounts.
+
+    \item \textbf{Apply Banker's Algorithm:} Perform safe-state verification before committing fund transfers to ensure system-wide resource safety.
+
+    \item \textbf{Demonstrate Priority Scheduling:} Implement a priority-based approval queue using \texttt{std::priority\_queue} (min-heap) with condition variables for efficient thread signaling.
+
+    \item \textbf{Build a Custom Memory Manager:} Implement a slab allocator with a 128KB fixed memory pool using placement \texttt{new} for efficient object allocation.
+
+    \item \textbf{Implement Inter-Process Communication:} Use POSIX pipes for asynchronous audit logging (producer-consumer pattern) and TCP sockets for frontend-backend communication.
+
+    \item \textbf{Demonstrate File I/O:} Persist application data using structured JSON file operations via \texttt{ifstream} and \texttt{ofstream}.
+\end{enumerate}
+
+\section{Key Functionalities}
+
+\begin{table}[H]
+\centering
+\caption{Key Functionalities of NexBank}
+\begin{tabularx}{\textwidth}{|L{3.2cm}|X|}
+\hline
+\textbf{Module} & \textbf{Functionality} \\
+\hline
+Login & Employee authentication with mutex-protected session creation \\
+\hline
+Dashboard & Real-time KPIs, OS concept status indicators, branch activity \\
+\hline
+Customer Accounts & Account creation (memory pool), search, freeze/unfreeze \\
+\hline
+Transactions & Fund transfers with 5-concept OS pipeline \\
+\hline
+Approvals & Priority-sorted request queue with condition variable signaling \\
+\hline
+Employee Mgmt & Staff directory with role-based access and per-object mutexes \\
+\hline
+Attendance & Thread-safe attendance marking with audit logging \\
+\hline
+Payroll & Batch salary processing with thread ID logging \\
+\hline
+Reports & Audit trail (pipe IPC output), daily summary, branch P\&L \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{OS Concepts Covered}
+
+The project integrates 13 Operating System concepts spanning all 6 units of the syllabus:
+
+\begin{table}[H]
+\centering
+\caption{Summary of OS Concepts Implemented}
+\begin{tabularx}{\textwidth}{|c|X|c|}
+\hline
+\textbf{\#} & \textbf{OS Concept} & \textbf{Syllabus Unit} \\
+\hline
+1 & POSIX Threads & Unit 2 \\
+2 & Mutex Locks (Mutual Exclusion) & Unit 2 \\
+3 & Counting Semaphores & Unit 2 \\
+4 & Condition Variables & Unit 2 \\
+5 & Producer-Consumer (Pipe) & Unit 2 \\
+6 & Priority Scheduling & Unit 3 \\
+7 & Deadlock Prevention (Ordered Locking) & Unit 4 \\
+8 & Banker's Algorithm (Safe State) & Unit 4 \\
+9 & Memory Pool (Slab Allocator) & Unit 5 \\
+10 & IPC --- TCP Sockets & Unit 6 \\
+11 & IPC --- POSIX Pipes & Unit 6 \\
+12 & File I/O (JSON Persistence) & Unit 6 \\
+13 & System Calls & Unit 1 \\
+\hline
+\end{tabularx}
+\end{table}
+% ============================================================
+% PART 4: SYSTEM ARCHITECTURE
+% ============================================================
+
+\chapter{System Architecture}
+
+\section{Architecture Overview}
+
+The NexBank system follows a \textbf{client-server architecture} with a clear separation between the presentation layer (frontend) and the business logic layer (backend). The architecture is organized into four tiers:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Frontend Layer} --- HTML/CSS/JS Single Page Application (8 pages)
+    \item \textbf{TCP Socket Server Layer} --- Connection handling and request routing
+    \item \textbf{Core Business Modules} --- Employee, Customer, Attendance, Payroll, Approval
+    \item \textbf{OS Infrastructure Layer} --- Memory Pool, Audit Logger (Pipe), Database (File I/O)
+\end{enumerate}
+
+\section{Architecture Diagram}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/3.2 Architecture Diagram.png}
+\caption{NexBank System Architecture}
+\end{figure}
+
+\section{Data Flow --- Fund Transfer Operation}
+
+The fund transfer is the most OS-intensive operation, invoking 5 distinct OS concepts in sequence. The data flow is illustrated below:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../assets/3.3 Data Flow Fund Transfer Operation.png}
+\caption{Data Flow During a Fund Transfer Operation}
+\end{figure}
+
+\section{Functionality Mapped with OS Concepts}
+
+Table~\ref{tab:os-mapping} provides a comprehensive mapping of each system functionality to the corresponding Operating System concepts used in its implementation.
+
+\footnotesize
+\begin{longtable}{|L{1.8cm}|L{2.2cm}|L{3.5cm}|L{5.5cm}|}
+\caption{Functionality to OS Concept Mapping} \label{tab:os-mapping} \\
+\hline
+\textbf{Module} & \textbf{OS Concept} & \textbf{Key APIs} & \textbf{Banking Use Case} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Module} & \textbf{OS Concept} & \textbf{Key APIs} & \textbf{Banking Use Case} \\
+\hline
+\endhead
+TCP Server & POSIX Threads & \texttt{pthread\_create()}, \texttt{pthread\_detach()} & One thread per client connection \\
+\hline
+Emp. Auth & Mutex Locks & \texttt{pthread\_mutex\_lock()}, \texttt{unlock()} & Per-employee mutex for credential verification \\
+\hline
+Fund Transfer & Semaphores & \texttt{sem\_wait()}, \texttt{sem\_post()} & Max 5 concurrent transfers \\
+\hline
+Fund Transfer & Banker's Algo. & \texttt{isSafeState()} & Safe-state check before transfer \\
+\hline
+Fund Transfer & Deadlock Prev. & Ordered mutex acquisition & Lock lower account first \\
+\hline
+Approvals & Priority Sched. & \texttt{std::priority\_queue} & Manager requests before Teller \\
+\hline
+Approvals & Cond. Variables & \texttt{pthread\_cond\_wait()}, \texttt{signal()} & Worker sleeps until new requests \\
+\hline
+Acct. Creation & Memory Pool & \texttt{pool.allocate<T>()} & 128KB slab allocator \\
+\hline
+Audit Log & Pipe IPC & \texttt{pipe()}, \texttt{write()}, \texttt{read()} & Async audit logging \\
+\hline
+Frontend & Socket IPC & \texttt{socket()}, \texttt{bind()}, \texttt{accept()} & TCP on port 8080 \\
+\hline
+Data Persist. & File I/O & \texttt{ifstream}, \texttt{ofstream} & JSON data storage \\
+\hline
+\end{longtable}
+\normalsize
+
+\section{Syllabus Mapping (Units 1--6)}
+
+\begin{longtable}{|L{1.5cm}|L{3.5cm}|L{8.5cm}|}
+\caption{Syllabus Unit to Project Implementation Mapping} \label{tab:syllabus} \\
+\hline
+\textbf{Unit} & \textbf{Topic} & \textbf{Project Implementation} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Unit} & \textbf{Topic} & \textbf{Project Implementation} \\
+\hline
+\endhead
+Unit 1 & System Calls & \texttt{socket()}, \texttt{bind()}, \texttt{pipe()}, \texttt{read()}, \texttt{write()}, \texttt{close()}, \texttt{signal()} used throughout \\
+\hline
+Unit 1 & Types of OS & Time-sharing model: TCP server handles multiple clients concurrently via threads \\
+\hline
+Unit 2 & Processes, Threads & \texttt{pthread\_create()} per client, Session struct as lightweight PCB \\
+\hline
+Unit 2 & Synchronization & Per-employee, per-account, per-module mutexes protecting critical sections \\
+\hline
+Unit 2 & Semaphores & \texttt{sem\_t} limiting concurrent transfers (5) and approvals (3) \\
+\hline
+Unit 2 & Producer-Consumer & Pipe-based pattern: worker threads produce audit logs, reader thread consumes \\
+\hline
+Unit 3 & CPU Scheduling & Priority Queue with min-heap; Manager (Priority 1) before Teller (Priority 3) \\
+\hline
+Unit 4 & Deadlock Prevention & Ordered locking eliminates circular wait condition \\
+\hline
+Unit 4 & Banker's Algorithm & \texttt{isSafeState()} verifies available resources before committing transfer \\
+\hline
+Unit 5 & Memory Management & 128KB slab allocator with block tracking, placement new \\
+\hline
+Unit 6 & I/O Management & TCP Socket server with \texttt{SO\_REUSEADDR}, non-blocking accept loop \\
+\hline
+Unit 6 & File Systems & \texttt{database.cpp} implements load/save with structured JSON storage \\
+\hline
+\end{longtable}
+% ============================================================
+% PART 5: IMPLEMENTATION TECHNOLOGY
+% ============================================================
+
+\chapter{Implementation Technology}
+
+\section{Programming Languages}
+
+\begin{table}[H]
+\centering
+\caption{Programming Languages Used}
+\small
+\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.5cm}|X|}
+\hline
+\textbf{Language} & \textbf{Component} & \textbf{Purpose} \\
+\hline
+C++ (C++17) & Backend Server & Core business logic, OS concept implementations, TCP server, data structures \\
+\hline
+HTML5 & Frontend Structure & Page layouts, forms, tables, modals for all 8 banking pages \\
+\hline
+CSS3 & Frontend Styling & Premium dark theme (Aureum Elite), glassmorphism, animations, responsive design \\
+\hline
+JavaScript (ES6+) & Frontend Logic & API communication layer, DOM manipulation, data rendering, offline fallback \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{POSIX APIs and System Calls}
+
+The backend relies exclusively on POSIX-compliant system calls and threading APIs:
+
+\begin{table}[H]
+\centering
+\caption{POSIX APIs Used in the Project}
+\small
+\begin{tabularx}{\textwidth}{|L{2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{API Category} & \textbf{Functions} & \textbf{Usage} \\
+\hline
+Threading & {\footnotesize\texttt{pthread\_create()}, \texttt{pthread\_detach()}, \texttt{pthread\_join()}, \texttt{pthread\_self()}} & Thread creation, lifecycle management, identification \\
+\hline
+Mutex & {\footnotesize\texttt{pthread\_mutex\_init()}, \texttt{pthread\_mutex\_lock()}, \texttt{pthread\_mutex\_unlock()}} & Critical section protection at 3 granularity levels \\
+\hline
+Cond. Var. & {\footnotesize\texttt{pthread\_cond\_init()}, \texttt{pthread\_cond\_wait()}, \texttt{pthread\_cond\_signal()}} & Thread signaling in approval queue \\
+\hline
+Semaphores & {\footnotesize\texttt{sem\_init()}, \texttt{sem\_wait()}, \texttt{sem\_post()}, \texttt{sem\_destroy()}} & Counting-based concurrency control \\
+\hline
+Pipes & {\footnotesize\texttt{pipe()}, \texttt{read()}, \texttt{write()}} & Unidirectional IPC for audit logging \\
+\hline
+Sockets & {\footnotesize\texttt{socket()}, \texttt{bind()}, \texttt{listen()}, \texttt{accept()}, \texttt{setsockopt()}} & TCP server for frontend communication \\
+\hline
+Signals & {\footnotesize\texttt{signal()}} & Graceful shutdown handling \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Standard Library Components}
+
+\begin{table}[H]
+\centering
+\caption{C++ Standard Library Components}
+\small
+\begin{tabularx}{\textwidth}{|L{4cm}|X|}
+\hline
+\textbf{Component} & \textbf{Usage} \\
+\hline
+\texttt{std::map} & Key-value storage for employees, accounts, payroll records \\
+\hline
+\texttt{std::vector} & Dynamic arrays for attendance records, account lists \\
+\hline
+\texttt{std::priority\_queue} & Min-heap for priority-based approval scheduling \\
+\hline
+\texttt{std::string} & String handling for IDs, names, JSON serialization \\
+\hline
+\texttt{std::ifstream / std::ofstream} & File I/O for JSON persistence \\
+\hline
+\texttt{placement new} & Object construction within pre-allocated memory pool \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Build Tools and Environment}
+
+\begin{itemize}
+    \item \textbf{Compiler:} g++ 11+ with C++17 standard (\texttt{-std=c++17})
+    \item \textbf{Build System:} GNU Make with custom Makefile
+    \item \textbf{Linker Flags:} \texttt{-lpthread} for POSIX thread support
+    \item \textbf{Platform:} Linux / macOS (POSIX-compliant operating systems)
+    \item \textbf{Frontend Server:} Python HTTP server (\texttt{python3 -m http.server 3000}) or direct file opening
+    \item \textbf{Browser:} Chrome, Firefox, or Edge for frontend rendering
+    \item \textbf{External Libraries:} None --- the project uses only standard POSIX and STL
+\end{itemize}
+
+\section{Source Code Statistics}
+
+\begin{table}[H]
+\centering
+\caption{Source Code File Statistics}
+\small
+\begin{tabularx}{\textwidth}{|L{4cm}|c|X|}
+\hline
+\textbf{File} & \textbf{Lines} & \textbf{Primary OS Concept} \\
+\hline
+\texttt{main.cpp} & 92 & System Calls, Module Initialization \\
+\texttt{memory\_pool.h} & 82 & Slab Allocator (Memory Management) \\
+\texttt{audit\_logger.h/.cpp} & 93 & Pipe IPC, Producer-Consumer \\
+\texttt{employee.h/.cpp} & 190 & Mutex Locks, Memory Pool \\
+\texttt{customer.h/.cpp} & 304 & Semaphore, Banker's, Deadlock Prev., Mutex \\
+\texttt{attendance.h/.cpp} & 85 & Mutex Locks \\
+\texttt{payroll.h/.cpp} & 95 & Mutex, Thread ID Logging \\
+\texttt{approval.h/.cpp} & 189 & Priority Queue, Condition Variable, Semaphore \\
+\texttt{emp\_server.h/.cpp} & 395 & TCP Socket IPC, Thread-per-client \\
+\texttt{database.h/.cpp} & 75 & File I/O (JSON) \\
+\texttt{frontend/index.html} & 1830 & SPA (8 Pages) \\
+\hline
+\textbf{Total (Backend)} & \textbf{$\sim$1800} & \textbf{13 OS Concepts} \\
+\hline
+\end{tabularx}
+\end{table}
+% ============================================================
+% PART 6: DETAILED IMPLEMENTATION --- PROCESS MGMT + SYNC
+% ============================================================
+
+\chapter{Detailed Implementation of OS Concepts}
+
+This chapter provides an in-depth technical explanation of how each Operating System concept is implemented in the NexBank project, along with relevant code snippets and analysis.
+
+\section{Process Management --- POSIX Threads}
+
+\subsection{Theory}
+A \textbf{thread} is a lightweight unit of execution within a process. Unlike processes, threads share the same memory space (code, data, heap) but each has its own stack, registers, and program counter. POSIX Threads (pthreads) is the standard threading API on Unix/Linux systems.
+
+\subsection{Implementation: Thread-Per-Client Model}
+The TCP server uses the thread-per-client architecture. For every new frontend connection, a new POSIX thread is spawned:
+
+\begin{lstlisting}[caption={Thread-Per-Client Model --- emp\_server.cpp}]
+void EmpServer::acceptLoop() {
+    while (running_) {
+        int client_fd = accept(server_fd_,
+            (struct sockaddr*)&addr, &addrlen);
+        if (client_fd < 0) continue;
+
+        // OS: Create a new thread for each client
+        pthread_t tid;
+        int* fd_ptr = new int(client_fd);
+        pthread_create(&tid, nullptr,
+            handleClientStatic, fd_ptr);
+        pthread_detach(tid); // Auto-cleanup on exit
+    }
+}
+\end{lstlisting}
+
+\subsection{Thread Types in NexBank}
+
+\begin{table}[H]
+\centering
+\caption{Thread Types and Their Lifecycles}
+\small
+\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.2cm}|L{2.5cm}|X|}
+\hline
+\textbf{Thread Type} & \textbf{Source File} & \textbf{Lifecycle} & \textbf{Purpose} \\
+\hline
+Client Handler & emp\_server.cpp & Short-lived & Handle one API request \\
+\hline
+Approval Worker & approval.cpp & Long-lived & Process approval queue \\
+\hline
+Audit Reader & audit\_logger.cpp & Long-lived & Consume pipe messages \\
+\hline
+Main Thread & main.cpp & Entire lifetime & Initialize \& manage \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Thread Synchronization --- Mutex Locks}
+
+\subsection{Theory}
+A \textbf{mutex} (mutual exclusion) ensures that only one thread can access a critical section at a time. Race conditions occur when multiple threads read and write shared data concurrently without proper synchronization.
+
+\subsection{Three Levels of Mutex Locking}
+
+\subsubsection{Level 1: Map-Level Mutex (Coarse-Grained)}
+\begin{lstlisting}[caption={Map-Level Mutex --- customer.cpp}]
+pthread_mutex_t map_mutex_;
+
+Account* CustomerStore::findAccount(const string& acc_no) {
+    pthread_mutex_lock(&map_mutex_);    // Lock map
+    auto it = accounts_.find(acc_no);
+    Account* result = (it != accounts_.end())
+        ? it->second : nullptr;
+    pthread_mutex_unlock(&map_mutex_);  // Unlock map
+    return result;
+}
+\end{lstlisting}
+
+\subsubsection{Level 2: Per-Object Mutex (Fine-Grained)}
+\begin{lstlisting}[caption={Per-Object Mutex --- employee.h / customer.h}]
+struct Employee {
+    string id, name, password;
+    pthread_mutex_t mtx;  // Per-employee mutex
+};
+
+struct Account {
+    string acc_no;
+    double balance;
+    pthread_mutex_t mtx;  // Per-account mutex
+};
+\end{lstlisting}
+
+\subsubsection{Level 3: Module-Level Mutex}
+\begin{lstlisting}[caption={Module-Level Mutex --- attendance.cpp}]
+// Protects the records vector
+pthread_mutex_lock(&mutex_);
+records_.push_back(rec);  // Critical section
+pthread_mutex_unlock(&mutex_);
+\end{lstlisting}
+
+\section{Counting Semaphores}
+
+\subsection{Theory}
+Unlike a mutex (binary: locked/unlocked), a \textbf{semaphore} allows up to $N$ threads to enter a section concurrently. It maintains a counter that is decremented on \texttt{sem\_wait()} and incremented on \texttt{sem\_post()}.
+
+\subsection{Implementation}
+\begin{lstlisting}[caption={Counting Semaphore --- customer.cpp}]
+// Initialize: max 5 concurrent transfers
+sem_init(&transfer_sem_, 0, 5);
+
+// Usage in transfer():
+sem_wait(&transfer_sem_);  // Decrement; block if 0
+// ... perform transfer ...
+sem_post(&transfer_sem_);  // Increment; unblock waiting
+
+// Cleanup
+sem_destroy(&transfer_sem_);
+\end{lstlisting}
+
+Two semaphores are used: \texttt{transfer\_sem\_} (value 5) in \texttt{customer.cpp} for fund transfers, and \texttt{process\_sem\_} (value 3) in \texttt{approval.cpp} for approval processing.
+
+\section{Condition Variables}
+
+\subsection{Theory}
+A \textbf{condition variable} allows one thread to signal another that a condition has changed, avoiding busy-waiting. It is always used in conjunction with a mutex.
+
+\subsection{Implementation}
+\begin{lstlisting}[caption={Condition Variable --- approval.cpp}]
+// PRODUCER: enqueue new approval request
+void ApprovalQueue::enqueue(const ApprovalRequest& req) {
+    pthread_mutex_lock(&mtx_);
+    pq_.push(req);
+    pthread_cond_signal(&cond_);  // Wake worker!
+    pthread_mutex_unlock(&mtx_);
+}
+
+// CONSUMER: worker thread waits for signal
+void ApprovalQueue::workerLoop() {
+    while (running_) {
+        pthread_mutex_lock(&mtx_);
+        while (pq_.empty() && running_)
+            pthread_cond_wait(&cond_, &mtx_); // Sleep
+        // ... process highest-priority request ...
+    }
+}
+\end{lstlisting}
+
+The \texttt{while} loop around \texttt{pthread\_cond\_wait()} guards against \textbf{spurious wakeups} --- a standard OS best practice.
+% ============================================================
+% PART 7: DEADLOCKS + BANKER'S ALGORITHM
+% ============================================================
+
+\section{Deadlock Prevention}
+
+\subsection{Theory}
+A \textbf{deadlock} occurs when two or more threads are blocked forever, each waiting for a resource held by another. Four conditions must hold simultaneously (Coffman conditions):
+\begin{enumerate}
+    \item \textbf{Mutual Exclusion} --- Resources cannot be shared
+    \item \textbf{Hold and Wait} --- Thread holds one resource while waiting for another
+    \item \textbf{No Preemption} --- Resources cannot be forcibly taken
+    \item \textbf{Circular Wait} --- Thread A waits for B, B waits for A
+\end{enumerate}
+
+\subsection{The Deadlock Scenario}
+During a fund transfer, two accounts must be locked simultaneously:
+
+\begin{verbatim}
+WITHOUT Deadlock Prevention:
+
+Thread 1: transfer(NB-10042024 -> NB-10042025)
+  Lock NB-10042024   ... Waiting for NB-10042025 (BLOCKED)
+
+Thread 2: transfer(NB-10042025 -> NB-10042024)
+  Lock NB-10042025   ... Waiting for NB-10042024 (BLOCKED)
+
+DEADLOCK! Both threads hold one lock and wait for the other.
+\end{verbatim}
+
+\subsection{Solution: Ordered Locking}
+NexBank eliminates circular wait by always locking the account with the \textbf{lower account number first}:
+
+\begin{lstlisting}[caption={Deadlock Prevention via Ordered Locking --- customer.cpp}]
+// Always lock lower account number first
+Account* first  = (from < to) ? src : dst;
+Account* second = (from < to) ? dst : src;
+
+pthread_mutex_lock(&first->mtx);   // Lower ID first
+pthread_mutex_lock(&second->mtx);  // Higher ID second
+
+// Critical section: modify balances
+src->balance -= amount;
+dst->balance += amount;
+
+pthread_mutex_unlock(&second->mtx);
+pthread_mutex_unlock(&first->mtx);
+\end{lstlisting}
+
+This guarantees that regardless of transfer direction, the locking order is always consistent, eliminating the circular wait condition.
+
+\section{Banker's Algorithm --- Safe State Verification}
+
+\subsection{Theory}
+The \textbf{Banker's Algorithm} is a deadlock avoidance algorithm that checks whether granting a resource request would leave the system in a \textbf{safe state}. A state is safe if there exists a sequence in which all processes can complete their execution.
+
+\subsection{Implementation}
+Before every fund transfer, the system verifies that the transfer would not leave any account unable to meet its minimum balance requirements:
+
+\begin{lstlisting}[caption={Banker's Algorithm --- customer.cpp}]
+bool CustomerStore::isSafeState(const string& from_acc,
+                                 double amount) {
+    pthread_mutex_lock(&banker_mutex_);
+
+    // Simulate post-transfer state
+    double available = getTotalLiquidity()
+                     - getTotalAllocated();
+    double post_balance = findAccount(from_acc)->balance
+                        - amount;
+
+    // Check: would source fall below minimum?
+    if (post_balance < MIN_BALANCE) {
+        pthread_mutex_unlock(&banker_mutex_);
+        return false;  // UNSAFE
+    }
+
+    // Check: can all accounts meet requirements?
+    auto allAccounts = getAllAccounts();
+    double work = available - amount;
+    vector<bool> finish(allAccounts.size(), false);
+
+    bool progress = true;
+    while (progress) {
+        progress = false;
+        for (size_t i = 0; i < allAccounts.size(); ++i) {
+            if (!finish[i]) {
+                double need = allocated_[
+                    allAccounts[i]->acc_no];
+                if (need <= work) {
+                    work += allAccounts[i]->balance;
+                    finish[i] = true;
+                    progress = true;
+                }
+            }
+        }
+    }
+
+    for (bool f : finish) if (!f) safe = false;
+    pthread_mutex_unlock(&banker_mutex_);
+    return safe;
+}
+\end{lstlisting}
+
+\subsection{Example Scenario}
+Consider Account NB-10042024 with a balance of Rs.~2,84,750. If a transfer of Rs.~2,80,000 is requested, the Banker's Algorithm checks: the remaining balance (Rs.~4,750) is below the minimum threshold. It also verifies whether all other accounts can still function with the reduced system liquidity. If any account would be left in an unsafe state, the transfer is \textbf{rejected}.
+
+\section{Priority Scheduling}
+
+\subsection{Theory}
+\textbf{Priority scheduling} assigns a priority to each process/request and processes higher-priority items first. NexBank implements this using a min-heap based priority queue.
+
+\subsection{Implementation}
+\begin{lstlisting}[caption={Priority Scheduling --- approval.cpp}]
+struct ApprovalCmp {
+    bool operator()(const ApprovalRequest& a,
+                    const ApprovalRequest& b) {
+        return a.priority > b.priority;
+        // min-heap: lower number = higher priority
+    }
+};
+
+// Priority 1 = Manager (Home Loan, RTGS)
+// Priority 2 = Senior Teller
+// Priority 3 = Teller (FD Closure, New Account)
+\end{lstlisting}
+
+The worker thread always dequeues and processes the highest-priority (lowest number) request first, ensuring that critical banking operations receive preferential treatment.
+% ============================================================
+% PART 8: MEMORY MANAGEMENT + IPC
+% ============================================================
+
+\section{Memory Management --- Slab Allocator}
+
+\subsection{Theory}
+Operating systems manage memory using techniques like \textbf{paging}, \textbf{segmentation}, and \textbf{slab allocation}. The Linux kernel uses slab allocation (via \texttt{kmem\_cache}) to efficiently allocate frequently-used objects like \texttt{task\_struct}. NexBank implements a custom slab allocator that mirrors this approach.
+
+\subsection{Implementation}
+\begin{lstlisting}[caption={Memory Pool (Slab Allocator) --- memory\_pool.h}]
+class MemoryPool {
+public:
+    MemoryPool(size_t size = 131072) // 128KB
+        : size_(size), offset_(0) {
+        pool_ = new char[size_]; // Fixed memory slab
+        pthread_mutex_init(&mtx_, nullptr);
+    }
+
+    template<typename T>
+    T* allocate() {
+        pthread_mutex_lock(&mtx_); // Thread-safe
+        size_t aligned = (sizeof(T) + 7) & ~7; // 8-byte
+        if (offset_ + aligned > size_) {
+            pthread_mutex_unlock(&mtx_);
+            throw runtime_error("Pool exhausted");
+        }
+        void* ptr = pool_ + offset_;
+        offset_ += aligned;
+        block_count_++;
+        pthread_mutex_unlock(&mtx_);
+        return new(ptr) T(); // Placement new
+    }
+
+    double usagePercent() const {
+        return (double)offset_ / size_ * 100.0;
+    }
+
+private:
+    char* pool_;           // Raw memory slab
+    size_t size_, offset_; // Total size & cursor
+    int block_count_ = 0;  // Allocated blocks
+    pthread_mutex_t mtx_;  // Thread-safe access
+};
+\end{lstlisting}
+
+\subsection{Memory Layout}
+\begin{verbatim}
+Memory Pool Layout (128KB = 131072 bytes):
+
+|--Emp001--|--Emp002--|--Emp003--|--Acc001--|--Free Space--|
+|  256 B   |  256 B   |  256 B   |  128 B   |             |
+                                              ^
+                                       offset_ = 896 B
+Usage: 0.7% (896 / 131072 bytes)
+Blocks allocated: 4
+\end{verbatim}
+
+Instead of calling \texttt{malloc()} for every Employee/Account object, all objects are placed into a pre-allocated contiguous memory block, reducing fragmentation and allocation overhead.
+
+\section{Inter-Process Communication --- Pipes}
+
+\subsection{Theory}
+A \textbf{pipe} is a unidirectional communication channel between threads or processes. It provides a file-descriptor-based interface with a read end (\texttt{fd[0]}) and a write end (\texttt{fd[1]}), backed by a kernel buffer.
+
+\subsection{Implementation: Audit Logger}
+\begin{lstlisting}[caption={Pipe-Based Audit Logger --- audit\_logger.cpp}]
+AuditLogger::AuditLogger() {
+    pipe(pipe_fd_); // fd[0]=read, fd[1]=write
+    // Dedicated reader thread
+    pthread_create(&reader_thread_, nullptr,
+        readerEntry, this);
+}
+
+// PRODUCER: called from any worker thread
+void AuditLogger::log(const string& category,
+                      const string& id,
+                      const string& detail) {
+    string msg = "[" + timestamp() + "] "
+        + category + " | " + id
+        + " | " + detail + "\n";
+    write(pipe_fd_[1], msg.c_str(), msg.size());
+}
+
+// CONSUMER: dedicated reader thread
+void AuditLogger::readerLoop() {
+    char buf[512];
+    while (true) {
+        ssize_t n = read(pipe_fd_[0], buf,
+            sizeof(buf) - 1); // Blocks until data
+        if (n <= 0) break;
+        buf[n] = '\0';
+        cout << "[AUDIT] " << buf;
+    }
+}
+\end{lstlisting}
+
+This implements the classic \textbf{producer-consumer pattern}: multiple worker threads produce log entries by writing to the pipe, while a single dedicated reader thread consumes and displays them.
+
+\section{Inter-Process Communication --- TCP Sockets}
+
+\subsection{Theory}
+\textbf{Sockets} provide bidirectional communication between processes, potentially across different machines. TCP sockets ensure reliable, ordered data delivery using the connection-oriented protocol.
+
+\subsection{Implementation}
+\begin{lstlisting}[caption={TCP Socket Server --- emp\_server.cpp}]
+void EmpServer::start() {
+    // Create TCP socket
+    server_fd_ = socket(AF_INET, SOCK_STREAM, 0);
+
+    int opt = 1;
+    setsockopt(server_fd_, SOL_SOCKET,
+        SO_REUSEADDR, &opt, sizeof(opt));
+
+    struct sockaddr_in addr;
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = INADDR_ANY;
+    addr.sin_port = htons(8080);
+
+    bind(server_fd_, (struct sockaddr*)&addr,
+        sizeof(addr));
+    listen(server_fd_, 10); // Queue up to 10
+
+    acceptLoop(); // pthread_create per client
+}
+\end{lstlisting}
+
+The socket server follows the standard sequence: \texttt{socket()} $\rightarrow$ \texttt{bind()} $\rightarrow$ \texttt{listen()} $\rightarrow$ \texttt{accept()} $\rightarrow$ \texttt{pthread\_create()}, creating a multi-threaded concurrent server.
+
+\section{File I/O --- JSON Database}
+
+\subsection{Implementation}
+\begin{lstlisting}[caption={JSON File I/O --- database.cpp}]
+bool Database::save() {
+    ofstream f(filename_);
+    if (!f.is_open()) return false;
+
+    // Hand-rolled JSON serialization
+    f << "{\n  \"employees\": [\n";
+    auto emps = empStore_->getAllEmployees();
+    for (size_t i = 0; i < emps.size(); ++i) {
+        f << "    {\"id\":\"" << emps[i]->id
+          << "\", \"name\":\"" << emps[i]->name
+          << "\"}\n";
+    }
+    f << "  ]\n}\n";
+    f.close();
+    return true;
+}
+\end{lstlisting}
+
+The Database module provides persistent storage using \texttt{ifstream} for loading and \texttt{ofstream} for saving structured JSON data to \texttt{nexbank\_data.json}.
+% ============================================================
+% PART 9: RESULTS AND OUTPUT
+% ============================================================
+
+\chapter{Results and Output}
+
+This chapter presents the output screens of the NexBank Employee Portal, demonstrating the working application powered by OS concepts.
+
+
+\section{Login Screen}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/01_login_page.png}
+\caption{NexBank Login Screen --- Dual-panel layout with glassmorphism form. Employee ID and password are sent to the C++ backend via TCP socket. Authentication involves mutex-protected employee lookup and session creation.}
+\end{figure}
+
+\textbf{OS Concepts Active:} POSIX Thread (new thread spawned per login request), Mutex Lock (employee map locked during lookup), Socket IPC (TCP communication on port 8080), Pipe IPC (audit log entry for login event).
+
+\section{Dashboard}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/02_dashboard.png}
+\caption{Dashboard --- Central command center showing KPIs (transaction volume, active customers, pending approvals, staff present), OS Concept status bar, and branch activity feed.}
+\end{figure}
+
+\textbf{OS Concepts Active:} The OS Concept Bar at the top displays live status of all OS modules --- Threads Active, Mutex Locks, Semaphores, Memory Pool, IPC Sockets, and Pipe Logger. Each data point requires mutex-protected reads from respective modules.
+
+\section{Customer Accounts}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/03_customers.png}
+\caption{Customer Accounts --- Filterable table with Account Number, Name, Type (Savings/Current/FD), Balance, KYC Status, and Status. New account creation triggers memory pool allocation and mutex-protected map insertion.}
+\end{figure}
+
+\textbf{OS Concepts Active:} Memory Pool (slab allocation for new Account objects), Mutex Lock (map-level and per-account mutexes), Pipe IPC (audit logging).
+
+\section{Transactions}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/04_transactions.png}
+\caption{Transaction Ledger --- All fund transfers with TXN ID, From/To accounts, Amount, Mode (IMPS/NEFT/RTGS/UPI), and Status. The ``+ Transfer'' button triggers the 5-concept OS pipeline.}
+\end{figure}
+
+\textbf{OS Concepts Active:} This page triggers the most complex OS pipeline in the project. A single fund transfer invokes: (1) Semaphore gate (max 5 concurrent), (2) Banker's Algorithm (safe-state check), (3) Deadlock Prevention (ordered locking), (4) Mutex Lock (per-account locks), (5) Pipe IPC (audit trail).
+
+\section{Approvals}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/05_approvals.png}
+\caption{Approval Queue --- Priority-sorted requests. Manager-level requests (Home Loan, RTGS Transfer) are processed before Teller-level requests (FD Closure). Stats show Pending, Approved, Rejected counts and average TAT.}
+\end{figure}
+
+\textbf{OS Concepts Active:} Priority Scheduling (min-heap priority queue), Condition Variable (worker thread sleeps until signaled), Semaphore (max 3 concurrent processing), Pipe IPC (approve/reject audit logging).
+
+\section{Employee Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/06_employees.png}
+\caption{Employee Management --- Staff directory with role-based color tags (Manager, Teller, IT, HR). Adding new employees triggers memory pool allocation and per-object mutex initialization.}
+\end{figure}
+
+\textbf{OS Concepts Active:} Memory Pool (slab allocation for Employee structs), Mutex Lock (map-level for directory, per-object for each employee), Thread ID (\texttt{pthread\_self()} logged per request).
+
+\section{Attendance}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/07_attendance.png}
+\caption{Attendance Management --- Summary stats (Present, Absent, On Leave, Attendance \%), daily records with color-coded status, and mark-attendance form. All operations are mutex-protected.}
+\end{figure}
+
+\textbf{OS Concepts Active:} Mutex Lock (module-level mutex protects the shared records vector during both read and write operations), Pipe IPC (attendance marking generates audit log entries).
+
+\section{Payroll}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/08_payroll.png}
+\caption{Payroll Engine --- Monthly salary table with Basic, HRA, DA, Deductions (PF + Tax), Net Pay, and Status (Paid/Pending). ``Process All'' button processes payments in a thread-safe manner with thread ID logging.}
+\end{figure}
+
+\textbf{OS Concepts Active:} Mutex Lock (protects payroll records during computation and batch processing), Thread ID (\texttt{pthread\_self()} logged to identify which thread processed each payroll action), Pipe IPC (audit logging for payroll events).
+
+\section{Branch Reports}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../assets/09_reports.png}
+\caption{Branch Reports --- Daily Summary, Branch P\&L, and Audit Trail report cards. Monthly Transaction Volume bar chart and Branch KPIs. The Audit Trail report contains all entries written through the pipe IPC mechanism.}
+\end{figure}
+
+\textbf{OS Concepts Active:} The Audit Trail report is a \textbf{direct output of the pipe-based IPC system}. Every action across the system --- login, transfer, approval, attendance --- flows through the \texttt{AuditLogger} pipe. The reader thread collects and timestamps each entry, creating a comprehensive, asynchronous, and thread-safe audit trail.
+% ============================================================
+% PART 10: CONCLUSION AND FUTURE SCOPE
+% ============================================================
+
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+
+The \textbf{NexBank Employee Portal} successfully demonstrates that Operating System concepts are not abstract textbook theory --- they are the \textbf{foundation of every real-world concurrent system}. Using real POSIX system calls and standard C++, we built a complete banking system that integrates 13 distinct OS concepts across all 6 syllabus units.
+
+\subsection{Key Achievements}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Process Management:} Implemented a multi-threaded TCP server using the thread-per-client model with \texttt{pthread\_create()}, demonstrating how operating systems handle concurrent users.
+
+    \item \textbf{Thread Synchronization:} Applied 12+ mutex instances across three granularity levels (map-level, per-object, and module-level), mirroring how real operating systems use fine-grained locking for performance.
+
+    \item \textbf{Concurrency Control:} Used counting semaphores to throttle concurrent fund transfers (max 5) and approval processing (max 3), preventing system overload.
+
+    \item \textbf{Deadlock Freedom:} Eliminated deadlock possibility during fund transfers through ordered mutex acquisition, breaking the circular wait condition.
+
+    \item \textbf{Resource Safety:} Implemented the Banker's Algorithm to verify safe states before committing transactions, ensuring system-wide resource safety.
+
+    \item \textbf{Efficient Scheduling:} Built a priority-based approval queue using min-heap scheduling with condition variable signaling, optimizing request processing order.
+
+    \item \textbf{Memory Efficiency:} Designed a 128KB slab allocator that reduces memory fragmentation and allocation overhead by pre-allocating a contiguous memory block.
+
+    \item \textbf{Asynchronous Communication:} Established two IPC channels --- TCP sockets for frontend-backend communication and POSIX pipes for asynchronous audit logging using the producer-consumer pattern.
+
+    \item \textbf{Data Persistence:} Implemented file I/O with JSON serialization for persistent storage of all banking data.
+\end{enumerate}
+
+\subsection{Key Takeaway}
+
+This project proves that OS concepts are the invisible infrastructure behind every concurrent application. Every time a bank processes a transfer, manages employee sessions, or logs an audit entry --- threads are created, mutexes are locked, semaphores are checked, and pipes deliver messages. Understanding these primitives is essential for building reliable, safe, and performant software systems.
+
+\section{Future Scope}
+
+The NexBank project can be extended in several directions:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Thread Pool Implementation:} Replace the thread-per-client model with a fixed-size thread pool to reduce thread creation overhead and improve scalability.
+
+    \item \textbf{Read-Write Locks:} Implement \texttt{pthread\_rwlock\_t} for data structures with high read-to-write ratios (e.g., employee directory), allowing concurrent reads while maintaining exclusive writes.
+
+    \item \textbf{Memory Pool Deallocation:} Add a free-list based deallocation mechanism to the slab allocator, enabling memory reuse when objects are deleted.
+
+    \item \textbf{Page Replacement Simulation:} Extend the memory pool to simulate page replacement algorithms (LRU, FIFO) when the pool approaches exhaustion.
+
+    \item \textbf{Multi-Process Architecture:} Use \texttt{fork()} to create child processes for different banking modules, demonstrating inter-process communication via shared memory and message queues.
+
+    \item \textbf{Disk Scheduling Simulation:} Implement disk scheduling algorithms (SCAN, C-SCAN, LOOK) for optimizing the order of database read/write operations.
+
+    \item \textbf{Virtual Memory Simulation:} Add a virtual address translation layer with page tables and TLB simulation to demonstrate virtual memory concepts.
+
+    \item \textbf{Real Database Integration:} Replace JSON file persistence with SQLite or PostgreSQL for production-grade data management.
+
+    \item \textbf{Authentication Enhancement:} Add session timeout, token-based authentication, and role-based access control (RBAC) for enhanced security.
+
+    \item \textbf{Distributed Architecture:} Extend the system to multiple server nodes with distributed locking and consensus protocols.
+\end{enumerate}
+% ============================================================
+% PART 11: REFERENCES + DOCUMENT END
+% ============================================================
+
+\chapter{References}
+
+\section{Books}
+
+\begin{enumerate}[label={[\arabic*]}]
+    \item Abraham Silberschatz, Peter Baer Galvin, Greg Gagne, \textit{Operating System Concepts}, 10th Edition, Wiley, 2018.
+
+    \item Andrew S. Tanenbaum, Herbert Bos, \textit{Modern Operating Systems}, 4th Edition, Pearson, 2015.
+
+    \item William Stallings, \textit{Operating Systems: Internals and Design Principles}, 9th Edition, Pearson, 2018.
+
+    \item W. Richard Stevens, Stephen A. Rago, \textit{Advanced Programming in the UNIX Environment}, 3rd Edition, Addison-Wesley, 2013.
+
+    \item David R. Butenhof, \textit{Programming with POSIX Threads}, Addison-Wesley, 1997.
+
+    \item Bjarne Stroustrup, \textit{The C++ Programming Language}, 4th Edition, Addison-Wesley, 2013.
+\end{enumerate}
+
+\section{Websites and Online Resources}
+
+\begin{enumerate}[label={[\arabic*]}, resume]
+    \item POSIX Threads Programming --- Lawrence Livermore National Laboratory,\\
+    \url{https://computing.llnl.gov/tutorials/pthreads/}
+
+    \item Linux man pages --- \texttt{pthread\_create(3)}, \texttt{pthread\_mutex\_lock(3)}, \texttt{sem\_wait(3)}, \texttt{pipe(2)}, \texttt{socket(2)},\\
+    \url{https://man7.org/linux/man-pages/}
+
+    \item Beej's Guide to Network Programming,\\
+    \url{https://beej.us/guide/bgnet/}
+
+    \item cppreference.com --- C++ Standard Library Reference,\\
+    \url{https://en.cppreference.com/}
+
+    \item GeeksforGeeks --- Operating System Tutorials,\\
+    \url{https://www.geeksforgeeks.org/operating-systems/}
+
+    \item Banker's Algorithm --- Wikipedia,\\
+    \url{https://en.wikipedia.org/wiki/Banker\%27s_algorithm}
+
+    \item Slab Allocation --- Understanding the Linux Kernel,\\
+    \url{https://www.kernel.org/doc/html/latest/core-api/memory-allocation.html}
+\end{enumerate}
+
+% ============================================================
+% END OF DOCUMENT
+% ============================================================
+
+\end{document}

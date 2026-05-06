@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexBank Employee Portal — Operating Systems: Complete Technical Walkthrough</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --surface2: #1a2236;
+      --border: #1e2a42;
+      --gold: #c9a84c;
+      --gold-dim: #a08535;
+      --text: #e1e7e8;
+      --text-dim: #9ca3af;
+      --accent-blue: #3b82f6;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --accent-purple: #a855f7;
+      --accent-cyan: #06b6d4;
+      --accent-orange: #f97316
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px
+    }
+
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0a0e1a 0%, #0f1729 40%, #1a1a2e 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 40px
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(201, 168, 76, 0.02) 35px, rgba(201, 168, 76, 0.02) 70px)
+    }
+
+    .cover-badge {
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      padding: 8px 24px;
+      border-radius: 100px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 40px;
+      position: relative
+    }
+
+    .cover h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      position: relative
+    }
+
+    .cover .subtitle {
+      font-size: clamp(16px, 2vw, 22px);
+      color: var(--text-dim);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 60px;
+      position: relative
+    }
+
+    .cover-line {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin-bottom: 60px;
+      position: relative
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative
+    }
+
+    .cover-meta-item {
+      text-align: center
+    }
+
+    .cover-meta-item .label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 4px
+    }
+
+    .cover-meta-item .value {
+      font-size: 16px;
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 40px
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 48px;
+      margin-bottom: 60px
+    }
+
+    .toc h2 {
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 24px;
+      letter-spacing: 2px
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc
+    }
+
+    .toc ol li {
+      counter-increment: toc;
+      margin-bottom: 10px
+    }
+
+    .toc ol li::before {
+      content: counter(toc, decimal-leading-zero) ".";
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px
+    }
+
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s
+    }
+
+    .toc a:hover {
+      color: var(--gold)
+    }
+
+    .section {
+      margin-bottom: 72px;
+      page-break-inside: avoid
+    }
+
+    .section-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 8px
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border)
+    }
+
+    h2 .gold {
+      color: var(--gold)
+    }
+
+    h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 40px 0 20px
+    }
+
+    h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      margin: 24px 0 12px;
+      letter-spacing: 1px
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--text-dim)
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 32px;
+      font-size: 14px
+    }
+
+    thead th {
+      background: var(--surface2);
+      color: var(--gold);
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-bottom: 2px solid var(--gold-dim)
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+      vertical-align: top
+    }
+
+    tbody tr:hover {
+      background: rgba(201, 168, 76, 0.03)
+    }
+
+    td code,
+    th code {
+      background: rgba(201, 168, 76, 0.1);
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px
+    }
+
+    pre {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      overflow-x: auto;
+      margin: 16px 0 28px;
+      position: relative
+    }
+
+    pre::before {
+      content: attr(data-lang);
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 10px;
+      color: var(--gold-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7
+    }
+
+    pre code {
+      color: #c9d1d9
+    }
+
+    .kw {
+      color: #ff7b72
+    }
+
+    .fn {
+      color: #d2a8ff
+    }
+
+    .str {
+      color: #a5d6ff
+    }
+
+    .cm {
+      color: #8b949e;
+      font-style: italic
+    }
+
+    .num {
+      color: #79c0ff
+    }
+
+    .type {
+      color: #7ee787
+    }
+
+    .op {
+      color: #ff7b72
+    }
+
+    p code,
+    li code,
+    td code {
+      background: rgba(201, 168, 76, 0.1);
+      color: var(--gold);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px
+    }
+
+    .screenshot {
+      margin: 24px 0 32px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4)
+    }
+
+    .screenshot img {
+      width: 100%;
+      display: block
+    }
+
+    .screenshot-caption {
+      background: var(--surface2);
+      padding: 12px 20px;
+      font-size: 13px;
+      color: var(--text-dim);
+      font-style: italic;
+      border-top: 1px solid var(--border)
+    }
+
+    .callout {
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 20px 0 28px;
+      border-left: 4px solid
+    }
+
+    .callout-important {
+      background: rgba(201, 168, 76, 0.06);
+      border-color: var(--gold)
+    }
+
+    .callout-important .callout-title {
+      color: var(--gold)
+    }
+
+    .callout-note {
+      background: rgba(59, 130, 246, 0.06);
+      border-color: var(--accent-blue)
+    }
+
+    .callout-note .callout-title {
+      color: var(--accent-blue)
+    }
+
+    .callout-tip {
+      background: rgba(34, 197, 94, 0.06);
+      border-color: var(--accent-green)
+    }
+
+    .callout-tip .callout-title {
+      color: var(--accent-green)
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px
+    }
+
+    .callout p {
+      margin-bottom: 0;
+      font-size: 14px
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin: 2px 3px
+    }
+
+    .tag-thread {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa
+    }
+
+    .tag-mutex {
+      background: rgba(168, 85, 247, 0.15);
+      color: #c084fc
+    }
+
+    .tag-sem {
+      background: rgba(249, 115, 22, 0.15);
+      color: #fb923c
+    }
+
+    .tag-deadlock {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171
+    }
+
+    .tag-mem {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80
+    }
+
+    .tag-ipc {
+      background: rgba(6, 182, 212, 0.15);
+      color: #22d3ee
+    }
+
+    .tag-sched {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24
+    }
+
+    .tag-file {
+      background: rgba(168, 152, 200, 0.15);
+      color: #a898c8
+    }
+
+    .flow-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 32px;
+      margin: 20px 0 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre;
+      overflow-x: auto;
+      color: var(--text-dim)
+    }
+
+    .file-tree {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 32px;
+      margin: 16px 0 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--text-dim)
+    }
+
+    .file-tree .dir {
+      color: var(--accent-blue);
+      font-weight: 600
+    }
+
+    .file-tree .file {
+      color: var(--text)
+    }
+
+    .file-tree .comment {
+      color: var(--gold-dim)
+    }
+
+    .video-container {
+      margin: 24px 0 32px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4)
+    }
+
+    .video-container img {
+      width: 100%;
+      display: block
+    }
+
+    .mermaid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin: 20px 0 32px;
+      text-align: center
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin: 24px 0 32px
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center
+    }
+
+    .card .card-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px
+    }
+
+    .card .card-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim)
+    }
+
+    .footer {
+      text-align: center;
+      padding: 60px 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px
+    }
+
+    .footer .brand {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 4px
+    }
+
+    ul,
+    ol {
+      margin: 12px 0 20px 24px;
+      color: var(--text-dim)
+    }
+
+    li {
+      margin-bottom: 6px
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 48px 0
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step
+    }
+
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 48px;
+      margin-bottom: 16px;
+      color: var(--text-dim)
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 32px;
+      height: 32px;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .script-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin: 20px 0 28px;
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--text-dim)
+    }
+
+    .script-box strong {
+      color: var(--gold)
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 24px 0 32px
+    }
+
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center
+    }
+
+    .team-card .team-name {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px
+    }
+
+    .team-card .team-role {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px
+    }
+
+    .team-card .team-scope {
+      font-size: 12px;
+      color: var(--text-dim)
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #1a1a1a;
+        font-size: 12px
+      }
+
+      .cover {
+        min-height: auto;
+        padding: 60px;
+        background: #fff
+      }
+
+      .cover h1 {
+        color: #1a1a1a;
+        font-size: 36px
+      }
+
+      h2 {
+        font-size: 22px;
+        color: #1a1a1a;
+        border-color: #ddd
+      }
+
+      pre {
+        background: #f6f8fa;
+        border-color: #d0d7de
+      }
+
+      pre code {
+        color: #1a1a1a
+      }
+
+      .section {
+        page-break-inside: avoid
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 1: COVER PAGE + TABLE OF CONTENTS + PROJECT OVERVIEW
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div class="cover-badge">OS Lab Project — Technical Walkthrough</div>
+    <h1>NEXBANK</h1>
+    <div class="subtitle">Operating Systems Concepts — Complete Report</div>
+    <div class="cover-line"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Subject</div>
+        <div class="value">Operating Systems</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Tech Stack</div>
+        <div class="value">C++ / POSIX / HTML</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">OS Concepts</div>
+        <div class="value">13 Concepts</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Syllabus Units</div>
+        <div class="value">All 6 Units</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Date</div>
+        <div class="value">April 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li><a href="#overview">Project Overview</a></li>
+        <li><a href="#architecture">System Architecture</a></li>
+        <li><a href="#video">Video Demonstration</a></li>
+        <li><a href="#os-table">OS Concepts — Master Reference Table</a></li>
+        <li><a href="#syllabus">Syllabus Mapping (Units 1–6)</a></li>
+        <li><a href="#pages-1">Page-by-Page Walkthrough — Login, Dashboard, Customers</a></li>
+        <li><a href="#pages-2">Page-by-Page Walkthrough — Transactions, Approvals, Employees</a></li>
+        <li><a href="#pages-3">Page-by-Page Walkthrough — Attendance, Payroll, Reports</a></li>
+        <li><a href="#topic1">Topic 1: Process Management — POSIX Threads</a></li>
+        <li><a href="#topic2">Topic 2: Synchronization — Mutex, Semaphore, Condition Variable</a></li>
+        <li><a href="#topic3">Topic 3: Deadlocks — Prevention &amp; Banker's Algorithm</a></li>
+        <li><a href="#topic4">Topic 4: Memory Management — Slab Allocator</a></li>
+        <li><a href="#topic5">Topic 5: I/O &amp; File Management — IPC via Pipes &amp; Sockets</a></li>
+        <li><a href="#files">File-by-File Source Code Analysis</a></li>
+        <li><a href="#team">Team Distribution &amp; Roles</a></li>
+        <li><a href="#build">Build &amp; Run Instructions</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ol>
+    </div>
+
+    <!-- 1. PROJECT OVERVIEW -->
+    <div class="section" id="overview">
+      <div class="section-number">Section 01</div>
+      <h2>Project <span class="gold">Overview</span></h2>
+      <p><strong>NexBank — Employee / Internal Banking Portal</strong> is a full-stack banking application that
+        demonstrates <strong>13 core Operating System concepts</strong> through a real-world enterprise banking system.
+        The C++ backend uses POSIX APIs for threads, mutexes, semaphores, pipes, and sockets, while the HTML/JS frontend
+        provides a premium 8-page banking interface.</p>
+      <ul>
+        <li>A <strong>C++ POSIX backend</strong> implementing threads, mutexes, semaphores, Banker's Algorithm, priority
+          scheduling, memory pools, pipes, and TCP sockets (13 source files)</li>
+        <li>A <strong>premium HTML/CSS/JS frontend</strong> with 8 pages — Login, Dashboard, Customers, Transactions,
+          Approvals, Employees, Attendance, Payroll, Reports</li>
+        <li>A <strong>TCP socket-based IPC</strong> architecture connecting frontend to backend on port 8080</li>
+      </ul>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-value">13</div>
+          <div class="card-label">OS Concepts</div>
+        </div>
+        <div class="card">
+          <div class="card-value">6</div>
+          <div class="card-label">Syllabus Units</div>
+        </div>
+        <div class="card">
+          <div class="card-value">13</div>
+          <div class="card-label">C++ Source Files</div>
+        </div>
+        <div class="card">
+          <div class="card-value">8</div>
+          <div class="card-label">Frontend Pages</div>
+        </div>
+        <div class="card">
+          <div class="card-value">~1800</div>
+          <div class="card-label">Lines of C++</div>
+        </div>
+      </div>
+
+      <h3>Project Structure</h3>
+      <div class="file-tree">
+        <span class="dir">NexBank_Complete/</span>
+        ├── <span class="dir">frontend/</span>
+        │ └── <span class="file">index.html</span> <span class="comment">← 8-page SPA (Login, Dashboard, Customers,
+          etc.)</span>
+        │
+        ├── <span class="dir">backend/</span>
+        │ ├── <span class="file">main.cpp</span> <span class="comment">← Entry point: initializes all OS modules</span>
+        │ ├── <span class="file">memory_pool.h</span> <span class="comment">← OS: Memory Management (Slab
+          Allocator)</span>
+        │ ├── <span class="file">audit_logger.h/.cpp</span> <span class="comment">← OS: IPC via Pipe (async
+          logging)</span>
+        │ ├── <span class="file">employee.h/.cpp</span> <span class="comment">← Employee auth, sessions (Mutex +
+          Threads)</span>
+        │ ├── <span class="file">customer.h/.cpp</span> <span class="comment">← Accounts, transfers (Mutex + Semaphore +
+          Banker's)</span>
+        │ ├── <span class="file">attendance.h/.cpp</span> <span class="comment">← Attendance tracking (Mutex
+          protection)</span>
+        │ ├── <span class="file">payroll.h/.cpp</span> <span class="comment">← Payroll processing (Thread-safe)</span>
+        │ ├── <span class="file">approval.h/.cpp</span> <span class="comment">← OS: Priority Scheduling + Condition
+          Variable</span>
+        │ ├── <span class="file">emp_server.h/.cpp</span> <span class="comment">← OS: IPC via TCP Sockets (thread per
+          client)</span>
+        │ ├── <span class="file">database.h/.cpp</span> <span class="comment">← OS: File I/O (JSON persistence)</span>
+        │ ├── <span class="file">Makefile</span> <span class="comment">← Build configuration</span>
+        │ └── <span class="file">nexbank_data.json</span> <span class="comment">← Persistent data store</span>
+        │
+        └── <span class="file">README.md</span> <span class="comment">← Project documentation</span>
+      </div>
+
+      <div class="callout callout-important">
+        <div class="callout-title">⚠ Why This Qualifies as an OS Project</div>
+        <p>This project uses <strong>real POSIX system calls</strong> — <code>pthread_create()</code>,
+          <code>pthread_mutex_lock()</code>, <code>sem_wait()</code>, <code>pipe()</code>, <code>socket()</code>,
+          <code>bind()</code>, <code>listen()</code>, <code>accept()</code>. Every OS concept is implemented using
+          actual operating system APIs, not simulations. The C++ backend runs as a real multi-threaded TCP server
+          handling concurrent requests with proper synchronization.</p>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     END OF PART 1
+     ══════════════════════════════════════════════════════════════════════════ -->
+    </code></pre>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 2: SYSTEM ARCHITECTURE
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- 2. SYSTEM ARCHITECTURE -->
+    <div class="section" id="architecture">
+      <div class="section-number">Section 02</div>
+      <h2>System <span class="gold">Architecture</span></h2>
+
+      <h3>Architecture Diagram</h3>
+      <div class="mermaid">
+        graph TB
+        subgraph Frontend["Frontend — HTML/CSS/JS (8 Pages)"]
+        LOGIN["Login Page"]
+        DASH["Dashboard"]
+        CUST["Customer Accounts"]
+        TXN["Transactions"]
+        APPR["Approvals"]
+        EMP["Employees"]
+        ATT["Attendance"]
+        PAY["Payroll"]
+        RPT["Branch Reports"]
+        end
+        subgraph Server["TCP Socket Server — emp_server.cpp"]
+        SOCK["socket/bind/listen/accept"]
+        THREAD["pthread_create per client"]
+        ROUTE["JSON Router"]
+        end
+        subgraph Core["Core Modules — C++ POSIX"]
+        EMPMOD["Employee Store&lt;br/&gt;Mutex per employee"]
+        CUSTMOD["Customer Store&lt;br/&gt;Mutex + Semaphore + Banker's"]
+        ATTMOD["Attendance Manager&lt;br/&gt;Mutex protection"]
+        PAYMOD["Payroll Engine&lt;br/&gt;Thread-safe processing"]
+        APPRMOD["Approval Queue&lt;br/&gt;Priority Scheduling + Cond Var"]
+        end
+        subgraph OS["OS Infrastructure"]
+        POOL["Memory Pool&lt;br/&gt;128KB Slab Allocator"]
+        PIPE["Audit Logger&lt;br/&gt;pipe IPC"]
+        DB["Database&lt;br/&gt;File I/O"]
+        end
+        Frontend -->|"HTTP/TCP on port 8080"| SOCK
+        SOCK --> THREAD
+        THREAD --> ROUTE
+        ROUTE --> EMPMOD
+        ROUTE --> CUSTMOD
+        ROUTE --> ATTMOD
+        ROUTE --> PAYMOD
+        ROUTE --> APPRMOD
+        EMPMOD --> POOL
+        CUSTMOD --> POOL
+        EMPMOD --> PIPE
+        CUSTMOD --> PIPE
+        APPRMOD --> PIPE
+        ROUTE --> DB
+      </div>
+
+      <h3>Data Flow — What Happens During a Fund Transfer</h3>
+      <div class="mermaid">
+        sequenceDiagram
+        participant U as User Browser
+        participant S as TCP Server
+        participant B as Banker's Check
+        participant SM as Semaphore
+        participant M as Mutex Lock
+        participant A as Audit Pipe
+
+        U->>S: POST {action:transfer, from, to, amount}
+        S->>S: pthread_create → new thread for client
+        S->>B: isSafeState(from, amount)
+        B-->>S: Safe state OK
+        S->>SM: sem_wait (max 5 concurrent)
+        SM-->>S: Acquired slot
+        S->>M: Lock lower account first (deadlock prevention)
+        S->>M: Lock second account
+        S->>S: src.balance -= amount
+        S->>S: dst.balance += amount
+        S->>M: Unlock both accounts
+        S->>SM: sem_post (release slot)
+        S->>A: pipe write → "TRANSFER NB-xxx→NB-yyy ₹amount"
+        A-->>A: Reader thread prints audit log
+        S-->>U: {status: success, txn_id: TXN0000001}
+      </div>
+
+      <h3>OS Concept Interaction Map</h3>
+      <div class="mermaid">
+        graph LR
+        subgraph Unit2["Unit 2: Process Management"]
+        T["POSIX Threads"]
+        MX["Mutex Locks"]
+        SEM["Semaphores"]
+        CV["Condition Variables"]
+        PC["Producer-Consumer"]
+        end
+        subgraph Unit3["Unit 3: Scheduling"]
+        PS["Priority Scheduling"]
+        end
+        subgraph Unit4["Unit 4: Deadlocks"]
+        DP["Deadlock Prevention"]
+        BA["Banker's Algorithm"]
+        end
+        subgraph Unit5["Unit 5: Memory"]
+        MP["Memory Pool"]
+        end
+        subgraph Unit6["Unit 6: I/O"]
+        PIPE2["Pipe IPC"]
+        SOCK2["Socket IPC"]
+        FIO["File I/O"]
+        end
+        T --> MX
+        T --> SEM
+        T --> CV
+        CV --> PS
+        MX --> DP
+        MX --> BA
+        T --> MP
+        T --> PIPE2
+        T --> SOCK2
+        PC --> PIPE2
+        SOCK2 --> FIO
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 3: VIDEO DEMONSTRATION
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <div class="section" id="video">
+      <div class="section-number">Section 03</div>
+      <h2>Video <span class="gold">Demonstration</span></h2>
+      <p>Complete walkthrough of all 8 pages of the NexBank Employee Portal — Login through Branch Reports,
+        demonstrating the premium banking UI powered by OS concepts:</p>
+      <div class="video-container">
+        <img src="../assets/video_tour.webp" alt="NexBank Full Video Tour — All 8 Pages">
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 4: OS CONCEPTS MASTER TABLE + SYLLABUS MAPPING
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- 4. OS CONCEPTS MASTER TABLE -->
+    <div class="section" id="os-table">
+      <div class="section-number">Section 04</div>
+      <h2>OS Concepts — <span class="gold">Master Reference Table</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>OS Concept</th>
+            <th>Syllabus Unit</th>
+            <th>Source File(s)</th>
+            <th>Key APIs / Functions</th>
+            <th>Banking Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><span class="tag tag-thread">POSIX Threads</span></td>
+            <td>Unit 2</td>
+            <td><code>emp_server.cpp</code>, <code>approval.cpp</code>, <code>audit_logger.cpp</code></td>
+            <td><code>pthread_create()</code>, <code>pthread_detach()</code>, <code>pthread_join()</code>,
+              <code>pthread_self()</code></td>
+            <td>One thread per client connection, dedicated worker thread for approvals, dedicated reader thread for
+              audit pipe</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><span class="tag tag-mutex">Mutex Locks</span></td>
+            <td>Unit 2</td>
+            <td><code>employee.cpp</code>, <code>customer.cpp</code>, <code>payroll.cpp</code>,
+              <code>attendance.cpp</code>, <code>memory_pool.h</code></td>
+            <td><code>pthread_mutex_init()</code>, <code>pthread_mutex_lock()</code>,
+              <code>pthread_mutex_unlock()</code></td>
+            <td>Per-employee mutex for auth, per-account mutex for balance updates, map-level mutexes for thread-safe
+              lookups</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><span class="tag tag-sem">Semaphores</span></td>
+            <td>Unit 2</td>
+            <td><code>customer.cpp</code>, <code>approval.cpp</code></td>
+            <td><code>sem_init()</code>, <code>sem_wait()</code>, <code>sem_post()</code>, <code>sem_destroy()</code>
+            </td>
+            <td>Max 5 concurrent fund transfers, max 3 concurrent approval processing</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><span class="tag tag-mutex">Condition Variables</span></td>
+            <td>Unit 2</td>
+            <td><code>approval.cpp</code></td>
+            <td><code>pthread_cond_init()</code>, <code>pthread_cond_wait()</code>, <code>pthread_cond_signal()</code>
+            </td>
+            <td>Approval worker thread sleeps until new requests are queued</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><span class="tag tag-ipc">Producer-Consumer (Pipe)</span></td>
+            <td>Unit 2</td>
+            <td><code>audit_logger.cpp</code></td>
+            <td><code>pipe()</code>, <code>write()</code>, <code>read()</code></td>
+            <td>Worker threads produce log entries → pipe → reader thread consumes and prints</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><span class="tag tag-sched">Priority Scheduling</span></td>
+            <td>Unit 3</td>
+            <td><code>approval.cpp</code></td>
+            <td><code>std::priority_queue</code> with min-heap</td>
+            <td>Manager approvals (Priority 1) processed before Teller requests (Priority 3)</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><span class="tag tag-deadlock">Deadlock Prevention</span></td>
+            <td>Unit 4</td>
+            <td><code>customer.cpp</code></td>
+            <td>Ordered mutex acquisition: always lock lower account first</td>
+            <td>Prevents circular wait during two-account fund transfers</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><span class="tag tag-deadlock">Banker's Algorithm</span></td>
+            <td>Unit 4</td>
+            <td><code>customer.cpp</code></td>
+            <td><code>isSafeState()</code> with <code>banker_mutex_</code> and <code>allocated_</code> map</td>
+            <td>Checks if a transfer would leave the system in a safe state before proceeding</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><span class="tag tag-mem">Memory Pool (Slab Allocator)</span></td>
+            <td>Unit 5</td>
+            <td><code>memory_pool.h</code></td>
+            <td><code>allocate&lt;T&gt;()</code>, placement <code>new</code>, block tracking</td>
+            <td>All Employee and Customer objects allocated from a fixed 128KB pool — simulates OS paging/slab
+              allocation</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><span class="tag tag-ipc">IPC — TCP Sockets</span></td>
+            <td>Unit 6</td>
+            <td><code>emp_server.cpp</code></td>
+            <td><code>socket()</code>, <code>bind()</code>, <code>listen()</code>, <code>accept()</code>,
+              <code>read()</code>, <code>write()</code></td>
+            <td>Frontend communicates with C++ backend on port 8080 via TCP</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td><span class="tag tag-ipc">IPC — Pipes</span></td>
+            <td>Unit 6</td>
+            <td><code>audit_logger.cpp</code></td>
+            <td><code>pipe()</code> — <code>pipe_fd_[0]</code>=read, <code>pipe_fd_[1]</code>=write</td>
+            <td>Unidirectional byte channel for async audit logging between threads</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td><span class="tag tag-file">File I/O</span></td>
+            <td>Unit 6</td>
+            <td><code>database.cpp</code></td>
+            <td><code>ifstream</code>, <code>ofstream</code> — JSON read/write</td>
+            <td>Persistent storage of employee and customer data to nexbank_data.json</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td><span class="tag tag-thread">System Calls</span></td>
+            <td>Unit 1</td>
+            <td>All files</td>
+            <td><code>signal()</code>, <code>close()</code>, <code>time()</code>, <code>getpid()</code></td>
+            <td>Signal handling for graceful shutdown, time-stamped logging, process identification</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <!-- 5. SYLLABUS MAPPING -->
+    <div class="section" id="syllabus">
+      <div class="section-number">Section 05</div>
+      <h2>Syllabus <span class="gold">Mapping</span></h2>
+      <p>How each OS concept in this project maps to the <strong>Operating Systems syllabus (Units 1–6)</strong>:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Unit</th>
+            <th>Topic</th>
+            <th>Project Implementation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Unit 1</strong></td>
+            <td>Introduction to OS, System Calls</td>
+            <td><span class="tag tag-thread">System Calls</span> — <code>socket()</code>, <code>bind()</code>,
+              <code>pipe()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code>,
+              <code>signal()</code> — real POSIX system calls used throughout</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 1</strong></td>
+            <td>Types of OS (Time-sharing, Real-time)</td>
+            <td><span class="tag tag-thread">Multi-threaded Server</span> — Time-sharing model: TCP server handles
+              multiple clients concurrently via threads</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 2</strong></td>
+            <td>Process, PCB, Threads</td>
+            <td><span class="tag tag-thread">POSIX Threads</span> — <code>pthread_create()</code> per client,
+              <code>pthread_self()</code> for thread ID, Session struct as lightweight PCB</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 2</strong></td>
+            <td>Thread Synchronization, Mutex</td>
+            <td><span class="tag tag-mutex">Mutex Locks</span> — Per-employee, per-account, per-module mutexes
+              protecting critical sections</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 2</strong></td>
+            <td>Semaphores</td>
+            <td><span class="tag tag-sem">Counting Semaphores</span> — <code>sem_t</code> limiting concurrent transfers
+              (5) and approvals (3)</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 2</strong></td>
+            <td>Classical Problems (Producer-Consumer)</td>
+            <td><span class="tag tag-ipc">Pipe-based P-C</span> — Worker threads produce audit logs → pipe → reader
+              thread consumes</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 3</strong></td>
+            <td>CPU Scheduling (Priority)</td>
+            <td><span class="tag tag-sched">Priority Queue</span> — Approval requests sorted by priority (1=Manager,
+              3=Teller); higher priority processed first</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 3</strong></td>
+            <td>Scheduling Algorithms</td>
+            <td><span class="tag tag-sched">Preemptive Priority</span> — Condition variable wakes worker, which always
+              picks highest-priority item from min-heap</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 4</strong></td>
+            <td>Deadlock Conditions, Prevention</td>
+            <td><span class="tag tag-deadlock">Ordered Locking</span> — Always lock lower account number first,
+              eliminating circular wait condition</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 4</strong></td>
+            <td>Banker's Algorithm</td>
+            <td><span class="tag tag-deadlock">Safe-State Check</span> — <code>isSafeState()</code> verifies available
+              resources before committing transfer</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 5</strong></td>
+            <td>Memory Management, Paging</td>
+            <td><span class="tag tag-mem">Slab Allocator</span> — 128KB fixed pool with block tracking, placement new —
+              simulates OS memory paging</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 5</strong></td>
+            <td>Virtual Memory, Page Replacement</td>
+            <td><span class="tag tag-mem">Pool Exhaustion</span> — Pool tracks usage percentage, throws on overflow —
+              analogous to page fault handling</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 6</strong></td>
+            <td>I/O Management, Disk Scheduling</td>
+            <td><span class="tag tag-ipc">TCP Sockets</span> — Full socket server with <code>SO_REUSEADDR</code>,
+              non-blocking accept loop</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 6</strong></td>
+            <td>File Systems</td>
+            <td><span class="tag tag-file">JSON File System</span> — <code>database.cpp</code> implements load/save
+              cycle with structured JSON storage</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 5: PAGE WALKTHROUGH — LOGIN + DASHBOARD + CUSTOMERS
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <hr>
+
+    <!-- 6. PAGES 1-3 -->
+    <div class="section" id="pages-1">
+      <div class="section-number">Section 06</div>
+      <h2>Page-by-Page Walkthrough — <span class="gold">Login, Dashboard, Customers</span></h2>
+
+      <!-- LOGIN -->
+      <h3>Page 1: Login Screen</h3>
+      <div class="screenshot">
+        <img src="../assets/01_login_page.png" alt="NexBank Login Screen">
+        <div class="screenshot-caption">NexBank Login — Sovereign Vault aesthetic with glassmorphism form, dual-panel
+          layout, and gold gradient branding.</div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>The login screen is the first point of interaction with the NexBank system. It collects <strong>Employee
+          ID</strong> and <strong>Security Password</strong>, then sends an authentication request to the C++ backend
+        via TCP socket. Upon successful authentication, the backend creates a <strong>session object</strong> protected
+        by a mutex lock.</p>
+
+      <h4>OS Concepts on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>How It's Used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-thread">POSIX Thread</span></td>
+            <td>Login request arrives at TCP server → <code>pthread_create()</code> spawns a new thread to handle this
+              client. Each concurrent login is processed by a <strong>separate thread</strong>.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td>Employee authentication checks <code>employees_</code> map →
+              <code>pthread_mutex_lock(&map_mutex_)</code> before lookup, <code>pthread_mutex_unlock()</code> after.
+              Prevents race conditions on shared employee data.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-ipc">Socket IPC</span></td>
+            <td>Frontend sends <code>POST /api</code> to <code>localhost:8080</code> → C++ server <code>accept()</code>s
+              the connection and reads JSON payload.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-ipc">Pipe IPC</span></td>
+            <td>After login, <code>AuditLogger::log("LOGIN", emp_id, "Session created")</code> writes the event through
+              the pipe to the audit reader thread.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Key Code — Employee Authentication</h4>
+      <pre data-lang="C++ — employee.cpp"><code><span class="type">Session</span>* <span class="fn">EmployeeStore::login</span>(<span class="kw">const</span> std::string& id, <span class="kw">const</span> std::string& pass) {
+    <span class="cm">// OS Concept: Lock the map before lookup (thread-safe)</span>
+    <span class="fn">pthread_mutex_lock</span>(&map_mutex_);
+    <span class="kw">auto</span> it = employees_.find(id);
+    <span class="kw">if</span> (it == employees_.end()) {
+        <span class="fn">pthread_mutex_unlock</span>(&map_mutex_);
+        <span class="kw">return</span> <span class="kw">nullptr</span>;
+    }
+    <span class="type">Employee</span>* emp = it->second;
+    <span class="fn">pthread_mutex_unlock</span>(&map_mutex_);
+
+    <span class="cm">// OS Concept: Per-employee mutex for credential check</span>
+    <span class="fn">pthread_mutex_lock</span>(&emp->mtx);
+    <span class="kw">if</span> (emp->password != pass) {
+        <span class="fn">pthread_mutex_unlock</span>(&emp->mtx);
+        <span class="kw">return</span> <span class="kw">nullptr</span>;
+    }
+    <span class="cm">// Create session</span>
+    <span class="type">Session</span>* s = <span class="kw">new</span> <span class="type">Session</span>{generateSessionId(), id, emp->name, emp->role, <span class="fn">time</span>(<span class="kw">nullptr</span>)};
+    <span class="fn">pthread_mutex_unlock</span>(&emp->mtx);
+    <span class="kw">return</span> s;
+}</code></pre>
+
+      <hr style="margin:40px 0;opacity:0.3">
+
+      <!-- DASHBOARD -->
+      <h3>Page 2: Dashboard</h3>
+      <div class="screenshot">
+        <img src="../assets/02_dashboard.png" alt="NexBank Dashboard">
+        <div class="screenshot-caption">Dashboard — Real-time OS concept chips (Threads, Mutex, Semaphores, Memory Pool,
+          IPC Sockets, Pipe Logger), KPIs, Pending Approvals, and Branch Activity.</div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>The Dashboard is the central command center showing the bank's operational state — today's transaction volume
+        (₹48.2L), active customers, pending approvals, staff present, teller performance, and system health alerts. The
+        <strong>OS Concept Bar</strong> at the top displays live status chips for all OS modules.</p>
+
+      <h4>OS Concepts Visible on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>UI Element</th>
+            <th>Concept</th>
+            <th>Backend Logic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>OS Concept Bar</strong> (top chips)</td>
+            <td><span class="tag tag-thread">All Concepts</span></td>
+            <td>Live indicators showing which OS modules are active: Threads Active, Mutex Locks, Semaphores, Memory
+              Pool, IPC Sockets, Pipe Logger</td>
+          </tr>
+          <tr>
+            <td><strong>Active Customers</strong> count</td>
+            <td><span class="tag tag-mutex">Mutex</span></td>
+            <td><code>CustomerStore::getAllAccounts()</code> locks <code>map_mutex_</code> before iterating the accounts
+              map</td>
+          </tr>
+          <tr>
+            <td><strong>Pending Approvals</strong> count</td>
+            <td><span class="tag tag-sched">Priority Scheduling</span></td>
+            <td><code>ApprovalQueue::getPending()</code> returns items sorted by priority from the min-heap</td>
+          </tr>
+          <tr>
+            <td><strong>Staff Present</strong> ratio</td>
+            <td><span class="tag tag-mutex">Mutex</span></td>
+            <td><code>AttendanceManager::getByDate()</code> locks <code>mutex_</code> before reading attendance records
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr style="margin:40px 0;opacity:0.3">
+
+      <!-- CUSTOMERS -->
+      <h3>Page 3: Customer Accounts</h3>
+      <div class="screenshot">
+        <img src="../assets/03_customers.png" alt="NexBank Customer Accounts Page">
+        <div class="screenshot-caption">Customer Accounts — Filterable table of accounts with KYC status, balance, and
+          action buttons. New Account creation triggers mutex + memory pool allocation.</div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>Displays all customer accounts with <strong>Account Number</strong>, <strong>Name</strong>,
+        <strong>Type</strong> (Savings/Current/FD), <strong>Balance</strong>, <strong>KYC Status</strong>, and
+        <strong>Status</strong> (Active/Frozen). Supports search, filtering by type/status, and new account creation.
+      </p>
+
+      <h4>OS Concepts on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Concept</th>
+            <th>How It Works</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>View Accounts</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td><code>pthread_mutex_lock(&map_mutex_)</code> on customer map before iterating and returning all account
+              data</td>
+          </tr>
+          <tr>
+            <td><strong>Create New Account</strong></td>
+            <td><span class="tag tag-mem">Memory Pool</span></td>
+            <td><code>pool.allocate&lt;Account&gt;()</code> allocates from 128KB slab instead of heap — the Account
+              struct is placed inside the pre-allocated memory block</td>
+          </tr>
+          <tr>
+            <td><strong>Create New Account</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td>Map mutex locked before inserting new account into <code>accounts_</code> map — prevents concurrent
+              insertion races</td>
+          </tr>
+          <tr>
+            <td><strong>Freeze Account</strong></td>
+            <td><span class="tag tag-mutex">Per-Account Mutex</span></td>
+            <td>Each <code>Account</code> struct has its own <code>pthread_mutex_t mtx</code> — locked before modifying
+              status field</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Key Code — Creating Account with Memory Pool</h4>
+      <pre data-lang="C++ — customer.cpp"><code><span class="type">Account</span>* <span class="fn">CustomerStore::createAccount</span>(<span class="kw">const</span> std::string& name, <span class="kw">const</span> std::string& type, <span class="kw">double</span> deposit) {
+    <span class="cm">// OS Concept: Allocate from custom memory pool (Slab Allocator)</span>
+    <span class="type">Account</span>* acc = pool_-><span class="fn">allocate</span><<span class="type">Account</span>>();
+    acc->acc_no = generateAccNo();
+    acc->holder_name = name;
+    acc->balance = deposit;
+    <span class="fn">pthread_mutex_init</span>(&acc->mtx, <span class="kw">nullptr</span>); <span class="cm">// Per-account mutex</span>
+
+    <span class="cm">// OS Concept: Lock map mutex before inserting</span>
+    <span class="fn">pthread_mutex_lock</span>(&map_mutex_);
+    accounts_[acc->acc_no] = acc;
+    <span class="fn">pthread_mutex_unlock</span>(&map_mutex_);
+    <span class="kw">return</span> acc;
+}</code></pre>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 6: PAGE WALKTHROUGH — TRANSACTIONS + APPROVALS + EMPLOYEES
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <hr>
+
+    <div class="section" id="pages-2">
+      <div class="section-number">Section 07</div>
+      <h2>Page-by-Page Walkthrough — <span class="gold">Transactions, Approvals, Employees</span></h2>
+
+      <!-- TRANSACTIONS -->
+      <h3>Page 4: Transactions</h3>
+      <div class="screenshot">
+        <img src="../assets/04_transactions.png" alt="NexBank Transactions Page">
+        <div class="screenshot-caption">Transaction Ledger — All fund transfers with TXN ID, From/To accounts, Amount,
+          Mode (IMPS/NEFT/RTGS/UPI/CASH), and Status. New transfers invoke the full OS pipeline.</div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>The Transaction Ledger displays all completed and pending transfers. The <strong>"+ Transfer"</strong> button
+        opens a modal to initiate a new fund transfer — this is where the <strong>most complex OS pipeline</strong> in
+        the project runs: Semaphore → Banker's Algorithm → Deadlock Prevention → Mutex Locking → Audit Pipe.</p>
+
+      <h4>OS Concepts on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Concept</th>
+            <th>Implementation Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Initiate Transfer</strong></td>
+            <td><span class="tag tag-sem">Semaphore</span></td>
+            <td><code>sem_wait(&transfer_sem_)</code> — throttles to max 5 concurrent transfers. If all 5 slots are
+              busy, the thread blocks until a slot opens.</td>
+          </tr>
+          <tr>
+            <td><strong>Transfer</strong></td>
+            <td><span class="tag tag-deadlock">Banker's Algorithm</span></td>
+            <td><code>isSafeState(src, amount)</code> — simulates post-transfer state and checks if ALL accounts can
+              still meet minimum balance. Rejects if unsafe.</td>
+          </tr>
+          <tr>
+            <td><strong>Transfer</strong></td>
+            <td><span class="tag tag-deadlock">Deadlock Prevention</span></td>
+            <td>Always locks lower account number first:
+              <code>if (src.acc_no < dst.acc_no) lock(src) → lock(dst)</code>. This eliminates circular wait.</td>
+          </tr>
+          <tr>
+            <td><strong>Transfer</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td>Per-account <code>pthread_mutex_t</code> — both source and destination accounts locked during balance
+              modification.</td>
+          </tr>
+          <tr>
+            <td><strong>Post-Transfer</strong></td>
+            <td><span class="tag tag-ipc">Pipe IPC</span></td>
+            <td><code>logger_->log("TRANSFER", ...)</code> writes audit entry through the pipe to the dedicated reader
+              thread.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Key Code — The Complete Transfer Pipeline</h4>
+      <pre data-lang="C++ — customer.cpp"><code><span class="type">bool</span> <span class="fn">CustomerStore::transfer</span>(<span class="kw">const</span> std::string& from, <span class="kw">const</span> std::string& to, <span class="kw">double</span> amount) {
+    <span class="cm">// STEP 1: Semaphore gate (max 5 concurrent transfers)</span>
+    <span class="fn">sem_wait</span>(&transfer_sem_);
+
+    <span class="cm">// STEP 2: Banker's Algorithm — safe state check</span>
+    <span class="kw">if</span> (!<span class="fn">isSafeState</span>(from, amount)) {
+        <span class="fn">sem_post</span>(&transfer_sem_);
+        <span class="kw">return</span> <span class="kw">false</span>;  <span class="cm">// Would leave system in unsafe state</span>
+    }
+
+    <span class="cm">// STEP 3: Deadlock Prevention — ordered locking</span>
+    <span class="type">Account</span>* src = <span class="fn">findAccount</span>(from);
+    <span class="type">Account</span>* dst = <span class="fn">findAccount</span>(to);
+    <span class="type">Account</span>* first  = (from < to) ? src : dst;
+    <span class="type">Account</span>* second = (from < to) ? dst : src;
+    <span class="fn">pthread_mutex_lock</span>(&first->mtx);   <span class="cm">// Always lock lower ID first</span>
+    <span class="fn">pthread_mutex_lock</span>(&second->mtx);
+
+    <span class="cm">// STEP 4: Critical section — modify balances</span>
+    src->balance -= amount;
+    dst->balance += amount;
+
+    <span class="cm">// STEP 5: Release locks</span>
+    <span class="fn">pthread_mutex_unlock</span>(&second->mtx);
+    <span class="fn">pthread_mutex_unlock</span>(&first->mtx);
+
+    <span class="cm">// STEP 6: Release semaphore slot</span>
+    <span class="fn">sem_post</span>(&transfer_sem_);
+
+    <span class="cm">// STEP 7: Audit via pipe IPC</span>
+    logger_-><span class="fn">log</span>(<span class="str">"TRANSFER"</span>, from, <span class="str">"→"</span> + to + <span class="str">" ₹"</span> + std::to_string(amount));
+    <span class="kw">return</span> <span class="kw">true</span>;
+}</code></pre>
+
+      <div class="callout callout-important">
+        <div class="callout-title">⚠ The 7-Step OS Pipeline</div>
+        <p>A single fund transfer invokes <strong>5 distinct OS concepts</strong> in sequence: Semaphore → Banker's
+          Algorithm → Deadlock Prevention → Mutex Lock → Pipe IPC. This is the most OS-intensive function in the entire
+          project and demonstrates how these concepts work together in a real system.</p>
+      </div>
+
+      <hr style="margin:40px 0;opacity:0.3">
+
+      <!-- APPROVALS -->
+      <h3>Page 5: Approvals</h3>
+      <div class="screenshot">
+        <img src="../assets/05_approvals.png" alt="NexBank Approvals Page">
+        <div class="screenshot-caption">Approval Queue — Priority-sorted requests (Home Loan, RTGS Transfer, New
+          Account, FD Closure). Gold left-border indicates request priority level. Stats show
+          Pending/Approved/Rejected/TAT.</div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>Displays all pending approval requests sorted by <strong>priority</strong> (highest-priority first). Includes
+        stats cards for Pending (4), Approved Today (12), Rejected Today (2), and Average TAT (1.4h). Each request can
+        be approved or rejected with a detail modal.</p>
+
+      <h4>OS Concepts on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>How It's Used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-sched">Priority Scheduling</span></td>
+            <td>Requests are stored in a <code>std::priority_queue</code> (min-heap). Priority 1 (Manager-level: Home
+              Loan, RTGS) processed before Priority 3 (Teller-level: FD Closure).</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-mutex">Condition Variable</span></td>
+            <td><code>ApprovalQueue::workerLoop()</code> — the dedicated worker thread uses
+              <code>pthread_cond_wait()</code> to sleep until <code>enqueue()</code> signals new work via
+              <code>pthread_cond_signal()</code>.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-sem">Semaphore</span></td>
+            <td><code>sem_t process_sem_</code> initialized to 3 — limits concurrent approval processing to 3 at a time.
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-ipc">Pipe IPC</span></td>
+            <td>Every approve/reject action is logged through the audit pipe:
+              <code>logger_->log("APPROVED", req.id, ...)</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Key Code — Priority Scheduling with Condition Variable</h4>
+      <pre data-lang="C++ — approval.cpp"><code><span class="cm">// The approval comparator — higher priority number = lower scheduling priority</span>
+<span class="kw">struct</span> <span class="type">ApprovalCmp</span> {
+    <span class="type">bool</span> <span class="kw">operator</span>()(<span class="kw">const</span> <span class="type">ApprovalRequest</span>& a, <span class="kw">const</span> <span class="type">ApprovalRequest</span>& b) {
+        <span class="kw">return</span> a.priority > b.priority; <span class="cm">// min-heap: lower number = higher priority</span>
+    }
+};
+
+<span class="cm">// Worker thread loop — sleeps until work arrives</span>
+<span class="kw">void</span> <span class="fn">ApprovalQueue::workerLoop</span>() {
+    <span class="kw">while</span> (running_) {
+        <span class="fn">pthread_mutex_lock</span>(&mtx_);
+        <span class="kw">while</span> (pq_.empty() && running_)
+            <span class="fn">pthread_cond_wait</span>(&cond_, &mtx_);  <span class="cm">// Sleep until signal</span>
+        <span class="kw">if</span> (!running_) { <span class="fn">pthread_mutex_unlock</span>(&mtx_); <span class="kw">break</span>; }
+        <span class="type">ApprovalRequest</span> req = pq_.top();
+        pq_.pop();
+        <span class="fn">pthread_mutex_unlock</span>(&mtx_);
+        <span class="fn">sem_wait</span>(&process_sem_);  <span class="cm">// Max 3 concurrent</span>
+        <span class="fn">processRequest</span>(req);
+        <span class="fn">sem_post</span>(&process_sem_);
+    }
+}</code></pre>
+
+      <hr style="margin:40px 0;opacity:0.3">
+
+      <!-- EMPLOYEES -->
+      <h3>Page 6: Employees</h3>
+      <div class="screenshot">
+        <img src="../assets/06_employees.png" alt="NexBank Employees Page">
+        <div class="screenshot-caption">Employee Management — Staff directory with Emp ID, Name, Role (color-coded
+          tags), Department, Join Date, and Status. Add Employee triggers memory pool allocation + mutex protection.
+        </div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>Lists all bank employees with role-based color tags (Manager = gold, Teller = blue, IT = cyan, HR = purple).
+        Supports search, role-based filtering, and adding new employees.</p>
+
+      <h4>OS Concepts on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Concept</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>View Employees</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td><code>pthread_mutex_lock(&map_mutex_)</code> on the employee map before iterating</td>
+          </tr>
+          <tr>
+            <td><strong>Add Employee</strong></td>
+            <td><span class="tag tag-mem">Memory Pool</span></td>
+            <td><code>pool_->allocate&lt;Employee&gt;()</code> places the new Employee in the slab allocator, not the
+              heap</td>
+          </tr>
+          <tr>
+            <td><strong>Add Employee</strong></td>
+            <td><span class="tag tag-mutex">Per-Object Mutex</span></td>
+            <td>Each Employee struct gets its own <code>pthread_mutex_t mtx</code> initialized at creation</td>
+          </tr>
+          <tr>
+            <td><strong>Session Check</strong></td>
+            <td><span class="tag tag-thread">Thread ID</span></td>
+            <td><code>pthread_self()</code> logged to show which thread handled the add-employee request</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 7: PAGE WALKTHROUGH — ATTENDANCE + PAYROLL + REPORTS
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <hr>
+
+    <div class="section" id="pages-3">
+      <div class="section-number">Section 08</div>
+      <h2>Page-by-Page Walkthrough — <span class="gold">Attendance, Payroll, Reports</span></h2>
+
+      <!-- ATTENDANCE -->
+      <h3>Page 7: Attendance</h3>
+      <div class="screenshot">
+        <img src="../assets/07_attendance.png" alt="NexBank Attendance Page">
+        <div class="screenshot-caption">Attendance Management — Stats cards (Present/Absent/On Leave/Attendance %),
+          today's records with color-coded status, and mark-attendance form.</div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>Displays daily attendance with summary stats — Present (4), Absent (1), On Leave (1), Attendance % (67%). The
+        right panel provides a form to mark attendance for any employee with In-Time, Out-Time, Status, and Remarks.</p>
+
+      <h4>OS Concepts on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Concept</th>
+            <th>How It Works</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>View Attendance</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td><code>getByDate()</code> and <code>getByEmployee()</code> both lock <code>pthread_mutex_t mutex_</code>
+              before iterating the <code>records_</code> vector.</td>
+          </tr>
+          <tr>
+            <td><strong>Mark Attendance</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td><code>markAttendance()</code> locks <code>mutex_</code> before <code>records_.push_back(rec)</code> —
+              prevents concurrent write corruption on the shared vector.</td>
+          </tr>
+          <tr>
+            <td><strong>Mark Attendance</strong></td>
+            <td><span class="tag tag-ipc">Pipe IPC</span></td>
+            <td><code>logger_->log("ATTENDANCE", emp_id, "Marked by " + by_emp)</code> — audit trail via pipe.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Key Code — Thread-Safe Attendance</h4>
+      <pre data-lang="C++ — attendance.cpp"><code><span class="type">bool</span> <span class="fn">AttendanceManager::markAttendance</span>(<span class="kw">const</span> std::string& emp_id,
+                                       <span class="kw">const</span> std::string& date,
+                                       <span class="type">AttStatus</span> status, ...) {
+    <span class="cm">// OS Concept: lock before modifying shared records vector</span>
+    <span class="fn">pthread_mutex_lock</span>(&mutex_);
+    <span class="type">AttendanceRecord</span> rec;
+    rec.emp_id = emp_id;
+    rec.date   = date;
+    rec.status = status;
+    records_.<span class="fn">push_back</span>(rec);
+    <span class="fn">pthread_mutex_unlock</span>(&mutex_);
+
+    logger_-><span class="fn">log</span>(<span class="str">"ATTENDANCE"</span>, emp_id, <span class="str">"Marked by "</span> + by_emp);
+    <span class="kw">return</span> <span class="kw">true</span>;
+}</code></pre>
+
+      <hr style="margin:40px 0;opacity:0.3">
+
+      <!-- PAYROLL -->
+      <h3>Page 8: Payroll</h3>
+      <div class="screenshot">
+        <img src="../assets/08_payroll.png" alt="NexBank Payroll Page">
+        <div class="screenshot-caption">Payroll Engine — April 2026 salary table with Basic, HRA, Deductions, Net Pay,
+          and Status (Paid/Pending). Process All and Download PDF buttons. Thread ID logged per payroll action.</div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>Shows monthly payroll computation for all employees — Basic Salary, HRA (40%), DA (10%), Deductions (PF 12% +
+        Tax), and Net Pay. Total payroll: ₹4,10,440. The <strong>"Process All"</strong> button processes all pending
+        payments in a thread-safe manner.</p>
+
+      <h4>OS Concepts on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Concept</th>
+            <th>How It Works</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Compute Payroll</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td><code>loadAprilPayroll()</code> locks <code>mutex_</code> while computing salaries for all employees —
+              prevents concurrent reads during batch computation.</td>
+          </tr>
+          <tr>
+            <td><strong>Process Individual</strong></td>
+            <td><span class="tag tag-thread">Thread ID</span></td>
+            <td><code>pthread_self()</code> is logged with each payroll processing action:
+              <code>"Processed by thread: " + pthread_self()</code>. This shows which thread handled it.</td>
+          </tr>
+          <tr>
+            <td><strong>Process All</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td><code>processAll()</code> locks <code>mutex_</code>, iterates all records and sets status to "paid",
+              then unlocks.</td>
+          </tr>
+          <tr>
+            <td><strong>Audit</strong></td>
+            <td><span class="tag tag-ipc">Pipe IPC</span></td>
+            <td><code>logger_->log("PAYROLL_ALL", "ALL", "Bulk processed by " + by_emp)</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Key Code — Thread-Safe Payroll with Thread ID Logging</h4>
+      <pre data-lang="C++ — payroll.cpp"><code><span class="type">bool</span> <span class="fn">PayrollEngine::processPayroll</span>(<span class="kw">const</span> std::string& emp_id, <span class="kw">const</span> std::string& by_emp) {
+    <span class="cm">// OS Concept: mutex lock + log which thread processed it</span>
+    <span class="fn">pthread_mutex_lock</span>(&mutex_);
+    <span class="kw">auto</span> it = records_.<span class="fn">find</span>(emp_id);
+    <span class="kw">if</span> (it == records_.end()) { <span class="fn">pthread_mutex_unlock</span>(&mutex_); <span class="kw">return</span> <span class="kw">false</span>; }
+    it->second.status = <span class="str">"paid"</span>;
+    <span class="fn">pthread_mutex_unlock</span>(&mutex_);
+
+    <span class="cm">// OS Concept: pthread_self() identifies the handler thread</span>
+    logger_-><span class="fn">log</span>(<span class="str">"PAYROLL"</span>, emp_id,
+                 <span class="str">"Processed by "</span> + by_emp + <span class="str">" thread:"</span> +
+                 std::<span class="fn">to_string</span>((<span class="type">long</span>)<span class="fn">pthread_self</span>()));
+}</code></pre>
+
+      <hr style="margin:40px 0;opacity:0.3">
+
+      <!-- REPORTS -->
+      <h3>Page 9: Branch Reports</h3>
+      <div class="screenshot">
+        <img src="../assets/09_reports.png" alt="NexBank Branch Reports Page">
+        <div class="screenshot-caption">Branch Reports — Daily Summary, Branch P&L, and Audit Trail (pipe IPC) report
+          cards. Monthly Transaction Volume bar chart and Branch KPIs (CASA Ratio, NPA, Loan Disbursals, etc.).</div>
+      </div>
+
+      <h4>What This Page Does</h4>
+      <p>Provides three downloadable PDF reports — <strong>Daily Summary</strong>, <strong>Branch P&amp;L</strong>, and
+        <strong>Audit Trail</strong>. Also displays a monthly transaction volume chart (Oct–Apr) and Branch KPIs. The
+        <strong>Audit Trail</strong> report is particularly significant — it contains all audit entries written through
+        the <strong>pipe IPC</strong> mechanism.</p>
+
+      <h4>OS Concepts on This Page</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Report</th>
+            <th>Concept</th>
+            <th>Connection</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Audit Trail</strong></td>
+            <td><span class="tag tag-ipc">Pipe IPC</span></td>
+            <td>All entries in the audit trail were written through the <code>pipe()</code> mechanism — worker threads →
+              <code>write(pipe_fd_[1])</code> → reader thread → <code>read(pipe_fd_[0])</code> → stored for report</td>
+          </tr>
+          <tr>
+            <td><strong>Daily Summary</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td>Generating the daily summary requires locked reads across customers, transactions, and attendance
+              modules</td>
+          </tr>
+          <tr>
+            <td><strong>Branch P&L</strong></td>
+            <td><span class="tag tag-mutex">Mutex Lock</span></td>
+            <td>Revenue figures computed from locked access to payroll and customer balance data</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">💡 Audit Trail = Pipe IPC in Action</div>
+        <p>The Audit Trail report is a <strong>direct output of the pipe-based IPC system</strong>. Every action across
+          the system — login, transfer, approval, attendance — flows through the <code>AuditLogger</code> pipe. The
+          reader thread on the other end of the pipe collects and timestamps each entry, creating a comprehensive audit
+          trail that is both asynchronous and thread-safe.</p>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 8: TOPIC 1 — PROCESS MANAGEMENT (POSIX THREADS)
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <hr>
+
+    <div class="section" id="topic1">
+      <div class="section-number">Section 09</div>
+      <h2>Topic 1: Process Management — <span class="gold">POSIX Threads</span></h2>
+
+      <h3>Theory: What are Threads?</h3>
+      <p>A <strong>thread</strong> is a lightweight unit of execution within a process. Unlike processes, threads within
+        the same process share the same memory space (code, data, heap), but each thread has its own
+        <strong>stack</strong>, <strong>registers</strong>, and <strong>program counter</strong>. POSIX Threads
+        (pthreads) is the standard threading API on Unix/Linux systems.</p>
+
+      <div class="callout callout-note">
+        <div class="callout-title">Key APIs Used in NexBank</div>
+        <p><code>pthread_create()</code> — create a new thread<br>
+          <code>pthread_detach()</code> — make thread independent (auto-cleanup on exit)<br>
+          <code>pthread_join()</code> — wait for thread to finish<br>
+          <code>pthread_self()</code> — get current thread's ID
+        </p>
+      </div>
+
+      <h3>Implementation 1: Thread-Per-Client Model (emp_server.cpp)</h3>
+      <p>The TCP server uses the <strong>thread-per-client</strong> architecture — for every new frontend connection, a
+        new POSIX thread is created to handle that client's requests independently.</p>
+
+      <pre data-lang="C++ — emp_server.cpp"><code><span class="kw">void</span> <span class="fn">EmpServer::acceptLoop</span>() {
+    <span class="kw">while</span> (running_) {
+        <span class="type">int</span> client_fd = <span class="fn">accept</span>(server_fd_, (<span class="kw">struct</span> <span class="type">sockaddr</span>*)&addr, &addrlen);
+        <span class="kw">if</span> (client_fd < <span class="num">0</span>) <span class="kw">continue</span>;
+
+        <span class="cm">// OS Concept: Create a new thread for each client connection</span>
+        <span class="type">pthread_t</span> tid;
+        <span class="type">int</span>* fd_ptr = <span class="kw">new</span> <span class="type">int</span>(client_fd);
+        <span class="fn">pthread_create</span>(&tid, <span class="kw">nullptr</span>, handleClientStatic, fd_ptr);
+        <span class="fn">pthread_detach</span>(tid);  <span class="cm">// Detach: thread cleans up on its own</span>
+
+        std::cout << <span class="str">"[Server] Client connected → thread "</span> << tid << <span class="str">"\\n"</span>;
+    }
+}</code></pre>
+
+      <div class="flow-box">Thread Lifecycle in NexBank:
+
+        [Frontend Browser]
+        │
+        ▼ HTTP POST to port 8080
+        [TCP Server — accept()]
+        │
+        ▼ pthread_create() — new thread spawned
+        [Client Thread]
+        │
+        ├─▶ Read JSON from socket
+        ├─▶ Parse action (login, transfer, etc.)
+        ├─▶ Call appropriate module (EmployeeStore, CustomerStore, etc.)
+        ├─▶ Write JSON response to socket
+        └─▶ close(fd) — thread exits, auto-cleaned (detached)</div>
+
+      <h3>Implementation 2: Dedicated Worker Thread (approval.cpp)</h3>
+      <p>The Approval Queue has a <strong>dedicated background thread</strong> that runs continuously, waiting for new
+        approval requests via a condition variable:</p>
+
+      <pre data-lang="C++ — approval.cpp"><code><span class="fn">ApprovalQueue::ApprovalQueue</span>(<span class="type">AuditLogger</span>* logger) : logger_(logger), running_(<span class="kw">true</span>) {
+    <span class="fn">pthread_mutex_init</span>(&mtx_, <span class="kw">nullptr</span>);
+    <span class="fn">pthread_cond_init</span>(&cond_, <span class="kw">nullptr</span>);
+    <span class="fn">sem_init</span>(&process_sem_, <span class="num">0</span>, <span class="num">3</span>);
+
+    <span class="cm">// OS Concept: Dedicated worker thread — runs for entire server lifetime</span>
+    <span class="fn">pthread_create</span>(&worker_, <span class="kw">nullptr</span>, workerEntry, <span class="kw">this</span>);
+}</code></pre>
+
+      <h3>Implementation 3: Audit Reader Thread (audit_logger.cpp)</h3>
+      <p>The Audit Logger has a <strong>dedicated reader thread</strong> that continuously reads from the pipe's
+        read-end:</p>
+
+      <pre data-lang="C++ — audit_logger.cpp"><code><span class="fn">AuditLogger::AuditLogger</span>() {
+    <span class="fn">pipe</span>(pipe_fd_);  <span class="cm">// Create pipe: pipe_fd_[0]=read, pipe_fd_[1]=write</span>
+
+    <span class="cm">// OS Concept: Dedicated thread for consuming pipe messages</span>
+    <span class="fn">pthread_create</span>(&reader_thread_, <span class="kw">nullptr</span>, readerEntry, <span class="kw">this</span>);
+}</code></pre>
+
+      <h3>Thread Summary in NexBank</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Thread Type</th>
+            <th>Creation Point</th>
+            <th>Lifecycle</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Client Handler Thread</strong></td>
+            <td><code>emp_server.cpp</code> accept loop</td>
+            <td>Short-lived (per request)</td>
+            <td>Handle one frontend connection, process API call, return response</td>
+          </tr>
+          <tr>
+            <td><strong>Approval Worker Thread</strong></td>
+            <td><code>approval.cpp</code> constructor</td>
+            <td>Long-lived (entire server lifetime)</td>
+            <td>Process approval requests from priority queue using cond_wait</td>
+          </tr>
+          <tr>
+            <td><strong>Audit Reader Thread</strong></td>
+            <td><code>audit_logger.cpp</code> constructor</td>
+            <td>Long-lived (entire server lifetime)</td>
+            <td>Read and print audit entries from pipe read-end</td>
+          </tr>
+          <tr>
+            <td><strong>Main Thread</strong></td>
+            <td><code>main.cpp</code></td>
+            <td>Entire process lifetime</td>
+            <td>Initialize all modules, start server, handle shutdown</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 9: TOPIC 2 — SYNCHRONIZATION (MUTEX, SEMAPHORE, CONDITION VAR)
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <hr>
+
+    <div class="section" id="topic2">
+      <div class="section-number">Section 10</div>
+      <h2>Topic 2: Synchronization — <span class="gold">Mutex, Semaphore, Condition Variable</span></h2>
+
+      <h3>Why Synchronization?</h3>
+      <p>When multiple threads access shared data concurrently, <strong>race conditions</strong> can occur — two threads
+        reading and writing the same variable simultaneously can produce corrupt data. OS synchronization primitives
+        prevent this:</p>
+
+      <h3>A. Mutex Locks (Mutual Exclusion)</h3>
+      <p>A <strong>mutex</strong> ensures that only one thread can access a critical section at a time. NexBank uses
+        <strong>three levels</strong> of mutex locking:</p>
+
+      <h4>Level 1: Map-Level Mutex (Coarse-Grained)</h4>
+      <pre data-lang="C++ — customer.cpp"><code><span class="cm">// Protects the entire accounts map during lookup/insert</span>
+<span class="type">pthread_mutex_t</span> map_mutex_;
+
+<span class="type">Account</span>* <span class="fn">CustomerStore::findAccount</span>(<span class="kw">const</span> std::string& acc_no) {
+    <span class="fn">pthread_mutex_lock</span>(&map_mutex_);      <span class="cm">// Lock map</span>
+    <span class="kw">auto</span> it = accounts_.<span class="fn">find</span>(acc_no);
+    <span class="type">Account</span>* result = (it != accounts_.end()) ? it->second : <span class="kw">nullptr</span>;
+    <span class="fn">pthread_mutex_unlock</span>(&map_mutex_);    <span class="cm">// Unlock map</span>
+    <span class="kw">return</span> result;
+}</code></pre>
+
+      <h4>Level 2: Per-Object Mutex (Fine-Grained)</h4>
+      <pre data-lang="C++ — employee.h / customer.h"><code><span class="cm">// Each Employee has its own mutex — two threads can modify</span>
+<span class="cm">// different employees simultaneously without blocking each other</span>
+<span class="kw">struct</span> <span class="type">Employee</span> {
+    std::string id, name, password;
+    <span class="type">pthread_mutex_t</span> mtx;  <span class="cm">// Per-employee mutex</span>
+};
+
+<span class="kw">struct</span> <span class="type">Account</span> {
+    std::string acc_no;
+    <span class="type">double</span> balance;
+    <span class="type">pthread_mutex_t</span> mtx;  <span class="cm">// Per-account mutex</span>
+};</code></pre>
+
+      <h4>Level 3: Module-Level Mutex</h4>
+      <pre data-lang="C++ — attendance.cpp / payroll.cpp"><code><span class="cm">// Protects the records vector in AttendanceManager</span>
+<span class="fn">pthread_mutex_lock</span>(&mutex_);
+records_.<span class="fn">push_back</span>(rec);        <span class="cm">// Critical section: write to shared vector</span>
+<span class="fn">pthread_mutex_unlock</span>(&mutex_);
+
+<span class="cm">// Protects payroll records map in PayrollEngine</span>
+<span class="fn">pthread_mutex_lock</span>(&mutex_);
+<span class="kw">for</span> (<span class="kw">auto</span>& [k, r] : records_) r.status = <span class="str">"paid"</span>;
+<span class="fn">pthread_mutex_unlock</span>(&mutex_);</code></pre>
+
+      <div class="callout callout-important">
+        <div class="callout-title">⚠ Mutex Count in NexBank</div>
+        <p>The project uses <strong>12+ mutex instances</strong>: 1 map mutex + 6 per-employee mutexes (EmployeeStore),
+          1 map mutex + 7 per-account mutexes (CustomerStore), 1 attendance mutex, 1 payroll mutex, 1 memory pool mutex,
+          1 approval queue mutex. This mirrors how real operating systems use fine-grained locking for performance.</p>
+      </div>
+
+      <h3>B. Semaphores (Counting Synchronization)</h3>
+      <p>Unlike a mutex (binary: locked/unlocked), a <strong>semaphore</strong> allows up to N threads to enter a
+        section concurrently. NexBank uses two counting semaphores:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Semaphore</th>
+            <th>File</th>
+            <th>Value</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>transfer_sem_</code></td>
+            <td>customer.cpp</td>
+            <td>5</td>
+            <td>Max 5 concurrent fund transfers (prevents system overload)</td>
+          </tr>
+          <tr>
+            <td><code>process_sem_</code></td>
+            <td>approval.cpp</td>
+            <td>3</td>
+            <td>Max 3 concurrent approval processing operations</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre data-lang="C++ — customer.cpp"><code><span class="cm">// Initialization: allow up to 5 concurrent transfers</span>
+<span class="fn">sem_init</span>(&transfer_sem_, <span class="num">0</span>, <span class="num">5</span>);  <span class="cm">// 0 = not shared between processes</span>
+
+<span class="cm">// Usage in transfer():</span>
+<span class="fn">sem_wait</span>(&transfer_sem_);  <span class="cm">// Decrement: if count=0, thread blocks here</span>
+<span class="cm">// ... perform transfer ...</span>
+<span class="fn">sem_post</span>(&transfer_sem_);  <span class="cm">// Increment: unblock one waiting thread</span>
+
+<span class="cm">// Cleanup</span>
+<span class="fn">sem_destroy</span>(&transfer_sem_);</code></pre>
+
+      <div class="flow-box">Semaphore State During Concurrent Transfers:
+
+        Thread 1: sem_wait() → count = 4 → proceeds
+        Thread 2: sem_wait() → count = 3 → proceeds
+        Thread 3: sem_wait() → count = 2 → proceeds
+        Thread 4: sem_wait() → count = 1 → proceeds
+        Thread 5: sem_wait() → count = 0 → proceeds
+        Thread 6: sem_wait() → count = 0 → ⛔ BLOCKED (waits)
+        Thread 1: sem_post() → count = 1 → Thread 6 unblocked!</div>
+
+      <h3>C. Condition Variables (Thread Signaling)</h3>
+      <p>A <strong>condition variable</strong> allows one thread to signal another thread that a condition has changed.
+        NexBank uses this in the Approval Queue — the worker thread sleeps until new approval requests arrive:</p>
+
+      <pre data-lang="C++ — approval.cpp"><code><span class="cm">// PRODUCER: When a new approval request is enqueued</span>
+<span class="kw">void</span> <span class="fn">ApprovalQueue::enqueue</span>(<span class="kw">const</span> <span class="type">ApprovalRequest</span>& req) {
+    <span class="fn">pthread_mutex_lock</span>(&mtx_);
+    pq_.<span class="fn">push</span>(req);
+    <span class="fn">pthread_cond_signal</span>(&cond_);  <span class="cm">// Wake up the worker thread!</span>
+    <span class="fn">pthread_mutex_unlock</span>(&mtx_);
+}
+
+<span class="cm">// CONSUMER: Worker thread waits for signal</span>
+<span class="kw">void</span> <span class="fn">ApprovalQueue::workerLoop</span>() {
+    <span class="kw">while</span> (running_) {
+        <span class="fn">pthread_mutex_lock</span>(&mtx_);
+        <span class="kw">while</span> (pq_.empty() && running_)
+            <span class="fn">pthread_cond_wait</span>(&cond_, &mtx_);  <span class="cm">// Sleep until signaled</span>
+        <span class="cm">// ... process request ...</span>
+    }
+}</code></pre>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">💡 Why while-loop, not if-statement?</div>
+        <p><code>pthread_cond_wait()</code> can experience <strong>spurious wakeups</strong> — the thread may wake up
+          even when no signal was sent. Using a <code>while</code> loop re-checks the condition (queue empty?) before
+          proceeding. This is a standard OS best practice for condition variables.</p>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 10: TOPIC 3 — DEADLOCKS (PREVENTION + BANKER'S ALGORITHM)
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <hr>
+
+    <div class="section" id="topic3">
+      <div class="section-number">Section 11</div>
+      <h2>Topic 3: Deadlocks — <span class="gold">Prevention &amp; Banker's Algorithm</span></h2>
+
+      <h3>A. Deadlock Theory</h3>
+      <p>A <strong>deadlock</strong> occurs when two or more threads are blocked forever, each waiting for a resource
+        held by another. Four conditions must hold simultaneously (Coffman conditions):</p>
+      <ol>
+        <li><strong>Mutual Exclusion</strong> — Resources cannot be shared (mutex locks)</li>
+        <li><strong>Hold and Wait</strong> — Thread holds one resource while waiting for another</li>
+        <li><strong>No Preemption</strong> — Resources cannot be forcibly taken from a thread</li>
+        <li><strong>Circular Wait</strong> — Thread A waits for B, B waits for A</li>
+      </ol>
+
+      <h3>B. The Deadlock Scenario in NexBank</h3>
+      <p>During a fund transfer, two accounts must be locked simultaneously. Consider this scenario:</p>
+
+      <div class="flow-box">WITHOUT Deadlock Prevention:
+
+        Thread 1: transfer(NB-10042024 → NB-10042025)
+        ├─ Lock NB-10042024 ✓
+        └─ Waiting to Lock NB-10042025... ⛔ BLOCKED
+
+        Thread 2: transfer(NB-10042025 → NB-10042024)
+        ├─ Lock NB-10042025 ✓
+        └─ Waiting to Lock NB-10042024... ⛔ BLOCKED
+
+        ❌ DEADLOCK! Both threads hold one lock and wait for the other.</div>
+
+      <h3>C. Deadlock Prevention — Ordered Locking</h3>
+      <p>NexBank eliminates circular wait by <strong>always locking the account with the lower account number
+          first</strong>:</p>
+
+      <pre data-lang="C++ — customer.cpp"><code><span class="cm">// OS Concept: DEADLOCK PREVENTION via ordered mutex acquisition</span>
+<span class="cm">// Always lock lower account number first → eliminates circular wait</span>
+<span class="type">Account</span>* first  = (from < to) ? src : dst;
+<span class="type">Account</span>* second = (from < to) ? dst : src;
+
+<span class="fn">pthread_mutex_lock</span>(&first->mtx);   <span class="cm">// Always lower account first</span>
+<span class="fn">pthread_mutex_lock</span>(&second->mtx);  <span class="cm">// Then higher account</span>
+
+<span class="cm">// ... critical section: modify balances ...</span>
+
+<span class="fn">pthread_mutex_unlock</span>(&second->mtx);
+<span class="fn">pthread_mutex_unlock</span>(&first->mtx);</code></pre>
+
+      <div class="flow-box">WITH Deadlock Prevention (Ordered Locking):
+
+        Thread 1: transfer(NB-10042024 → NB-10042025)
+        ├─ Lower = NB-10042024 → Lock NB-10042024 ✓
+        └─ Lock NB-10042025 ✓ (available)
+
+        Thread 2: transfer(NB-10042025 → NB-10042024)
+        ├─ Lower = NB-10042024 → Waiting to Lock NB-10042024... (held by Thread 1)
+        └─ Thread 2 waits — NO circular dependency!
+
+        ✅ Thread 1 finishes → unlocks both → Thread 2 proceeds safely.</div>
+
+      <h3>D. Banker's Algorithm — Safe State Check</h3>
+      <p>Before every transfer, the system checks whether the transfer would leave the system in a <strong>safe
+          state</strong> using the <strong>Banker's Algorithm</strong>. A state is safe if there exists a sequence in
+        which all accounts can meet their minimum balance requirements.</p>
+
+      <pre data-lang="C++ — customer.cpp"><code><span class="type">bool</span> <span class="fn">CustomerStore::isSafeState</span>(<span class="kw">const</span> std::string& from_acc, <span class="kw">double</span> amount) {
+    <span class="fn">pthread_mutex_lock</span>(&banker_mutex_);
+
+    <span class="cm">// Simulate post-transfer state</span>
+    <span class="kw">double</span> available = getTotalLiquidity() - getTotalAllocated();
+    <span class="kw">double</span> post_balance = <span class="fn">findAccount</span>(from_acc)->balance - amount;
+
+    <span class="cm">// Check: would source account fall below minimum?</span>
+    <span class="kw">if</span> (post_balance < MIN_BALANCE) {
+        <span class="fn">pthread_mutex_unlock</span>(&banker_mutex_);
+        <span class="kw">return</span> <span class="kw">false</span>;  <span class="cm">// UNSAFE: balance too low</span>
+    }
+
+    <span class="cm">// Check: can all accounts still meet their minimum requirements?</span>
+    <span class="type">bool</span> safe = <span class="kw">true</span>;
+    <span class="kw">auto</span> allAccounts = <span class="fn">getAllAccounts</span>();
+    <span class="kw">double</span> work = available - amount;
+    std::vector<<span class="type">bool</span>> finish(allAccounts.size(), <span class="kw">false</span>);
+
+    <span class="kw">bool</span> progress = <span class="kw">true</span>;
+    <span class="kw">while</span> (progress) {
+        progress = <span class="kw">false</span>;
+        <span class="kw">for</span> (<span class="type">size_t</span> i = <span class="num">0</span>; i < allAccounts.size(); ++i) {
+            <span class="kw">if</span> (!finish[i]) {
+                <span class="kw">double</span> need = allocated_[allAccounts[i]->acc_no];
+                <span class="kw">if</span> (need <= work) {
+                    work += allAccounts[i]->balance;
+                    finish[i] = <span class="kw">true</span>;
+                    progress = <span class="kw">true</span>;
+                }
+            }
+        }
+    }
+
+    <span class="kw">for</span> (<span class="type">bool</span> f : finish) <span class="kw">if</span> (!f) safe = <span class="kw">false</span>;
+    <span class="fn">pthread_mutex_unlock</span>(&banker_mutex_);
+    <span class="kw">return</span> safe;
+}</code></pre>
+
+      <div class="callout callout-important">
+        <div class="callout-title">⚠ Banker's Algorithm in Action</div>
+        <p><strong>Example:</strong> Account NB-10042024 has ₹2,84,750. A transfer of ₹2,80,000 is requested. The
+          Banker's Algorithm checks: if this transfer proceeds, the remaining balance (₹4,750) is below minimum. It also
+          checks if all <em>other</em> accounts can still function with the reduced system liquidity. If any account
+          would be left in a state where it can't meet obligations → transfer is <strong>REJECTED</strong> as unsafe.
+        </p>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 11: TOPIC 4+5 — MEMORY MANAGEMENT + IPC (PIPES & SOCKETS)
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <hr>
+
+    <div class="section" id="topic4">
+      <div class="section-number">Section 12</div>
+      <h2>Topic 4: Memory Management — <span class="gold">Slab Allocator</span></h2>
+
+      <h3>Theory: Memory Management in Operating Systems</h3>
+      <p>An OS manages memory using techniques like <strong>paging</strong> (dividing memory into fixed-size pages),
+        <strong>segmentation</strong>, and <strong>slab allocation</strong> (pre-allocating pools for specific object
+        sizes). NexBank implements a custom <strong>slab allocator</strong> that simulates how the Linux kernel
+        allocates objects.</p>
+
+      <h3>Implementation: MemoryPool (memory_pool.h)</h3>
+      <pre data-lang="C++ — memory_pool.h"><code><span class="kw">class</span> <span class="type">MemoryPool</span> {
+<span class="kw">public</span>:
+    <span class="fn">MemoryPool</span>(<span class="type">size_t</span> size = <span class="num">131072</span>) : size_(size), offset_(<span class="num">0</span>) {
+        pool_ = <span class="kw">new</span> <span class="type">char</span>[size_];  <span class="cm">// 128KB fixed memory pool</span>
+        <span class="fn">pthread_mutex_init</span>(&mtx_, <span class="kw">nullptr</span>);
+        std::cout << <span class="str">"[MemoryPool] Allocated "</span> << size_/<span class="num">1024</span> << <span class="str">"KB slab\\n"</span>;
+    }
+
+    <span class="kw">template</span><<span class="kw">typename</span> <span class="type">T</span>>
+    <span class="type">T</span>* <span class="fn">allocate</span>() {
+        <span class="fn">pthread_mutex_lock</span>(&mtx_);  <span class="cm">// Thread-safe allocation</span>
+        <span class="type">size_t</span> aligned = (<span class="kw">sizeof</span>(<span class="type">T</span>) + <span class="num">7</span>) & ~<span class="num">7</span>;  <span class="cm">// 8-byte alignment</span>
+        <span class="kw">if</span> (offset_ + aligned > size_) {
+            <span class="fn">pthread_mutex_unlock</span>(&mtx_);
+            <span class="kw">throw</span> std::runtime_error(<span class="str">"Pool exhausted"</span>);
+        }
+        <span class="type">void</span>* ptr = pool_ + offset_;
+        offset_ += aligned;
+        block_count_++;
+        <span class="fn">pthread_mutex_unlock</span>(&mtx_);
+        <span class="kw">return</span> <span class="kw">new</span>(ptr) <span class="type">T</span>();  <span class="cm">// Placement new — construct in pool</span>
+    }
+
+    <span class="type">double</span> <span class="fn">usagePercent</span>() <span class="kw">const</span> {
+        <span class="kw">return</span> (<span class="type">double</span>)offset_ / size_ * <span class="num">100.0</span>;
+    }
+
+<span class="kw">private</span>:
+    <span class="type">char</span>* pool_;             <span class="cm">// The raw memory slab</span>
+    <span class="type">size_t</span> size_, offset_;   <span class="cm">// Total size and current allocation pointer</span>
+    <span class="type">int</span> block_count_ = <span class="num">0</span>;    <span class="cm">// Number of allocated blocks</span>
+    <span class="type">pthread_mutex_t</span> mtx_;   <span class="cm">// Thread-safe allocation</span>
+};</code></pre>
+
+      <div class="flow-box">Memory Pool Layout (128KB):
+
+        ┌─────────┬─────────┬─────────┬─────────┬─────────────────────┐
+        │ Emp-001 │ Emp-002 │ Emp-003 │ Acc-001 │ Free Space... │
+        │ 256 B │ 256 B │ 256 B │ 128 B │ │
+        └─────────┴─────────┴─────────┴─────────┴─────────────────────┘
+        ▲ offset_ = 896 B ▲ size_ = 131072 B
+
+        Usage: 0.7% (896 / 131072 bytes)
+        Blocks allocated: 4</div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">💡 Why Slab Allocation?</div>
+        <p>In real operating systems, the Linux kernel uses slab allocation (via <code>kmem_cache</code>) to efficiently
+          allocate frequently-used objects like <code>task_struct</code> (process descriptors). NexBank's MemoryPool
+          mirrors this: instead of calling <code>malloc()</code> for every Employee/Account, objects are placed into a
+          <strong>pre-allocated contiguous memory block</strong>, reducing fragmentation and allocation overhead.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="section" id="topic5">
+      <div class="section-number">Section 13</div>
+      <h2>Topic 5: I/O &amp; File Management — <span class="gold">IPC via Pipes &amp; Sockets</span></h2>
+
+      <h3>A. IPC via Pipes — Audit Logger</h3>
+      <p>A <strong>pipe</strong> is a unidirectional communication channel between threads/processes. NexBank uses
+        <code>pipe()</code> for asynchronous audit logging — worker threads write log entries into the pipe, and a
+        dedicated reader thread consumes and prints them.</p>
+
+      <pre data-lang="C++ — audit_logger.cpp"><code><span class="fn">AuditLogger::AuditLogger</span>() {
+    <span class="fn">pipe</span>(pipe_fd_);  <span class="cm">// pipe_fd_[0] = read end, pipe_fd_[1] = write end</span>
+    <span class="fn">pthread_create</span>(&reader_thread_, <span class="kw">nullptr</span>, readerEntry, <span class="kw">this</span>);
+}
+
+<span class="cm">// PRODUCER — called from any worker thread</span>
+<span class="kw">void</span> <span class="fn">AuditLogger::log</span>(<span class="kw">const</span> std::string& category, <span class="kw">const</span> std::string& id,
+                      <span class="kw">const</span> std::string& detail) {
+    std::string msg = <span class="str">"["</span> + timestamp() + <span class="str">"] "</span> + category + <span class="str">" | "</span> + id + <span class="str">" | "</span> + detail + <span class="str">"\\n"</span>;
+    <span class="fn">write</span>(pipe_fd_[<span class="num">1</span>], msg.c_str(), msg.size());  <span class="cm">// Write to pipe</span>
+}
+
+<span class="cm">// CONSUMER — dedicated reader thread</span>
+<span class="kw">void</span> <span class="fn">AuditLogger::readerLoop</span>() {
+    <span class="type">char</span> buf[<span class="num">512</span>];
+    <span class="kw">while</span> (<span class="kw">true</span>) {
+        <span class="type">ssize_t</span> n = <span class="fn">read</span>(pipe_fd_[<span class="num">0</span>], buf, <span class="kw">sizeof</span>(buf) - <span class="num">1</span>);  <span class="cm">// Blocks until data</span>
+        <span class="kw">if</span> (n <= <span class="num">0</span>) <span class="kw">break</span>;
+        buf[n] = <span class="str">'\\0'</span>;
+        std::cout << <span class="str">"[AUDIT] "</span> << buf;
+    }
+}</code></pre>
+
+      <div class="flow-box">Pipe-Based Producer-Consumer Pattern:
+
+        Thread 1 (Login) ──write()──┐
+        Thread 2 (Transfer) ──write()──┤ ┌──────────────┐
+        Thread 3 (Approval) ──write()──┼────►│ pipe_fd_[1] │
+        Thread 4 (Attendance)──write()──┤ │ (write end) │
+        Thread 5 (Payroll) ──write()──┘ └──────┬───────┘
+        │ kernel buffer
+        ┌──────┴───────┐
+        │ pipe_fd_[0] │
+        │ (read end) │
+        └──────┬───────┘
+        │
+        ┌──────▼───────┐
+        │ Reader Thread │
+        │ → stdout │
+        └──────────────┘</div>
+
+      <h3>B. IPC via TCP Sockets — Frontend-Backend Communication</h3>
+      <p>The C++ backend runs a <strong>TCP socket server</strong> on port 8080. The frontend sends JSON-encoded API
+        requests via HTTP POST, and the server responds with JSON:</p>
+
+      <pre data-lang="C++ — emp_server.cpp"><code><span class="kw">void</span> <span class="fn">EmpServer::start</span>() {
+    server_fd_ = <span class="fn">socket</span>(AF_INET, SOCK_STREAM, <span class="num">0</span>);  <span class="cm">// Create TCP socket</span>
+
+    <span class="type">int</span> opt = <span class="num">1</span>;
+    <span class="fn">setsockopt</span>(server_fd_, SOL_SOCKET, SO_REUSEADDR, &opt, <span class="kw">sizeof</span>(opt));
+
+    <span class="type">struct</span> <span class="type">sockaddr_in</span> addr;
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = INADDR_ANY;
+    addr.sin_port = <span class="fn">htons</span>(<span class="num">8080</span>);
+
+    <span class="fn">bind</span>(server_fd_, (<span class="kw">struct</span> <span class="type">sockaddr</span>*)&addr, <span class="kw">sizeof</span>(addr));
+    <span class="fn">listen</span>(server_fd_, <span class="num">10</span>);  <span class="cm">// Queue up to 10 pending connections</span>
+
+    std::cout << <span class="str">"[Server] Listening on port 8080\\n"</span>;
+    <span class="fn">acceptLoop</span>();  <span class="cm">// Enter accept loop → pthread_create per client</span>
+}</code></pre>
+
+      <h3>C. File I/O — JSON Database (database.cpp)</h3>
+      <p>The Database module persists all employee and customer data to a JSON file:</p>
+
+      <pre data-lang="C++ — database.cpp"><code><span class="type">bool</span> <span class="fn">Database::save</span>() {
+    std::<span class="type">ofstream</span> f(filename_);
+    <span class="kw">if</span> (!f.is_open()) <span class="kw">return</span> <span class="kw">false</span>;
+
+    <span class="cm">// Hand-rolled JSON serialization</span>
+    f << <span class="str">"{\\n  \\"employees\\": [\\n"</span>;
+    <span class="kw">auto</span> emps = empStore_-><span class="fn">getAllEmployees</span>();
+    <span class="kw">for</span> (<span class="type">size_t</span> i = <span class="num">0</span>; i < emps.size(); ++i) {
+        f << <span class="str">"    {\\"id\\":\\""</span> << emps[i]->id << <span class="str">"\\", \\"name\\":\\""</span> << emps[i]->name << <span class="str">"\\"}\\n"</span>;
+    }
+    f << <span class="str">"  ]\\n}\\n"</span>;
+    f.<span class="fn">close</span>();
+    <span class="kw">return</span> <span class="kw">true</span>;
+}</code></pre>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+     PART 12: FILE ANALYSIS + TEAM + BUILD + CONCLUSION
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+    <hr>
+
+    <!-- FILE-BY-FILE ANALYSIS -->
+    <div class="section" id="files">
+      <div class="section-number">Section 14</div>
+      <h2>File-by-File <span class="gold">Source Code Analysis</span></h2>
+
+      <h3>1. main.cpp — Entry Point (92 lines)</h3>
+      <p>Initializes the entire system: MemoryPool → AuditLogger → EmployeeStore → CustomerStore → AttendanceManager →
+        PayrollEngine → ApprovalQueue → Database → EmpServer.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>OS Concept</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>main()</code></td>
+            <td><span class="tag tag-thread">System Calls</span></td>
+            <td>Module initialization, dependency injection, signal handling for graceful shutdown</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2. memory_pool.h — Slab Allocator (82 lines)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>OS Concept</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>allocate&lt;T&gt;()</code></td>
+            <td><span class="tag tag-mem">Memory Pool</span></td>
+            <td>Allocate object from 128KB pool using placement new</td>
+          </tr>
+          <tr>
+            <td><code>usagePercent()</code></td>
+            <td><span class="tag tag-mem">Memory Pool</span></td>
+            <td>Reports pool utilization percentage</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3. audit_logger.h/.cpp — Async Audit Logger (93 lines)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>OS Concept</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>AuditLogger()</code></td>
+            <td><span class="tag tag-ipc">Pipe IPC</span></td>
+            <td>Creates pipe, spawns reader thread</td>
+          </tr>
+          <tr>
+            <td><code>log()</code></td>
+            <td><span class="tag tag-ipc">Pipe IPC</span></td>
+            <td>Writes formatted log entry to pipe write-end</td>
+          </tr>
+          <tr>
+            <td><code>readerLoop()</code></td>
+            <td><span class="tag tag-thread">Thread</span></td>
+            <td>Dedicated consumer thread reading from pipe read-end</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4. employee.h/.cpp — Employee Store (190 lines)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>OS Concept</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>login()</code></td>
+            <td><span class="tag tag-mutex">Mutex</span></td>
+            <td>Map mutex + per-employee mutex for auth check</td>
+          </tr>
+          <tr>
+            <td><code>addEmployee()</code></td>
+            <td><span class="tag tag-mem">Memory Pool</span></td>
+            <td>Allocates Employee from slab, initializes per-object mutex</td>
+          </tr>
+          <tr>
+            <td><code>getAllEmployees()</code></td>
+            <td><span class="tag tag-mutex">Mutex</span></td>
+            <td>Locked iteration of employees map</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>5. customer.h/.cpp — Customer Store (304 lines)</h3>
+      <p><strong>The most OS-intensive file in the project.</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>OS Concept</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>transfer()</code></td>
+            <td><span class="tag tag-sem">Semaphore</span> <span class="tag tag-deadlock">Banker's</span> <span
+                class="tag tag-deadlock">Deadlock Prev.</span> <span class="tag tag-mutex">Mutex</span></td>
+            <td>7-step OS pipeline: sem → banker's → ordered lock → transfer → unlock → sem_post → audit</td>
+          </tr>
+          <tr>
+            <td><code>isSafeState()</code></td>
+            <td><span class="tag tag-deadlock">Banker's Algorithm</span></td>
+            <td>Verifies safe state before transfer commitment</td>
+          </tr>
+          <tr>
+            <td><code>createAccount()</code></td>
+            <td><span class="tag tag-mem">Memory Pool</span> <span class="tag tag-mutex">Mutex</span></td>
+            <td>Slab allocation + mutex-protected map insertion</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>6. approval.h/.cpp — Approval Queue (189 lines)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>OS Concept</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>enqueue()</code></td>
+            <td><span class="tag tag-sched">Priority Queue</span> <span class="tag tag-mutex">Cond Var</span></td>
+            <td>Pushes request, signals worker thread</td>
+          </tr>
+          <tr>
+            <td><code>workerLoop()</code></td>
+            <td><span class="tag tag-mutex">Cond Variable</span> <span class="tag tag-sem">Semaphore</span></td>
+            <td>Sleeps until signaled, picks highest-priority item, processes with semaphore gate</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>7. emp_server.h/.cpp — TCP Server (395 lines)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>OS Concept</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>start()</code></td>
+            <td><span class="tag tag-ipc">Socket IPC</span></td>
+            <td>socket(), bind(), listen() — creates TCP server</td>
+          </tr>
+          <tr>
+            <td><code>acceptLoop()</code></td>
+            <td><span class="tag tag-thread">Threads</span></td>
+            <td>accept() + pthread_create() per client</td>
+          </tr>
+          <tr>
+            <td><code>handleClient()</code></td>
+            <td><span class="tag tag-thread">Thread</span></td>
+            <td>JSON routing to appropriate module handler</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>8. frontend/index.html — SPA (1830 lines)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Lines</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CSS Design System (Aureum Elite)</td>
+            <td>1–567</td>
+            <td>Premium dark theme with gold accents, glassmorphism, animations</td>
+          </tr>
+          <tr>
+            <td>Login Screen</td>
+            <td>572–597</td>
+            <td>Dual-panel login with branding</td>
+          </tr>
+          <tr>
+            <td>Dashboard</td>
+            <td>651–700</td>
+            <td>OS concept bar, KPIs, pending approvals, branch activity</td>
+          </tr>
+          <tr>
+            <td>Customers / Transactions / Approvals</td>
+            <td>702–813</td>
+            <td>Tables, modals, priority-sorted approval cards</td>
+          </tr>
+          <tr>
+            <td>Employees / Attendance / Payroll / Reports</td>
+            <td>815–923</td>
+            <td>Staff management, salary tables, report cards</td>
+          </tr>
+          <tr>
+            <td>JavaScript Engine</td>
+            <td>975–1830</td>
+            <td>API layer, data transforms, rendering, offline fallback</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <!-- TEAM DISTRIBUTION -->
+    <div class="section" id="team">
+      <div class="section-number">Section 15</div>
+      <h2>Team <span class="gold">Distribution &amp; Roles</span></h2>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-name">Member 1</div>
+          <div class="team-role">System Architect</div>
+          <div class="team-scope">Introduction, Architecture, Process Management (Threads). Files: main.cpp,
+            emp_server.cpp</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Member 2</div>
+          <div class="team-role">Synchronization Lead</div>
+          <div class="team-scope">Mutex, Semaphore, Condition Variables. Files: employee.cpp, customer.cpp,
+            approval.cpp, payroll.cpp, attendance.cpp</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Member 3</div>
+          <div class="team-role">Safety & Scheduling</div>
+          <div class="team-scope">Priority Scheduling, Deadlock Prevention, Banker's Algorithm. Files: approval.cpp,
+            customer.cpp</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Member 4</div>
+          <div class="team-role">Memory Engineer</div>
+          <div class="team-scope">Memory Pool (Slab Allocator), Pool usage tracking. Files: memory_pool.h, all files
+            using pool</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Member 5</div>
+          <div class="team-role">I/O & Frontend Lead</div>
+          <div class="team-scope">IPC (Pipes & Sockets), File I/O, Frontend Integration. Files: audit_logger.cpp,
+            emp_server.cpp, database.cpp, frontend/index.html</div>
+        </div>
+      </div>
+
+      <h3>Oral Presentation Script</h3>
+
+      <div class="script-box">
+        <strong>Member 1 (System Architect):</strong>
+        "NexBank is a full-stack banking application designed to demonstrate 13 Operating System concepts across all 6
+        syllabus units. The backend is written in C++ using POSIX APIs. The architecture follows a client-server model —
+        the frontend sends HTTP requests to a TCP socket server on port 8080. For every connection, the server spawns a
+        new thread using pthread_create(), implementing the thread-per-client model. Each thread handles one API request
+        independently, allowing multiple bank employees to use the system concurrently. The main thread initializes all
+        modules — MemoryPool, AuditLogger, EmployeeStore, CustomerStore, AttendanceManager, PayrollEngine, ApprovalQueue
+        — and starts the socket server."
+      </div>
+
+      <div class="script-box">
+        <strong>Member 2 (Synchronization Lead):</strong>
+        "Thread synchronization is critical because multiple threads access shared data structures. We use three levels
+        of mutex locking: map-level mutexes protect the entire employee/customer maps, per-object mutexes protect
+        individual employee and account records, and module-level mutexes protect the attendance and payroll records
+        vectors. We also use counting semaphores — sem_init initializes transfer_sem_ to 5, allowing maximum 5
+        concurrent fund transfers. The approval queue uses condition variables — the worker thread calls
+        pthread_cond_wait() to sleep until a new request arrives, then pthread_cond_signal() wakes it up. This prevents
+        busy-waiting and saves CPU cycles."
+      </div>
+
+      <div class="script-box">
+        <strong>Member 3 (Safety & Scheduling):</strong>
+        "For process scheduling, the approval queue uses a priority queue implemented as a min-heap. Manager-level
+        requests like Home Loans get priority 1, while Teller-level requests like FD closures get priority 3. The worker
+        thread always processes the highest-priority request first. For deadlock prevention, during fund transfers we
+        always lock the account with the lower account number first — this eliminates circular wait, one of the four
+        Coffman conditions. We also implement the Banker's Algorithm via isSafeState() — before any transfer, we
+        simulate the post-transfer state and verify that all accounts can still meet their minimum balance
+        requirements."
+      </div>
+
+      <div class="script-box">
+        <strong>Member 4 (Memory Engineer):</strong>
+        "Instead of using standard heap allocation with new/malloc, we implemented a custom memory pool — a slab
+        allocator that pre-allocates 128KB of contiguous memory. When a new Employee or Account is created, the allocate
+        function uses placement new to construct the object directly inside this pre-allocated pool. The allocation is
+        8-byte aligned for CPU efficiency. A mutex protects the pool for thread-safe allocation. This simulates how the
+        Linux kernel uses slab allocation via kmem_cache for frequently-used objects like task_struct and inode."
+      </div>
+
+      <div class="script-box">
+        <strong>Member 5 (I/O & Frontend Lead):</strong>
+        "For I/O and IPC, we use two mechanisms. First, the TCP socket server — socket(), bind(), listen(), accept() —
+        provides the communication channel between the HTML frontend and the C++ backend. Second, the audit logger uses
+        a POSIX pipe created with pipe(). Worker threads write log entries to pipe_fd_[1], and a dedicated reader thread
+        reads from pipe_fd_[0]. This creates a producer-consumer pattern where logging is completely asynchronous and
+        doesn't block the main request-handling threads. All data is persisted to disk using file I/O via ifstream and
+        ofstream in the database module."
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- BUILD & RUN -->
+    <div class="section" id="build">
+      <div class="section-number">Section 16</div>
+      <h2>Build &amp; Run <span class="gold">Instructions</span></h2>
+
+      <h4>Step 1: Compile the Backend</h4>
+      <pre data-lang="Terminal"><code><span class="kw">cd</span> NexBank_Complete/backend
+<span class="kw">make</span> clean && <span class="kw">make</span>
+<span class="cm"># Produces: nexbank_server executable</span></code></pre>
+
+      <h4>Step 2: Start the Server</h4>
+      <pre data-lang="Terminal"><code><span class="kw">./nexbank_server</span>
+<span class="cm"># Output:</span>
+<span class="cm"># [MemoryPool] Allocated 128KB slab</span>
+<span class="cm"># [AuditLogger] Pipe created, reader thread started</span>
+<span class="cm"># [Server] Listening on port 8080</span></code></pre>
+
+      <h4>Step 3: Open the Frontend</h4>
+      <pre data-lang="Terminal"><code><span class="cm"># Open in browser:</span>
+<span class="kw">open</span> frontend/index.html
+<span class="cm"># Or serve via Python for CORS:</span>
+<span class="kw">cd</span> frontend && <span class="kw">python3</span> -m http.server 3000</code></pre>
+
+      <h4>Requirements</h4>
+      <ul>
+        <li><strong>Linux / macOS</strong> — POSIX APIs (pthreads, pipes, sockets)</li>
+        <li><strong>g++ 11+</strong> — C++17 support required</li>
+        <li><strong>Modern browser</strong> — Chrome, Firefox, or Edge for frontend</li>
+        <li><strong>No external libraries</strong> — only standard POSIX and STL</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <!-- CONCLUSION -->
+    <div class="section" id="conclusion">
+      <div class="section-number">Section 17</div>
+      <h2><span class="gold">Conclusion</span></h2>
+      <p>The <strong>NexBank Employee Portal</strong> successfully demonstrates that Operating System concepts are not
+        abstract textbook theory — they are the <strong>foundation of every real-world concurrent system</strong>. Using
+        <strong>real POSIX system calls</strong> and standard C++, we built a complete banking system that:</p>
+      <ul>
+        <li>Handles concurrent clients using <strong>POSIX threads</strong> (thread-per-client model)</li>
+        <li>Protects shared data with <strong>mutex locks</strong> at three granularity levels</li>
+        <li>Throttles resource usage with <strong>counting semaphores</strong></li>
+        <li>Schedules work by <strong>priority</strong> using a min-heap queue and <strong>condition variables</strong>
+        </li>
+        <li>Prevents <strong>deadlocks</strong> through ordered lock acquisition</li>
+        <li>Verifies system safety using the <strong>Banker's Algorithm</strong></li>
+        <li>Manages memory via a custom <strong>slab allocator</strong> (128KB pool)</li>
+        <li>Implements <strong>IPC</strong> through both TCP sockets and POSIX pipes</li>
+        <li>Persists data using <strong>file I/O</strong> with JSON serialization</li>
+      </ul>
+      <p>Each concept maps directly to the OS syllabus (Units 1–6), demonstrating practical, real-world application of
+        theoretical operating system principles in a banking domain.</p>
+
+      <div class="callout callout-important">
+        <div class="callout-title">Key Takeaway</div>
+        <p>This project proves that <strong>OS concepts are the invisible infrastructure</strong> behind every
+          concurrent application. Every time a bank processes a transfer, manages employee sessions, or logs an audit
+          entry — threads are created, mutexes are locked, semaphores are checked, and pipes deliver messages.
+          Understanding these primitives is essential for building reliable, safe, and performant software systems.</p>
+      </div>
+    </div>
+
+  </div><!-- end container -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="brand">NEXBANK</div>
+    <p>Operating Systems — Complete Technical Walkthrough</p>
+    <p style="margin-top:8px;font-size:12px;color:#555">2nd Year Engineering Project · April 2026</p>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#1a2236',
+        primaryTextColor: '#e8e6e1',
+        primaryBorderColor: '#c9a84c',
+        lineColor: '#c9a84c',
+        secondaryColor: '#111827',
+        tertiaryColor: '#0a0e1a',
+        fontFamily: 'Inter, sans-serif',
+        fontSize: '14px'
+      }
+    });
+  </script>
+</body>
+
+</html>

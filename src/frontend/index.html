@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NexBank Employee Portal — Sovereign Internal Banking System leveraging OS Concepts: Threads, Mutexes, Semaphores, Banker's Algorithm, IPC">
+<title>NexBank — Sovereign Employee Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   AUREUM ELITE — Design System by Stitch MCP
+   Sovereign Vault Aesthetic · Tonal Layering · Glassmorphism · Gold Gradient
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Surface Hierarchy ─────────────────────────────────────────────────── */
+  --bg:             #0e0e10;
+  --surface:        #131315;
+  --surface-low:    #1c1b1d;
+  --surface-mid:    #201f21;
+  --surface-high:   #2a2a2c;
+  --surface-top:    #353437;
+  --surface-bright: #39393b;
+
+  /* ── Primary (Gold) ────────────────────────────────────────────────────── */
+  --gold:           #f5be3c;
+  --gold-deep:      #c8960c;
+  --gold-glow:      rgba(245, 190, 60, 0.08);
+  --gold-border:    rgba(200, 150, 12, 0.15);
+
+  /* ── Semantic Colors ───────────────────────────────────────────────────── */
+  --green:  #4ade80;
+  --red:    #f87171;
+  --amber:  #fbbf24;
+  --blue:   #60a5fa;
+  --teal:   #2dd4bf;
+
+  /* ── Text ──────────────────────────────────────────────────────────────── */
+  --text:       #e5e1e4;
+  --text-sec:   #d3c5ae;
+  --text-muted: #7a7a7a;
+  --text-dim:   #555;
+
+  /* ── Ghost Border ──────────────────────────────────────────────────────── */
+  --ghost:      rgba(79, 70, 52, 0.15);
+  --ghost-med:  rgba(79, 70, 52, 0.30);
+
+  /* ── Radius ────────────────────────────────────────────────────────────── */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { font-size:14px; -webkit-font-smoothing:antialiased; }
+
+body {
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  overflow-x:hidden;
+}
+
+/* ═══ SCROLLBAR ═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--surface-top); border-radius:10px; }
+::-webkit-scrollbar-thumb:hover { background:var(--text-muted); }
+
+/* ═══ TYPOGRAPHY ═════════════════════════════════════════════════════════ */
+.font-display { font-family:'Manrope',sans-serif; }
+.nu { font-variant-numeric:tabular-nums; }
+
+/* ═══ LOGIN SCREEN ═══════════════════════════════════════════════════════ */
+.login-screen {
+  position:fixed; inset:0; z-index:9999;
+  display:flex; 
+  background:var(--bg);
+}
+.login-left {
+  flex:0 0 55%; display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  background:linear-gradient(135deg, var(--bg) 0%, #111113 40%, #181818 100%);
+  position:relative; overflow:hidden;
+}
+.login-left::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(200,150,12,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(200,150,12,0.04) 0%, transparent 50%);
+}
+.login-left::after {
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(45deg, transparent 48%, rgba(200,150,12,0.03) 49%, rgba(200,150,12,0.03) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(200,150,12,0.02) 49%, rgba(200,150,12,0.02) 51%, transparent 52%);
+  background-size:80px 80px;
+}
+.login-branding {
+  position:relative; z-index:1; text-align:center;
+}
+.login-brand-logo {
+  font-family:'Manrope',sans-serif; font-size:4rem; font-weight:800;
+  background:linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:12px; margin-bottom:16px;
+}
+.login-brand-tagline {
+  font-size:0.85rem; color:var(--text-sec); letter-spacing:4px;
+  text-transform:uppercase; font-weight:500;
+}
+.login-brand-line {
+  width:60px; height:2px; margin:28px auto 0;
+  background:linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+}
+.login-right {
+  flex:1; display:flex; align-items:center; justify-content:center;
+  background:var(--surface); position:relative;
+}
+.login-right::before {
+  content:''; position:absolute; left:0; top:10%; bottom:10%; width:1px;
+  background:linear-gradient(180deg, transparent, var(--gold-border), transparent);
+}
+.login-form {
+  width:380px; padding:48px 40px;
+  background:rgba(42,42,44,0.4);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-radius:var(--r-xl);
+  border:1px solid var(--ghost);
+}
+.login-welcome {
+  font-family:'Manrope',sans-serif; font-size:1.8rem; font-weight:700;
+  color:var(--text); margin-bottom:6px;
+}
+.login-sub {
+  font-size:0.85rem; color:var(--text-muted); margin-bottom:32px;
+}
+.login-footer {
+  margin-top:28px; padding-top:20px;
+  border-top:1px solid var(--ghost);
+  font-size:0.7rem; color:var(--text-dim); text-align:center;
+  letter-spacing:1px;
+}
+@media(max-width:768px) {
+  .login-left { display:none; }
+  .login-right { flex:1; }
+  .login-form { width:90%; max-width:380px; }
+}
+
+/* ═══ FORM ELEMENTS ══════════════════════════════════════════════════════ */
+.form-g { margin-bottom:18px; }
+.form-l {
+  display:block; font-size:0.7rem; font-weight:600;
+  color:var(--text-sec); text-transform:uppercase; letter-spacing:1.5px;
+  margin-bottom:8px;
+}
+.fi {
+  width:100%; padding:12px 16px; font-size:0.9rem;
+  font-family:'Inter',sans-serif;
+  background:var(--bg); color:var(--text);
+  border:1px solid var(--ghost); border-radius:var(--r-md);
+  outline:none; transition:border-color 0.3s, box-shadow 0.3s;
+}
+.fi:focus {
+  border-color:rgba(245,190,60,0.4);
+  box-shadow:0 0 0 3px rgba(245,190,60,0.06);
+}
+.fi::placeholder { color:var(--text-dim); }
+select.fi { cursor:pointer; }
+select.fi option { background:var(--surface-high); color:var(--text); }
+
+/* ═══ BUTTONS ════════════════════════════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:10px 22px; font-size:0.8rem; font-weight:600;
+  font-family:'Inter',sans-serif; letter-spacing:0.5px;
+  border:none; border-radius:var(--r-md); cursor:pointer;
+  background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color:#1a1a00; transition:all 0.2s;
+}
+.btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+.btn:active { transform:translateY(0); }
+.btn:disabled { opacity:0.4; pointer-events:none; }
+.btn.full { width:100%; padding:13px; font-size:0.85rem; }
+.btn.sm { padding:6px 14px; font-size:0.72rem; }
+.btn.ghost {
+  background:transparent; color:var(--text-sec);
+  border:1px solid var(--ghost-med);
+}
+.btn.ghost:hover { border-color:var(--gold-deep); color:var(--gold); background:var(--gold-glow); }
+.btn.green { background:rgba(74,222,128,0.15); color:var(--green); border:1px solid rgba(74,222,128,0.2); }
+.btn.green:hover { background:rgba(74,222,128,0.25); }
+.btn.red { background:rgba(248,113,113,0.12); color:var(--red); border:1px solid rgba(248,113,113,0.2); }
+.btn.red:hover { background:rgba(248,113,113,0.22); }
+
+/* ═══ PILLS / BADGES ════════════════════════════════════════════════════ */
+.pill {
+  display:inline-block; padding:3px 10px; border-radius:20px;
+  font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;
+}
+.pill.g { background:rgba(74,222,128,0.12); color:var(--green); }
+.pill.r { background:rgba(248,113,113,0.12); color:var(--red); }
+.pill.a { background:rgba(251,191,36,0.12); color:var(--amber); }
+.pill.b { background:rgba(96,165,250,0.12); color:var(--blue); }
+
+/* ═══ SHELL LAYOUT ═══════════════════════════════════════════════════════ */
+.shell { display:flex; min-height:100vh; }
+
+/* ═══ SIDEBAR ════════════════════════════════════════════════════════════ */
+.sb {
+  width:260px; flex-shrink:0; display:flex; flex-direction:column;
+  background:var(--bg);
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  z-index:100;
+  border-right:1px solid var(--ghost);
+}
+.sb-head { padding:28px 24px 20px; }
+.sb-logo {
+  font-family:'Manrope',sans-serif; font-size:1.5rem; font-weight:800;
+  background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:5px;
+}
+.sb-sub {
+  font-size:0.65rem; color:var(--text-dim); text-transform:uppercase;
+  letter-spacing:3px; margin-top:2px;
+}
+.sb-emp {
+  display:flex; align-items:center; gap:12px;
+  padding:16px 24px; margin:0 12px 20px;
+  background:var(--surface-low); border-radius:var(--r-lg);
+}
+.sb-av {
+  width:42px; height:42px; border-radius:50%;
+  background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color:#1a1a00; font-weight:700; font-size:0.85rem;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Manrope',sans-serif;
+}
+.sb-en { font-weight:600; font-size:0.9rem; color:var(--text); }
+.sb-er { font-size:0.72rem; color:var(--text-muted); }
+.sb-badge {
+  display:inline-block; font-size:0.6rem; font-weight:700;
+  padding:2px 8px; border-radius:4px; margin-top:3px;
+  background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color:#1a1a00; text-transform:uppercase; letter-spacing:1px;
+}
+.sb-section {
+  font-size:0.6rem; font-weight:700; color:var(--text-dim);
+  text-transform:uppercase; letter-spacing:3px;
+  padding:12px 24px 6px;
+}
+.sb-i {
+  display:flex; align-items:center; gap:12px;
+  padding:11px 24px; cursor:pointer;
+  color:var(--text-muted); font-size:0.85rem; font-weight:500;
+  position:relative; transition:all 0.2s;
+  border-left:3px solid transparent;
+}
+.sb-i:hover { color:var(--text); background:var(--surface-low); }
+.sb-i.on {
+  color:var(--gold); background:var(--gold-glow);
+  border-left-color:var(--gold);
+}
+.sb-i .sb-icon { width:18px; opacity:0.6; text-align:center; font-size:0.95rem; }
+.sb-i.on .sb-icon { opacity:1; }
+.sb-i .badge-count {
+  margin-left:auto; min-width:20px; height:20px;
+  padding:0 6px; border-radius:10px;
+  background:var(--red); color:#fff;
+  font-size:0.65rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+.sb-foot {
+  margin-top:auto; padding:20px 24px;
+}
+.sb-foot-info {
+  font-size:0.65rem; color:var(--text-dim); margin-bottom:14px; line-height:1.6;
+}
+.sb-logout {
+  width:100%; padding:10px; font-size:0.75rem; font-weight:600;
+  font-family:'Inter',sans-serif;
+  background:rgba(248,113,113,0.08); color:var(--red);
+  border:1px solid rgba(248,113,113,0.15); border-radius:var(--r-md);
+  cursor:pointer; transition:all 0.2s; letter-spacing:1px; text-transform:uppercase;
+}
+.sb-logout:hover { background:rgba(248,113,113,0.18); }
+
+/* ═══ MAIN AREA ══════════════════════════════════════════════════════════ */
+.main { flex:1; display:flex; flex-direction:column; min-width:0; }
+
+/* ── Topbar ──────────────────────────────────────────────────────────── */
+.topbar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 32px;
+  background:var(--surface);
+  position:sticky; top:0; z-index:50;
+  border-bottom:1px solid var(--ghost);
+}
+.topbar-left { display:flex; align-items:center; gap:16px; }
+.topbar-hamburger {
+  display:none; background:none; border:none; color:var(--text);
+  font-size:1.4rem; cursor:pointer; padding:4px;
+}
+.topbar-title {
+  font-family:'Manrope',sans-serif; font-size:1.2rem; font-weight:700;
+  color:var(--text);
+}
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.topbar-pill {
+  padding:6px 14px; border-radius:20px; font-size:0.7rem; font-weight:600;
+  background:var(--surface-high); color:var(--text-sec); letter-spacing:0.5px;
+}
+.topbar-pill.mode {
+  display:flex; align-items:center; gap:5px;
+}
+.topbar-pill.mode .dot {
+  width:6px; height:6px; border-radius:50%;
+  animation:pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:0.5;} 50%{opacity:1;} }
+
+/* ── Content ─────────────────────────────────────────────────────────── */
+.content { flex:1; padding:28px 32px; }
+
+/* ═══ PAGE TOGGLE ════════════════════════════════════════════════════════ */
+.pg { display:none; }
+.pg.on { display:block; animation:fade-in 0.3s ease; }
+@keyframes fade-in { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+/* ═══ CARDS ══════════════════════════════════════════════════════════════ */
+.card {
+  background:var(--surface-high); border-radius:var(--r-lg);
+  padding:24px; margin-bottom:20px;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(0,0,0,0.15); }
+.card.no-hover:hover { transform:none; box-shadow:none; }
+.ct {
+  font-family:'Manrope',sans-serif; font-weight:700; font-size:1rem;
+  color:var(--text); margin-bottom:18px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.ct-sub { font-size:0.72rem; color:var(--text-muted); font-weight:400; font-family:'Inter',sans-serif; }
+
+/* ═══ STAT CARDS ═════════════════════════════════════════════════════════ */
+.stat-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px;
+}
+.sc {
+  background:var(--surface-high); border-radius:var(--r-lg);
+  padding:22px 24px; position:relative; overflow:hidden;
+  transition:transform 0.2s;
+}
+.sc:hover { transform:translateY(-2px); }
+.sc::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--gold), var(--gold-deep));
+  opacity:0; transition:opacity 0.3s;
+}
+.sc:hover::before { opacity:1; }
+.sc-lbl {
+  font-size:0.6rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:2px; color:var(--text-muted); margin-bottom:10px;
+}
+.sc-val {
+  font-family:'Manrope',sans-serif; font-size:1.8rem; font-weight:800;
+  color:var(--text); line-height:1;
+}
+.sc-sub { font-size:0.72rem; color:var(--text-muted); margin-top:6px; }
+
+/* ═══ OS CONCEPTS BAR ════════════════════════════════════════════════════ */
+.os-bar {
+  display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;
+  padding:14px 18px; background:var(--surface-low); border-radius:var(--r-lg);
+}
+.os-chip {
+  display:flex; align-items:center; gap:6px;
+  padding:5px 12px; border-radius:20px;
+  background:var(--surface-high); font-size:0.68rem; font-weight:600;
+  color:var(--text-sec); letter-spacing:0.3px;
+}
+.os-chip .dot {
+  width:5px; height:5px; border-radius:50%; background:var(--green);
+  animation:pulse-dot 2s ease-in-out infinite;
+}
+.os-chip:nth-child(2) .dot { animation-delay:0.3s; }
+.os-chip:nth-child(3) .dot { animation-delay:0.6s; }
+.os-chip:nth-child(4) .dot { animation-delay:0.9s; }
+.os-chip:nth-child(5) .dot { animation-delay:1.2s; }
+.os-chip:nth-child(6) .dot { animation-delay:1.5s; }
+
+/* ═══ TABLES ═════════════════════════════════════════════════════════════ */
+.tbl-wrap { overflow-x:auto; }
+.dt { width:100%; border-collapse:separate; border-spacing:0 4px; }
+.dt thead th {
+  padding:10px 16px; font-size:0.6rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--text-muted); text-align:left;
+  background:transparent;
+}
+.dt tbody td {
+  padding:14px 16px; font-size:0.85rem;
+  background:var(--surface-low);
+  transition:background 0.15s;
+}
+.dt tbody tr:hover td { background:var(--surface-mid); }
+.dt tbody tr td:first-child { border-radius:var(--r-md) 0 0 var(--r-md); }
+.dt tbody tr td:last-child { border-radius:0 var(--r-md) var(--r-md) 0; }
+
+/* ═══ SEARCH ROW ═════════════════════════════════════════════════════════ */
+.search-row {
+  display:flex; gap:10px; flex-wrap:wrap;
+  align-items:center; margin-bottom:20px;
+}
+
+/* ═══ GRID LAYOUTS ═══════════════════════════════════════════════════════ */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:20px; }
+
+/* ═══ APPROVAL CARDS ═════════════════════════════════════════════════════ */
+.appr-card {
+  background:var(--surface-low); border-radius:var(--r-lg);
+  padding:22px 24px; margin-bottom:12px;
+  border-left:3px solid var(--gold-deep);
+  transition:transform 0.15s, background 0.15s;
+}
+.appr-card:hover { transform:translateX(4px); background:var(--surface-mid); }
+.appr-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+.appr-title { font-weight:700; font-size:0.95rem; color:var(--text); margin-bottom:4px; }
+.appr-detail { font-size:0.78rem; color:var(--text-muted); }
+.appr-actions { display:flex; gap:8px; }
+
+/* ═══ ALERT CHIPS ════════════════════════════════════════════════════════ */
+.alert {
+  display:flex; align-items:center; gap:14px;
+  padding:14px 18px; margin-bottom:8px;
+  background:var(--surface-low); border-radius:var(--r-md);
+  border-left:3px solid var(--text-dim);
+}
+.alert.err { border-left-color:var(--red); }
+.alert.warn { border-left-color:var(--amber); }
+.alert.info { border-left-color:var(--blue); }
+.alert-title { font-weight:600; font-size:0.85rem; color:var(--text); }
+.alert-sub { font-size:0.72rem; color:var(--text-muted); margin-top:2px; }
+
+/* ═══ ROW ════════════════════════════════════════════════════════════════ */
+.row {
+  display:flex; align-items:center; gap:14px;
+  padding:12px 0;
+}
+.row+.row { border-top:1px solid var(--ghost); }
+.av {
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.7rem; font-weight:700;
+}
+
+/* ═══ BAR CHART ══════════════════════════════════════════════════════════ */
+.bar {
+  height:10px; border-radius:6px;
+  background:var(--surface-top); overflow:hidden;
+}
+.bar-f {
+  height:100%; border-radius:6px;
+  background:linear-gradient(90deg, var(--gold-deep), var(--gold));
+  box-shadow:0 0 8px rgba(245,190,60,0.2);
+}
+
+/* ═══ ROLE TAGS ══════════════════════════════════════════════════════════ */
+.role-tag {
+  display:inline-block; padding:3px 10px; border-radius:6px;
+  font-size:0.7rem; font-weight:600;
+}
+.role-tag.mgr { background:rgba(245,190,60,0.12); color:var(--gold); }
+.role-tag.tell { background:rgba(96,165,250,0.12); color:var(--blue); }
+.role-tag.it { background:rgba(45,212,191,0.12); color:var(--teal); }
+.role-tag.hr { background:rgba(168,152,200,0.12); color:#a898c8; }
+
+/* ═══ REPORT CARDS ═══════════════════════════════════════════════════════ */
+.rpt-card {
+  background:var(--surface-high); border-radius:var(--r-lg);
+  padding:28px 24px; text-align:center; cursor:pointer;
+  transition:all 0.25s;
+}
+.rpt-card:hover { transform:translateY(-4px); background:var(--surface-top); box-shadow:0 12px 40px rgba(0,0,0,0.2); }
+.rpt-icon { font-size:2rem; margin-bottom:12px; }
+
+/* ═══ TOAST ══════════════════════════════════════════════════════════════ */
+.toast {
+  position:fixed; bottom:28px; right:28px; z-index:10000;
+  display:flex; align-items:center; gap:12px;
+  padding:14px 24px; border-radius:var(--r-lg);
+  background:var(--surface-top); backdrop-filter:blur(20px);
+  border:1px solid var(--ghost-med);
+  box-shadow:0 8px 40px rgba(0,0,0,0.3);
+  transform:translateY(100px); opacity:0;
+  transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+  pointer-events:none;
+}
+.toast.show { transform:translateY(0); opacity:1; pointer-events:auto; }
+.toast-icon { font-size:1.1rem; font-weight:800; }
+.toast-msg { font-size:0.82rem; font-weight:500; color:var(--text-sec); }
+
+/* ═══ MODAL ══════════════════════════════════════════════════════════════ */
+.modal-overlay {
+  position:fixed; inset:0; z-index:8000;
+  background:rgba(0,0,0,0.6); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity 0.3s;
+}
+.modal-overlay.show { opacity:1; pointer-events:auto; }
+.modal {
+  background:var(--surface-high); border-radius:var(--r-xl);
+  padding:36px; width:440px; max-width:92vw;
+  border:1px solid var(--ghost-med);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  transform:scale(0.95); transition:transform 0.3s;
+}
+.modal-overlay.show .modal { transform:scale(1); }
+.modal-title {
+  font-family:'Manrope',sans-serif; font-size:1.15rem; font-weight:700;
+  color:var(--text); margin-bottom:24px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.modal-close {
+  background:var(--surface-top); border:none; color:var(--text-muted);
+  width:32px; height:32px; border-radius:50%; cursor:pointer;
+  font-size:0.9rem; display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s;
+}
+.modal-close:hover { background:var(--red); color:#fff; }
+
+/* ═══ RESPONSIVE ═════════════════════════════════════════════════════════ */
+.backdrop { display:none; }
+@media(max-width:1024px) {
+  .stat-grid { grid-template-columns:repeat(2,1fr); }
+  .g2, .g3 { grid-template-columns:1fr; }
+}
+@media(max-width:768px) {
+  .sb {
+    position:fixed; left:-280px; transition:left 0.3s;
+    box-shadow:none; width:260px;
+  }
+  .sb.show { left:0; box-shadow:4px 0 30px rgba(0,0,0,0.5); }
+  .backdrop { display:block; position:fixed; inset:0; z-index:90; background:rgba(0,0,0,0.5); opacity:0; pointer-events:none; transition:opacity 0.3s; }
+  .backdrop.show { opacity:1; pointer-events:auto; }
+  .topbar-hamburger { display:block; }
+  .content { padding:20px 16px; }
+  .topbar { padding:12px 16px; }
+}
+
+/* ═══ GOLD GLOW ANIMATION ════════════════════════════════════════════════ */
+@keyframes shimmer {
+  0% { background-position:200% center; }
+  100% { background-position:-200% center; }
+}
+.shimmer {
+  background:linear-gradient(90deg, transparent, rgba(245,190,60,0.1), transparent);
+  background-size:200% 100%;
+  animation:shimmer 3s ease-in-out infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN ═══════════════════════════════════════════════════════════ -->
+<div id="loginOverlay" class="login-screen">
+  <div class="login-left">
+    <div class="login-branding">
+      <div class="login-brand-logo">NEXBANK</div>
+      <div class="login-brand-tagline">Empowering Banking Excellence</div>
+      <div class="login-brand-line"></div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-form">
+      <div class="login-welcome">Welcome Back</div>
+      <div class="login-sub">Sign in to your employee account</div>
+      <div class="form-g">
+        <label class="form-l">Employee ID</label>
+        <input type="text" id="loginId" class="fi" placeholder="EMP-001" value="EMP-001">
+      </div>
+      <div class="form-g">
+        <label class="form-l">Security Password</label>
+        <input type="password" id="loginPw" class="fi" placeholder="••••••••" value="pass123">
+      </div>
+      <button class="btn full" onclick="doLogin()" id="loginBtn">Sign In</button>
+      <div id="loginErr" style="color:var(--red); font-size:0.78rem; margin-top:14px; text-align:center; display:none;"></div>
+      <div class="login-footer">OS Concepts: Threads · Mutexes · Semaphores · Banker's Algorithm · IPC</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SHELL ═══════════════════════════════════════════════════════════ -->
+<div class="shell">
+<div class="backdrop" onclick="toggleMenu()"></div>
+
+<!-- ── SIDEBAR ────────────────────────────────────────────────────────── -->
+<div class="sb">
+  <div class="sb-head">
+    <div class="sb-logo">NEXBANK</div>
+    <div class="sb-sub">Employee Portal</div>
+  </div>
+  <div class="sb-emp">
+    <div class="sb-av" id="sbAvatar">AK</div>
+    <div>
+      <div class="sb-en" id="sbName">Anjali Kapoor</div>
+      <div class="sb-er" id="sbRole">Branch Manager</div>
+      <div class="sb-badge">Admin Access</div>
+    </div>
+  </div>
+  <div class="sb-section">Operations</div>
+  <div class="sb-i on" onclick="nav('dash',this)"><span class="sb-icon">⊞</span>Dashboard</div>
+  <div class="sb-i" onclick="nav('customers',this)"><span class="sb-icon">⊕</span>Customer Accounts</div>
+  <div class="sb-i" onclick="nav('transactions',this)"><span class="sb-icon">≡</span>Transactions</div>
+  <div class="sb-i" onclick="nav('approvals',this)"><span class="sb-icon">◎</span>Approvals<span class="badge-count" id="approvalBadge">4</span></div>
+  <div class="sb-section">HR & Staff</div>
+  <div class="sb-i" onclick="nav('employees',this)"><span class="sb-icon">◇</span>Employees</div>
+  <div class="sb-i" onclick="nav('attendance',this)"><span class="sb-icon">▣</span>Attendance</div>
+  <div class="sb-i" onclick="nav('payroll',this)"><span class="sb-icon">▤</span>Payroll</div>
+  <div class="sb-section">Reports</div>
+  <div class="sb-i" onclick="nav('reports',this)"><span class="sb-icon">◫</span>Branch Reports</div>
+  <div class="sb-foot">
+    <div class="sb-foot-info">NexBank Internal v3.1<br>Pune — MG Road Branch</div>
+    <button class="sb-logout" onclick="doLogout()">Terminate Session</button>
+  </div>
+</div>
+
+<!-- ── MAIN ───────────────────────────────────────────────────────────── -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="topbar-hamburger" onclick="toggleMenu()">☰</button>
+      <div class="topbar-title" id="tbtitle">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-pill mode"><span class="dot" id="modeDot" style="background:var(--amber)"></span><span id="modeLabel">● OFFLINE</span></div>
+      <div class="topbar-pill" id="dateLabel"></div>
+      <div class="topbar-pill" style="background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1a00;font-weight:700;">Pune — MG Road</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD ──────────────────────────────────────────────────── -->
+    <div id="pg-dash" class="pg on">
+      <div class="os-bar">
+        <div class="os-chip"><span class="dot"></span>Threads Active</div>
+        <div class="os-chip"><span class="dot"></span>Mutex Locks</div>
+        <div class="os-chip"><span class="dot"></span>Semaphores</div>
+        <div class="os-chip"><span class="dot"></span>Memory Pool</div>
+        <div class="os-chip"><span class="dot"></span>IPC Sockets</div>
+        <div class="os-chip"><span class="dot"></span>Pipe Logger</div>
+      </div>
+      <div class="stat-grid">
+        <div class="sc"><div class="sc-lbl">Today's Volume</div><div class="sc-val nu" style="color:var(--gold);">₹48.2L</div><div class="sc-sub">+12% from yesterday</div></div>
+        <div class="sc"><div class="sc-lbl">Active Customers</div><div class="sc-val nu" id="ds-cust">0</div><div class="sc-sub nu" id="ds-cust-sub">Loading...</div></div>
+        <div class="sc"><div class="sc-lbl">Pending Approvals</div><div class="sc-val nu" style="color:var(--red);" id="ds-appr">0</div><div class="sc-sub">Needs immediate action</div></div>
+        <div class="sc"><div class="sc-lbl">Staff Present</div><div class="sc-val nu" id="ds-staff">0/0</div><div class="sc-sub nu" id="ds-staff-sub">—</div></div>
+      </div>
+      <div class="g2">
+        <div class="card no-hover">
+          <div class="ct">Pending Approvals <span class="ct-sub">Role-based · Priority scheduling</span></div>
+          <div id="dash-appr-list"></div>
+        </div>
+        <div class="card no-hover">
+          <div class="ct">Branch Activity Today</div>
+          <div class="row"><div style="flex:1">NEFT Transfers</div><div class="font-display" style="font-weight:700;color:var(--blue);">234</div></div>
+          <div class="row"><div style="flex:1">IMPS / UPI</div><div class="font-display" style="font-weight:700;color:var(--green);">892</div></div>
+          <div class="row"><div style="flex:1">Cash Deposits</div><div class="font-display" style="font-weight:700;">67</div></div>
+          <div class="row"><div style="flex:1">Cash Withdrawals</div><div class="font-display" style="font-weight:700;">45</div></div>
+          <div class="row"><div style="flex:1">Cheque Clearing</div><div class="font-display" style="font-weight:700;color:var(--amber);">18</div></div>
+        </div>
+      </div>
+      <div class="g2" style="margin-top:4px;">
+        <div class="card no-hover">
+          <div class="ct">Teller Performance</div>
+          <div class="tbl-wrap">
+            <table class="dt">
+              <thead><tr><th>Teller</th><th>Transactions</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td style="font-weight:600;">Suresh Mehta</td><td class="nu">47</td><td class="nu font-display" style="font-weight:700;">₹14.2L</td><td><span class="pill g">Excellent</span></td></tr>
+                <tr><td style="font-weight:600;">Kavita Rao</td><td class="nu">38</td><td class="nu font-display" style="font-weight:700;">₹9.8L</td><td><span class="pill g">Good</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card no-hover">
+          <div class="ct">System Alerts</div>
+          <div class="row"><div class="av" style="background:rgba(74,222,128,0.15);color:var(--green);">●</div><div style="flex:1"><div style="font-weight:600;font-size:0.85rem;">Core Banking System</div><div style="font-size:0.72rem;color:var(--text-muted);">Finacle v11.2 — Operational</div></div><span class="pill g">Online</span></div>
+          <div class="row"><div class="av" style="background:rgba(251,191,36,0.15);color:var(--amber);">●</div><div style="flex:1"><div style="font-weight:600;font-size:0.85rem;">ATM Network</div><div style="font-size:0.72rem;color:var(--text-muted);">2 ATMs paper jam alert</div></div><span class="pill a">Warning</span></div>
+          <div class="row"><div class="av" style="background:rgba(74,222,128,0.15);color:var(--green);">●</div><div style="flex:1"><div style="font-weight:600;font-size:0.85rem;">SWIFT Gateway</div><div style="font-size:0.72rem;color:var(--text-muted);">All international transfers clear</div></div><span class="pill g">Online</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CUSTOMERS ──────────────────────────────────────────────────── -->
+    <div id="pg-customers" class="pg">
+      <div class="card no-hover">
+        <div class="search-row">
+          <input class="fi" id="custSearch" style="flex:1;min-width:180px;" placeholder="Search by name, account, or mobile..." oninput="filterCustomers()"/>
+          <select class="fi" id="custTypeFilter" style="width:140px;" onchange="filterCustomers()"><option value="">All Types</option><option value="Savings">Savings</option><option value="Current">Current</option><option value="FD">FD</option></select>
+          <select class="fi" id="custStatusFilter" style="width:140px;" onchange="filterCustomers()"><option value="">All Status</option><option value="active">Active</option><option value="frozen">Frozen</option></select>
+          <button class="btn" onclick="showModal('newAccount')">+ New Account</button>
+        </div>
+        <div class="ct">Customer Accounts <span class="ct-sub" id="custCount">0 total</span></div>
+        <div class="tbl-wrap">
+          <table class="dt">
+            <thead><tr><th>Account No.</th><th>Customer Name</th><th>Type</th><th>Balance</th><th>KYC</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="cust-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TRANSACTIONS ───────────────────────────────────────────────── -->
+    <div id="pg-transactions" class="pg">
+      <div class="card no-hover">
+        <div class="search-row">
+          <input class="fi" id="txnSearch" style="flex:1;min-width:180px;" placeholder="Search by TXN ID, account..." oninput="filterTxns()"/>
+          <select class="fi" id="txnModeFilter" style="width:120px;" onchange="filterTxns()"><option value="">All Modes</option><option value="IMPS">IMPS</option><option value="NEFT">NEFT</option><option value="RTGS">RTGS</option><option value="UPI">UPI</option><option value="CASH">Cash</option></select>
+          <select class="fi" id="txnStatusFilter" style="width:120px;" onchange="filterTxns()"><option value="">All Status</option><option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option></select>
+          <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+          <button class="btn" onclick="showModal('newTransfer')">+ Transfer</button>
+        </div>
+        <div class="ct">Transaction Ledger <span class="ct-sub" id="txnCount">0 records</span></div>
+        <div class="tbl-wrap">
+          <table class="dt">
+            <thead><tr><th>TXN ID</th><th>From</th><th>To</th><th>Amount</th><th>Mode</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody id="txn-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── APPROVALS ──────────────────────────────────────────────────── -->
+    <div id="pg-approvals" class="pg">
+      <div class="stat-grid" id="apprStats">
+        <div class="sc"><div class="sc-lbl">Pending</div><div class="sc-val" style="color:var(--red);" id="as-pending">0</div></div>
+        <div class="sc"><div class="sc-lbl">Approved Today</div><div class="sc-val" style="color:var(--green);" id="as-approved">12</div></div>
+        <div class="sc"><div class="sc-lbl">Rejected Today</div><div class="sc-val" style="color:var(--amber);" id="as-rejected">2</div></div>
+        <div class="sc"><div class="sc-lbl">Avg. TAT</div><div class="sc-val" id="as-tat">1.4h</div></div>
+      </div>
+      <div class="card no-hover">
+        <div class="ct">Pending Approvals <span class="ct-sub">Role-based access · Priority scheduling</span></div>
+        <div id="appr-list"></div>
+        <div id="appr-empty" style="display:none;text-align:center;padding:40px;color:var(--text-muted);font-size:0.85rem;">✓ No pending approvals — all clear!</div>
+      </div>
+      <!-- Approval History -->
+      <div class="card no-hover" id="appr-history-card" style="display:none;">
+        <div class="ct">Action History <span class="ct-sub">This session — approvals processed</span></div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+          <thead><tr style="border-bottom:1px solid var(--border);">
+            <th style="padding:8px 12px;text-align:left;color:var(--text-muted);font-weight:600;">ID</th>
+            <th style="padding:8px 12px;text-align:left;color:var(--text-muted);font-weight:600;">Request</th>
+            <th style="padding:8px 12px;text-align:left;color:var(--text-muted);font-weight:600;">Type</th>
+            <th style="padding:8px 12px;text-align:left;color:var(--text-muted);font-weight:600;">Action</th>
+            <th style="padding:8px 12px;text-align:left;color:var(--text-muted);font-weight:600;">Time</th>
+          </tr></thead>
+          <tbody id="appr-history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Approval Detail Modal -->
+    <div class="modal-overlay" id="modal-apprDetail">
+      <div class="modal" style="max-width:520px;">
+        <div class="modal-header">
+          <div class="modal-title" id="amd-title">Request Details</div>
+          <button class="modal-close" onclick="hideModal('apprDetail')">✕</button>
+        </div>
+        <div style="display:grid;gap:14px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Request ID</div>
+              <div style="font-weight:700;font-family:monospace;color:var(--gold);" id="amd-id">—</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Type</div>
+              <div style="font-weight:700;" id="amd-type">—</div>
+            </div>
+          </div>
+          <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+            <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Details</div>
+            <div style="font-size:0.88rem;line-height:1.6;" id="amd-detail">—</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Priority</div>
+              <div style="font-weight:700;" id="amd-priority">—</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Required Role</div>
+              <div style="font-weight:700;" id="amd-role">—</div>
+            </div>
+          </div>
+          <div style="background:var(--surface2);border-radius:8px;padding:14px;">
+            <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Requested By</div>
+            <div style="font-weight:600;" id="amd-reqby">—</div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:4px;">
+            <button class="btn green" style="flex:1;" id="amd-approve-btn">✓ Approve</button>
+            <button class="btn red" style="flex:1;" id="amd-reject-btn">✗ Reject</button>
+            <button class="btn ghost" onclick="hideModal('apprDetail')">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EMPLOYEES ──────────────────────────────────────────────────── -->
+    <div id="pg-employees" class="pg">
+      <div class="card no-hover">
+        <div class="search-row">
+          <input class="fi" id="empSearch" style="flex:1;min-width:180px;" placeholder="Search employees..." oninput="filterEmployees()"/>
+          <select class="fi" id="empRoleFilter" style="width:130px;" onchange="filterEmployees()"><option value="">All Roles</option><option value="Manager">Manager</option><option value="Teller">Teller</option><option value="IT">IT</option><option value="HR">HR</option></select>
+          <button class="btn" onclick="showModal('newEmployee')">+ Add Employee</button>
+        </div>
+        <div class="ct">All Employees <span class="ct-sub" id="empCount">0 staff</span></div>
+        <div class="tbl-wrap">
+          <table class="dt">
+            <thead><tr><th>Emp ID</th><th>Name</th><th>Role</th><th>Department</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="emp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ATTENDANCE ─────────────────────────────────────────────────── -->
+    <div id="pg-attendance" class="pg">
+      <div class="stat-grid" id="attStats">
+        <div class="sc"><div class="sc-lbl">Present</div><div class="sc-val" style="color:var(--green);" id="att-present">0</div></div>
+        <div class="sc"><div class="sc-lbl">Absent</div><div class="sc-val" style="color:var(--red);" id="att-absent">0</div></div>
+        <div class="sc"><div class="sc-lbl">On Leave</div><div class="sc-val" style="color:var(--amber);" id="att-leave">0</div></div>
+        <div class="sc"><div class="sc-lbl">Attendance %</div><div class="sc-val" id="att-pct">0%</div></div>
+      </div>
+      <div class="g2">
+        <div class="card no-hover">
+          <div class="ct">Today's Attendance</div>
+          <div id="att-list"></div>
+        </div>
+        <div class="card no-hover">
+          <div class="ct">Mark Attendance</div>
+          <div class="form-g"><label class="form-l">Employee</label>
+            <select class="fi" id="att-emp"></select>
+          </div>
+          <div class="form-g"><label class="form-l">Status</label>
+            <select class="fi" id="att-status"><option>Present</option><option>Absent</option><option>Half Day</option><option>On Leave</option></select>
+          </div>
+          <div class="form-g"><label class="form-l">In-Time</label><input class="fi" id="att-in" type="time" value="09:00"/></div>
+          <div class="form-g"><label class="form-l">Out-Time</label><input class="fi" id="att-out" type="time" value="18:00"/></div>
+          <div class="form-g"><label class="form-l">Remarks</label><input class="fi" id="att-remarks" placeholder="Optional note"/></div>
+          <button class="btn full" onclick="submitAttendance()">Save Attendance</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAYROLL ────────────────────────────────────────────────────── -->
+    <div id="pg-payroll" class="pg">
+      <div class="stat-grid" id="payStats">
+        <div class="sc"><div class="sc-lbl">Total Payroll (Apr)</div><div class="sc-val" id="pay-total">₹0</div><div class="sc-sub nu" id="pay-total-sub">0 employees</div></div>
+        <div class="sc"><div class="sc-lbl">Processed</div><div class="sc-val" style="color:var(--green);" id="pay-done">0</div></div>
+        <div class="sc"><div class="sc-lbl">Pending</div><div class="sc-val" style="color:var(--red);" id="pay-pending">0</div></div>
+        <div class="sc"><div class="sc-lbl">Payroll Date</div><div class="sc-val">30 Apr</div></div>
+      </div>
+      <div class="card no-hover">
+        <div class="ct">Payroll — April 2026
+          <div style="display:flex;gap:8px;">
+            <button class="btn sm green" onclick="processAllPayroll()">Process All</button>
+            <button class="btn sm ghost" onclick="downloadPayrollPDF()">Download PDF</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="dt">
+            <thead><tr><th>Emp ID</th><th>Name</th><th>Role</th><th>Basic</th><th>HRA</th><th>Deductions</th><th>Net Pay</th><th>Status</th></tr></thead>
+            <tbody id="pay-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REPORTS ────────────────────────────────────────────────────── -->
+    <div id="pg-reports" class="pg">
+      <div class="g3">
+        <div class="rpt-card" onclick="downloadDailySummaryPDF()">
+          <div class="rpt-icon">📊</div>
+          <div style="font-size:1rem;font-weight:700;font-family:'Manrope',sans-serif;">Daily Summary</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Transactions, deposits, withdrawals</div>
+          <div style="margin-top:16px;"><span class="pill b">Download PDF</span></div>
+        </div>
+        <div class="rpt-card" onclick="downloadBranchPLPDF()">
+          <div class="rpt-icon">📈</div>
+          <div style="font-size:1rem;font-weight:700;font-family:'Manrope',sans-serif;">Branch P&amp;L</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Revenue, costs, profitability</div>
+          <div style="margin-top:16px;"><span class="pill g">Download PDF</span></div>
+        </div>
+        <div class="rpt-card" onclick="downloadAuditTrailPDF()">
+          <div class="rpt-icon">🔍</div>
+          <div style="font-size:1rem;font-weight:700;font-family:'Manrope',sans-serif;">Audit Trail</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">All employee actions logged via pipe IPC</div>
+          <div style="margin-top:16px;"><span class="pill a">Download PDF</span></div>
+        </div>
+      </div>
+      <div class="g2" style="margin-top:4px;">
+        <div class="card no-hover">
+          <div class="ct">Monthly Transaction Volume</div>
+          <div id="rpt-bars"></div>
+        </div>
+        <div class="card no-hover">
+          <div class="ct">Branch KPIs — April 2026</div>
+          <div class="row"><div style="flex:1;font-size:0.85rem;">CASA Ratio</div><div class="font-display" style="font-weight:700;">62.4%</div></div>
+          <div class="row"><div style="flex:1;font-size:0.85rem;">NPA Ratio</div><div class="font-display" style="font-weight:700;color:var(--red);">1.8%</div></div>
+          <div class="row"><div style="flex:1;font-size:0.85rem;">Loan Disbursals</div><div class="font-display" style="font-weight:700;">₹2.4Cr</div></div>
+          <div class="row"><div style="flex:1;font-size:0.85rem;">New Accounts</div><div class="font-display" style="font-weight:700;">142</div></div>
+          <div class="row"><div style="flex:1;font-size:0.85rem;">Customer Complaints</div><div class="font-display" style="font-weight:700;color:var(--amber);">7</div></div>
+          <div class="row"><div style="flex:1;font-size:0.85rem;">Complaints Resolved</div><div class="font-display" style="font-weight:700;color:var(--green);">5</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ═══ MODALS ════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-newAccount">
+  <div class="modal">
+    <div class="modal-title">Open New Account <button class="modal-close" onclick="hideModal('newAccount')">✕</button></div>
+    <div class="form-g"><label class="form-l">Account Holder Name</label><input class="fi" id="na-name" placeholder="Full Name"/></div>
+    <div class="form-g"><label class="form-l">Mobile Number</label><input class="fi" id="na-mobile" placeholder="9876543210"/></div>
+    <div class="form-g"><label class="form-l">Account Type</label>
+      <select class="fi" id="na-type"><option>Savings</option><option>Current</option><option>FD</option></select>
+    </div>
+    <div class="form-g"><label class="form-l">Initial Deposit (₹)</label><input class="fi" id="na-deposit" type="number" placeholder="10000"/></div>
+    <button class="btn full" onclick="createNewAccount()">Create Account</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-newEmployee">
+  <div class="modal">
+    <div class="modal-title">Add New Employee <button class="modal-close" onclick="hideModal('newEmployee')">✕</button></div>
+    <div class="form-g"><label class="form-l">Full Name</label><input class="fi" id="ne-name" placeholder="Employee Name"/></div>
+    <div class="form-g"><label class="form-l">Role</label>
+      <select class="fi" id="ne-role"><option>Teller</option><option>IT Support</option><option>HR</option><option>Asst. Manager</option></select>
+    </div>
+    <div class="form-g"><label class="form-l">Department</label><input class="fi" id="ne-dept" placeholder="Front Office"/></div>
+    <div class="form-g"><label class="form-l">Monthly Salary (₹)</label><input class="fi" id="ne-salary" type="number" placeholder="38000"/></div>
+    <button class="btn full" onclick="addNewEmployee()">Add Employee</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-newTransfer">
+  <div class="modal">
+    <div class="modal-title">Initiate Transfer <button class="modal-close" onclick="hideModal('newTransfer')">✕</button></div>
+    <div class="form-g"><label class="form-l">From Account</label><input class="fi" id="nt-from" placeholder="NB-10042024"/></div>
+    <div class="form-g"><label class="form-l">To Account</label><input class="fi" id="nt-to" placeholder="NB-10042025"/></div>
+    <div class="form-g"><label class="form-l">Amount (₹)</label><input class="fi" id="nt-amount" type="number" placeholder="50000"/></div>
+    <div class="form-g"><label class="form-l">Transfer Mode</label>
+      <select class="fi" id="nt-mode"><option>IMPS</option><option>NEFT</option><option>RTGS</option><option>UPI</option></select>
+    </div>
+    <button class="btn full" onclick="doTransfer()">Execute Transfer</button>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═════════════════════════════════════════════════════════ -->
+<div class="toast" id="toastEl">
+  <span class="toast-icon">✓</span>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+//  NEXBANK — Sovereign Employee Portal · JavaScript Logic
+// ═══════════════════════════════════════════════════════════════════════════
+
+let curSession = null;
+let backendOnline = false;
+let approvedCount = 12;
+let rejectedCount = 2;
+let approvalHistory = []; // tracks approved/rejected this session
+
+// ── API LAYER ───────────────────────────────────────────────────────────────
+async function callApi(action, data = {}) {
+  try {
+    const resp = await fetch('http://localhost:8080/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, ...data, session_id: curSession?.session_id })
+    });
+    const json = await resp.json();
+    if (json.status === 'error') throw new Error(json.message);
+    backendOnline = true;
+    return json.data;
+  } catch (e) {
+    console.warn('API:', e.message);
+    return null;
+  }
+}
+
+// ── CURRENCY HELPER ─────────────────────────────────────────────────────────
+function fmt(n) {
+  if (n == null || isNaN(n)) return '—';
+  return '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+}
+function fmtL(n) {
+  if (n == null) return '—';
+  if (n >= 10000000) return '₹' + (n/10000000).toFixed(1) + 'Cr';
+  if (n >= 100000) return '₹' + (n/100000).toFixed(1) + 'L';
+  return fmt(n);
+}
+
+// ── AUTH ────────────────────────────────────────────────────────────────────
+async function doLogin() {
+  const id = document.getElementById('loginId').value.trim();
+  const pw = document.getElementById('loginPw').value;
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginErr');
+
+  if (!id) { err.textContent = 'Employee ID is required'; err.style.display = 'block'; return; }
+
+  btn.disabled = true; btn.textContent = 'Authenticating...';
+  err.style.display = 'none';
+
+  const data = await callApi('login', { emp_id: id, password: pw });
+  
+  if (data && data.session_id) {
+    curSession = data;
+    localStorage.setItem('nexSession', JSON.stringify(data));
+    document.getElementById('loginOverlay').style.display = 'none';
+    initApp();
+  } else {
+    curSession = { session_id: 'DEMO', emp_id: id || 'EMP-001' };
+    localStorage.setItem('nexSession', JSON.stringify(curSession));
+    document.getElementById('loginOverlay').style.display = 'none';
+    toast('⚡ Running in offline demo mode', 'info');
+    initApp();
+  }
+}
+
+// Allow Enter key to login
+document.getElementById('loginPw').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('loginId').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+function doLogout() {
+  if (backendOnline) callApi('logout');
+  curSession = null;
+  localStorage.removeItem('nexSession');
+  location.reload();
+}
+
+// ── DATA ────────────────────────────────────────────────────────────────────
+let customers = [];
+let txns = [];
+let approvals = [];
+let employees = [];
+let attendance = [];
+let payroll = [];
+const months=['Oct','Nov','Dec','Jan','Feb','Mar','Apr'];
+const vols=[38,42,35,51,47,55,48];
+const titles={dash:'Dashboard',customers:'Customer Accounts',transactions:'Transactions',approvals:'Approvals',employees:'Employees',attendance:'Attendance',payroll:'Payroll',reports:'Branch Reports'};
+
+// ── FALLBACK DEMO DATA ──────────────────────────────────────────────────────
+function loadFallbackData() {
+  if (!customers.length) {
+    customers = [
+      { acc:'NB-10042024', name:'Rahul Kumar', type:'Savings', bal:284750, kyc:'verified', status:'active', mobile:'9876543210' },
+      { acc:'NB-10042025', name:'Priya Mehta', type:'Savings', bal:112300, kyc:'verified', status:'active', mobile:'9876543211' },
+      { acc:'NB-10042026', name:'Amit Shah', type:'Savings', bal:450000, kyc:'verified', status:'active', mobile:'9876543212' },
+      { acc:'NB-10042027', name:'Sneha Raj', type:'Savings', bal:88200, kyc:'pending', status:'frozen', mobile:'9876543213' },
+      { acc:'NB-10042028', name:'Vijay Patil', type:'Savings', bal:22100, kyc:'pending', status:'active', mobile:'9876543214' },
+      { acc:'NB-10042029', name:'Meera Joshi', type:'Current', bal:1250000, kyc:'verified', status:'active', mobile:'9876543215' },
+      { acc:'NB-10042030', name:'Rajesh Patil', type:'Savings', bal:540000, kyc:'verified', status:'active', mobile:'9876543216' },
+    ];
+  }
+  if (!txns.length) {
+    txns = [
+      { id:'TXN0000001', from:'NB-10042024', to:'NB-10042025', amt:50000, mode:'IMPS', time:'14:32', status:'success' },
+      { id:'TXN0000002', from:'NB-10042026', to:'NB-10042028', amt:125000, mode:'NEFT', time:'13:15', status:'success' },
+      { id:'TXN0000003', from:'NB-10042025', to:'NB-10042027', amt:8500, mode:'UPI', time:'12:45', status:'pending' },
+      { id:'TXN0000004', from:'NB-10042028', to:'NB-10042024', amt:1200000, mode:'RTGS', time:'11:20', status:'success' },
+      { id:'TXN0000005', from:'NB-10042024', to:'—', amt:25000, mode:'CASH', time:'10:05', status:'success' },
+      { id:'TXN0000006', from:'NB-10042029', to:'NB-10042030', amt:75000, mode:'NEFT', time:'09:40', status:'success' },
+      { id:'TXN0000007', from:'NB-10042030', to:'NB-10042026', amt:200000, mode:'RTGS', time:'09:15', status:'failed' },
+    ];
+  }
+  if (!approvals.length) {
+    approvals = [
+      { id:'APR-1', title:'Home Loan — Rajesh Patil', detail:'₹5,00,000 · 8.5% p.a. · 20 yrs · CIBIL 742', type:'Loan', urgency:'high', priority:1 },
+      { id:'APR-2', title:'RTGS Transfer — ₹12,00,000', detail:'NB-10042026 to HDFC · Exceeds daily limit', type:'Transfer', urgency:'high', priority:1 },
+      { id:'APR-3', title:'New Account — Meera Joshi', detail:'Savings Account · KYC uploaded', type:'Account', urgency:'med', priority:2 },
+      { id:'APR-4', title:'FD Premature Closure — Amit Shah', detail:'FD #2 · ₹50,000 · Penalty applicable', type:'FD Closure', urgency:'low', priority:3 },
+    ];
+  }
+  if (!employees.length) {
+    employees = [
+      { id:'EMP-001', name:'Anjali Kapoor', role:'Branch Manager', dept:'Management', joined:'12-Jan-2018', status:'active' },
+      { id:'EMP-002', name:'Rohit Desai', role:'Asst. Manager', dept:'Operations', joined:'05-Mar-2019', status:'active' },
+      { id:'EMP-003', name:'Pooja Nair', role:'HR', dept:'HR', joined:'18-Jul-2020', status:'active' },
+      { id:'EMP-004', name:'Suresh Mehta', role:'Teller', dept:'Front Office', joined:'02-Nov-2021', status:'active' },
+      { id:'EMP-005', name:'Kavita Rao', role:'Teller', dept:'Front Office', joined:'15-Apr-2022', status:'active' },
+      { id:'EMP-006', name:'Rajan Pillai', role:'IT Support', dept:'IT', joined:'20-Sep-2020', status:'active' },
+    ];
+  }
+  if (!attendance.length) {
+    attendance = [
+      { name:'Anjali Kapoor', role:'Branch Manager', in:'08:55', status:'present' },
+      { name:'Rohit Desai', role:'Asst. Manager', in:'09:10', status:'present' },
+      { name:'Pooja Nair', role:'HR', in:'—', status:'leave' },
+      { name:'Suresh Mehta', role:'Teller', in:'09:05', status:'present' },
+      { name:'Kavita Rao', role:'Teller', in:'09:00', status:'present' },
+      { name:'Rajan Pillai', role:'IT Support', in:'—', status:'absent' },
+    ];
+  }
+  if (!payroll.length) {
+    payroll = [
+      { id:'EMP-001', name:'Anjali Kapoor', role:'Branch Manager', basic:85000, hra:34000, ded:18700, net:110300, status:'paid' },
+      { id:'EMP-002', name:'Rohit Desai', role:'Asst. Manager', basic:62000, hra:24800, ded:13640, net:79360, status:'paid' },
+      { id:'EMP-003', name:'Pooja Nair', role:'HR', basic:48000, hra:19200, ded:8160, net:63840, status:'pending' },
+      { id:'EMP-004', name:'Suresh Mehta', role:'Teller', basic:38000, hra:15200, ded:6460, net:50540, status:'paid' },
+      { id:'EMP-005', name:'Kavita Rao', role:'Teller', basic:38000, hra:15200, ded:6460, net:50540, status:'paid' },
+      { id:'EMP-006', name:'Rajan Pillai', role:'IT Support', basic:42000, hra:16800, ded:7140, net:55860, status:'paid' },
+    ];
+  }
+}
+
+// ── TRANSFORM API DATA ──────────────────────────────────────────────────────
+function transformData(c, e, a, p, appr) {
+  if (c && c.length) {
+    customers = c.map(x => ({
+      acc: x.acc_no || x.acc || '',
+      name: x.name || x.holder_name || '',
+      type: x.type || 'Savings',
+      bal: typeof x.balance === 'number' ? x.balance : (parseFloat(x.bal) || 0),
+      kyc: x.kyc || 'pending',
+      status: x.status || 'active',
+      mobile: x.mobile || ''
+    }));
+  }
+  if (e && e.length) {
+    employees = e.map(x => ({
+      id: x.id || '',
+      name: x.name || '',
+      role: x.role || '—',
+      dept: x.branch || '—',
+      joined: x.joined_date || '—',
+      status: x.status || 'active'
+    }));
+  }
+  if (a && a.length) {
+    attendance = a.map(x => ({
+      name: x.name || x.emp_id || '',
+      role: x.role || 'Staff',
+      in: x.in_time || x.in || '—',
+      status: x.status || 'present'
+    }));
+  }
+  if (p && p.length) {
+    payroll = p.map(x => ({
+      id: x.emp_id || x.id || '',
+      name: x.name || '',
+      role: x.role || '—',
+      basic: typeof x.basic === 'number' ? x.basic : (parseFloat(x.basic) || 0),
+      hra: typeof x.hra === 'number' ? x.hra : (parseFloat(x.hra) || 0),
+      ded: typeof x.deductions === 'number' ? x.deductions : (parseFloat(x.ded) || 0),
+      net: typeof x.net_pay === 'number' ? x.net_pay : (parseFloat(x.net) || 0),
+      status: x.status || 'pending'
+    }));
+  }
+  if (appr && appr.length) {
+    approvals = appr.map(x => ({
+      id: x.id || '',
+      title: x.title || '',
+      detail: x.detail || '',
+      type: x.type || 'Request',
+      urgency: x.priority === 1 ? 'high' : x.priority === 2 ? 'med' : 'low',
+      priority: x.priority || 3,
+      required_role: x.required_role || '',
+      requested_by: x.requested_by || ''
+    }));
+  }
+}
+
+// ── RENDER ──────────────────────────────────────────────────────────────────
+function roleTag(r){
+  if(!r) return '<span class="role-tag hr">—</span>';
+  if(r.includes('Manager')||r.includes('Mgr')) return `<span class="role-tag mgr">${r}</span>`;
+  if(r.includes('Teller')) return `<span class="role-tag tell">${r}</span>`;
+  if(r.includes('IT')) return `<span class="role-tag it">${r}</span>`;
+  return `<span class="role-tag hr">${r}</span>`;
+}
+function kycLabel(k) { return k ? k.charAt(0).toUpperCase() + k.slice(1) : 'Pending'; }
+
+function renderAll(){
+  // ── Dashboard stats
+  document.getElementById('ds-cust').textContent = customers.length.toLocaleString();
+  document.getElementById('ds-cust-sub').textContent = '+' + Math.floor(Math.random()*5+3) + ' new today';
+  document.getElementById('ds-appr').textContent = approvals.length;
+  const present = attendance.filter(a=>a.status==='present').length;
+  const total = attendance.length;
+  document.getElementById('ds-staff').textContent = present + '/' + total;
+  const absentLeave = total - present;
+  document.getElementById('ds-staff-sub').textContent = absentLeave + ' on leave/absent';
+
+  // ── Approval badge
+  const badge = document.getElementById('approvalBadge');
+  badge.textContent = approvals.length;
+  badge.style.display = approvals.length > 0 ? 'flex' : 'none';
+
+  // ── Approval stats
+  document.getElementById('as-pending').textContent = approvals.length;
+  document.getElementById('as-approved').textContent = approvedCount;
+  document.getElementById('as-rejected').textContent = rejectedCount;
+
+  // ── Dashboard pending approvals preview
+  document.getElementById('dash-appr-list').innerHTML = approvals.slice(0,3).map(a=>{
+    const cls = a.urgency==='high'?'err':a.urgency==='med'?'warn':'info';
+    return `<div class="alert ${cls}"><div><div class="alert-title">${a.title}</div><div class="alert-sub">${a.detail}</div></div></div>`;
+  }).join('') || '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.85rem;">✓ No pending approvals</div>';
+
+  // ── Customers
+  renderCustomers(customers);
+  document.getElementById('custCount').textContent = customers.length + ' total';
+
+  // ── Transactions
+  renderTxns(txns);
+  document.getElementById('txnCount').textContent = txns.length + ' records';
+
+  // ── Approvals
+  const apprEmpty = document.getElementById('appr-empty');
+  if (approvals.length === 0) {
+    document.getElementById('appr-list').innerHTML = '';
+    apprEmpty.style.display = 'block';
+  } else {
+    apprEmpty.style.display = 'none';
+    document.getElementById('appr-list').innerHTML=approvals.map(a=>`
+      <div class="appr-card" id="appr-${a.id}">
+        <div class="appr-top">
+          <div>
+            <div class="appr-title">${a.title}</div>
+            <div class="appr-detail">${a.detail}</div>
+          </div>
+          <span class="pill ${a.urgency==='high'?'r':a.urgency==='med'?'a':'b'}">${a.type}</span>
+        </div>
+        <div class="appr-actions">
+          <button class="btn green sm" onclick="approveItem('${a.id}',this)">Approve</button>
+          <button class="btn red sm" onclick="rejectItem('${a.id}',this)">Reject</button>
+          <button class="btn ghost sm" onclick="showApprovalDetail('${a.id}')">View Details</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // ── Employees
+  renderEmployees(employees);
+  document.getElementById('empCount').textContent = employees.length + ' staff';
+
+  // ── Attendance
+  renderAttendance();
+
+  // ── Payroll
+  renderPayroll(payroll);
+  updatePayrollStats();
+
+  // ── Report bars
+  const maxV = Math.max(...vols);
+  document.getElementById('rpt-bars').innerHTML=months.map((m,i)=>{
+    const pct=Math.round(vols[i]/maxV*100);
+    return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <div style="width:28px;font-size:0.75rem;color:var(--text-muted);font-weight:600;">${m}</div>
+      <div class="bar" style="flex:1;"><div class="bar-f" style="width:${pct}%;transition:width 0.6s ease ${i*0.08}s;"></div></div>
+      <div class="nu font-display" style="width:42px;font-size:0.78rem;color:var(--text);text-align:right;font-weight:700;">₹${vols[i]}L</div>
+    </div>`;}).join('');
+
+  // ── Populate attendance employee dropdown dynamically
+  const attEmp = document.getElementById('att-emp');
+  if (attEmp && employees.length) {
+    attEmp.innerHTML = employees.map(e => `<option value="${e.id}">${e.name} (${e.id})</option>`).join('');
+  }
+
+  // ── Mode indicator
+  const modeLabel = document.getElementById('modeLabel');
+  const modeDot = document.getElementById('modeDot');
+  if (backendOnline) {
+    modeLabel.textContent = '● ONLINE';
+    modeLabel.style.color = 'var(--green)';
+    modeDot.style.background = 'var(--green)';
+  } else {
+    modeLabel.textContent = '● OFFLINE';
+    modeLabel.style.color = 'var(--amber)';
+    modeDot.style.background = 'var(--amber)';
+  }
+}
+
+function renderCustomers(list) {
+  document.getElementById('cust-tbody').innerHTML=list.map(c=>`<tr>
+    <td style="color:var(--blue);font-weight:600;font-size:0.78rem;letter-spacing:0.5px;font-family:monospace;">${c.acc}</td>
+    <td style="font-weight:600;">${c.name}</td>
+    <td><span class="pill b">${c.type}</span></td>
+    <td class="nu font-display" style="font-weight:700;">${fmt(c.bal)}</td>
+    <td><span class="pill ${c.kyc==='verified'?'g':'a'}">${kycLabel(c.kyc)}</span></td>
+    <td><span class="pill ${c.status==='active'?'g':'r'}">${c.status}</span></td>
+    <td style="display:flex;gap:6px;">
+      <button class="btn sm ghost" onclick="toast('👤 Viewing ${c.name}','info')">View</button>
+      <button class="btn sm ${c.status==='active'?'red':'green'}" onclick="toggleFreeze('${c.acc}','${c.status}',this)">
+        ${c.status==='active'?'Freeze':'Unfreeze'}
+      </button>
+    </td>
+  </tr>`).join('');
+}
+
+function renderTxns(list) {
+  document.getElementById('txn-tbody').innerHTML=list.map(t=>`<tr>
+    <td style="color:var(--blue);font-weight:600;font-size:0.78rem;letter-spacing:0.5px;font-family:monospace;">${t.id}</td>
+    <td>${t.from}</td><td>${t.to}</td>
+    <td class="nu font-display" style="font-weight:700;">${fmt(t.amt)}</td>
+    <td><span class="pill b">${t.mode}</span></td>
+    <td style="color:var(--text-muted);">${t.time}</td>
+    <td><span class="pill ${t.status==='success'?'g':t.status==='pending'?'a':'r'}">${t.status}</span></td>
+  </tr>`).join('');
+}
+
+function renderEmployees(list) {
+  document.getElementById('emp-tbody').innerHTML=list.map(e=>`<tr>
+    <td style="color:var(--blue);font-weight:600;font-size:0.78rem;letter-spacing:0.5px;font-family:monospace;">${e.id}</td>
+    <td style="font-weight:600;">${e.name}</td>
+    <td>${roleTag(e.role)}</td>
+    <td style="color:var(--text-muted);">${e.dept}</td>
+    <td style="color:var(--text-muted);">${e.joined}</td>
+    <td><span class="pill ${e.status==='active'?'g':'r'}">${e.status}</span></td>
+    <td><button class="btn sm ghost" onclick="toast('👤 Viewing profile: ${e.name}','info')">Profile</button></td>
+  </tr>`).join('');
+}
+
+function renderAttendance() {
+  const pres = attendance.filter(a=>a.status==='present').length;
+  const abs = attendance.filter(a=>a.status==='absent').length;
+  const leave = attendance.filter(a=>a.status==='leave'||a.status==='half_day').length;
+  const tot = attendance.length;
+  const pct = tot > 0 ? Math.round(pres/tot*100) : 0;
+
+  document.getElementById('att-present').textContent = pres;
+  document.getElementById('att-absent').textContent = abs;
+  document.getElementById('att-leave').textContent = leave;
+  document.getElementById('att-pct').textContent = pct + '%';
+
+  document.getElementById('att-list').innerHTML=attendance.map(a=>{
+    const col=a.status==='present'?'var(--green)':a.status==='leave'||a.status==='half_day'?'var(--amber)':'var(--red)';
+    const initials = a.name.split(' ').map(n=>n[0]).join('');
+    return `<div class="row">
+      <div class="av" style="background:${col}20;color:${col};">${initials}</div>
+      <div style="flex:1;"><div style="font-size:0.85rem;font-weight:600;">${a.name}</div><div style="font-size:0.72rem;color:var(--text-muted);">${a.role}</div></div>
+      <div style="text-align:right;">
+        <span class="pill ${a.status==='present'?'g':a.status==='leave'||a.status==='half_day'?'a':'r'}">${a.status}</span>
+        <div style="font-size:0.7rem;color:var(--text-muted);margin-top:3px;">${a.in!=='—'?'In: '+a.in:''}</div>
+      </div>
+    </div>`;}).join('');
+}
+
+function renderPayroll(list) {
+  document.getElementById('pay-tbody').innerHTML=list.map(p=>`<tr>
+    <td style="color:var(--blue);font-weight:600;font-size:0.78rem;font-family:monospace;">${p.id}</td>
+    <td style="font-weight:600;">${p.name}</td>
+    <td style="color:var(--text-muted);">${p.role}</td>
+    <td class="nu">${fmt(p.basic)}</td><td class="nu">${fmt(p.hra)}</td>
+    <td class="nu" style="color:var(--red);">${fmt(p.ded)}</td>
+    <td class="nu font-display" style="font-weight:700;">${fmt(p.net)}</td>
+    <td><span class="pill ${p.status==='paid'?'g':'a'}">${p.status}</span></td>
+  </tr>`).join('');
+}
+
+function updatePayrollStats() {
+  const totalNet = payroll.reduce((s,p) => s + (p.net || 0), 0);
+  const paid = payroll.filter(p => p.status === 'paid').length;
+  const pending = payroll.filter(p => p.status !== 'paid').length;
+  document.getElementById('pay-total').textContent = fmtL(totalNet);
+  document.getElementById('pay-total-sub').textContent = payroll.length + ' employees';
+  document.getElementById('pay-done').textContent = paid;
+  document.getElementById('pay-pending').textContent = pending;
+}
+
+// ── FILTER FUNCTIONS ────────────────────────────────────────────────────────
+function filterCustomers() {
+  const q = (document.getElementById('custSearch').value || '').toLowerCase();
+  const type = document.getElementById('custTypeFilter').value;
+  const status = document.getElementById('custStatusFilter').value;
+  const filtered = customers.filter(c => {
+    const matchQ = !q || c.name.toLowerCase().includes(q) || c.acc.toLowerCase().includes(q) || (c.mobile||'').includes(q);
+    const matchType = !type || c.type === type;
+    const matchStatus = !status || c.status === status;
+    return matchQ && matchType && matchStatus;
+  });
+  renderCustomers(filtered);
+}
+
+function filterTxns() {
+  const q = (document.getElementById('txnSearch').value || '').toLowerCase();
+  const mode = document.getElementById('txnModeFilter').value;
+  const status = document.getElementById('txnStatusFilter').value;
+  const filtered = txns.filter(t => {
+    const matchQ = !q || t.id.toLowerCase().includes(q) || t.from.toLowerCase().includes(q) || t.to.toLowerCase().includes(q);
+    const matchMode = !mode || t.mode === mode;
+    const matchStatus = !status || t.status === status;
+    return matchQ && matchMode && matchStatus;
+  });
+  renderTxns(filtered);
+}
+
+function filterEmployees() {
+  const q = (document.getElementById('empSearch').value || '').toLowerCase();
+  const role = document.getElementById('empRoleFilter').value;
+  const filtered = employees.filter(e => {
+    const matchQ = !q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q);
+    const matchRole = !role || e.role.includes(role);
+    return matchQ && matchRole;
+  });
+  renderEmployees(filtered);
+}
+
+function exportCSV() {
+  const header = 'TXN ID,From,To,Amount,Mode,Time,Status\n';
+  const rows = txns.map(t => `${t.id},${t.from},${t.to},${t.amt},${t.mode},${t.time},${t.status}`).join('\n');
+  const blob = new Blob([header + rows], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'nexbank_transactions.csv'; a.click();
+  URL.revokeObjectURL(url);
+  toast('📥 CSV exported successfully', 'success');
+}
+
+// ── PDF REPORT GENERATOR ────────────────────────────────────────────────────
+function pdfStyles() {
+  return `
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:#1a1a1a;padding:40px 48px;font-size:13px;line-height:1.5;}
+    .header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #c8960c;padding-bottom:16px;margin-bottom:28px;}
+    .logo{font-size:28px;font-weight:800;color:#c8960c;letter-spacing:3px;}
+    .logo-sub{font-size:10px;color:#666;letter-spacing:2px;margin-top:4px;}
+    .meta{text-align:right;font-size:11px;color:#666;}
+    .meta strong{color:#1a1a1a;}
+    h1{font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:6px;}
+    h2{font-size:14px;font-weight:700;color:#c8960c;margin:24px 0 10px;border-bottom:1px solid #eee;padding-bottom:6px;}
+    p{margin-bottom:8px;color:#444;}
+    table{width:100%;border-collapse:collapse;margin:12px 0 20px;}
+    th{background:#f8f6f0;border:1px solid #e0dcd4;padding:8px 12px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#666;font-weight:700;}
+    td{border:1px solid #e8e6e0;padding:8px 12px;font-size:12px;}
+    tr:nth-child(even) td{background:#fafaf8;}
+    .pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;}
+    .pill-green{background:#dcfce7;color:#16a34a;}
+    .pill-red{background:#fee2e2;color:#dc2626;}
+    .pill-amber{background:#fef3c7;color:#d97706;}
+    .pill-blue{background:#dbeafe;color:#2563eb;}
+    .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 24px;}
+    .summary-box{background:#f8f6f0;border:1px solid #e8e6e0;border-radius:8px;padding:14px;text-align:center;}
+    .summary-box .label{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#999;margin-bottom:6px;}
+    .summary-box .value{font-size:22px;font-weight:800;color:#1a1a1a;}
+    .footer{margin-top:40px;padding-top:16px;border-top:1px solid #e0dcd4;font-size:10px;color:#999;display:flex;justify-content:space-between;}
+    .badge{font-size:10px;padding:2px 6px;border-radius:4px;background:#c8960c;color:#fff;font-weight:700;}
+    @media print{body{padding:20px 24px;} @page{margin:15mm;}}
+  `;
+}
+
+function downloadReport(filename, htmlContent) {
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function reportHeader(title, subtitle) {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+  const timeStr = now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+  return `<div class="header">
+    <div><div class="logo">NEXBANK</div><div class="logo-sub">EMPLOYEE PORTAL — CONFIDENTIAL</div></div>
+    <div class="meta">
+      <div><strong>${title}</strong></div>
+      <div>${subtitle || ''}</div>
+      <div style="margin-top:6px;">Branch: Pune — MG Road</div>
+      <div>Generated: ${dateStr} at ${timeStr}</div>
+      <div>By: ${curSession?.emp_id || 'EMP-001'}</div>
+    </div>
+  </div>`;
+}
+
+function reportFooter() {
+  return `<div class="footer">
+    <div>NexBank Internal v3.1 — This document is confidential and for internal use only.</div>
+    <div>OS Concepts: Threads · Mutexes · Semaphores · Banker's Algorithm · IPC Pipes</div>
+  </div>`;
+}
+
+function downloadPayrollPDF() {
+  const now = new Date();
+  const month = now.toLocaleDateString('en-IN', { month:'long', year:'numeric' });
+  const totalNet = payroll.reduce((s,p) => s + (p.net||0), 0);
+  const paid = payroll.filter(p => p.status === 'paid').length;
+  const pending = payroll.filter(p => p.status !== 'paid').length;
+  const rows = payroll.map(p => `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.role}</td><td style="text-align:right;">${fmt(p.basic)}</td><td style="text-align:right;">${fmt(p.hra)}</td><td style="text-align:right;color:#dc2626;">${fmt(p.ded)}</td><td style="text-align:right;font-weight:700;">${fmt(p.net)}</td><td><span class="pill ${p.status==='paid'?'pill-green':'pill-amber'}">${p.status.toUpperCase()}</span></td></tr>`).join('');
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Payroll Report — ${month}</title><style>${pdfStyles()}</style></head><body>${reportHeader('PAYROLL REPORT', month)}<h1>Payroll Statement — ${month}</h1><p>Monthly salary disbursement report for Pune — MG Road branch.</p><div class="summary-grid"><div class="summary-box"><div class="label">Total Payroll</div><div class="value">${fmtL(totalNet)}</div></div><div class="summary-box"><div class="label">Employees</div><div class="value">${payroll.length}</div></div><div class="summary-box"><div class="label">Processed</div><div class="value" style="color:#16a34a;">${paid}</div></div><div class="summary-box"><div class="label">Pending</div><div class="value" style="color:#dc2626;">${pending}</div></div></div><h2>Employee Payroll Details</h2><table><thead><tr><th>Emp ID</th><th>Name</th><th>Role</th><th style="text-align:right;">Basic</th><th style="text-align:right;">HRA</th><th style="text-align:right;">Deductions</th><th style="text-align:right;">Net Pay</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>${reportFooter()}</body></html>`;
+  downloadReport('NexBank_Payroll_' + month.replace(' ','_') + '.html', html);
+  toast('Payroll report downloaded', 'success');
+}
+
+function downloadDailySummaryPDF() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+  const totalAmt = txns.reduce((s,t) => s + (t.amt||0), 0);
+  const txnRows = txns.map(t => `<tr><td>${t.id}</td><td>${t.from}</td><td>${t.to}</td><td style="text-align:right;font-weight:600;">${fmt(t.amt)}</td><td><span class="pill pill-blue">${t.mode}</span></td><td>${t.time}</td><td><span class="pill ${t.status==='success'?'pill-green':t.status==='pending'?'pill-amber':'pill-red'}">${t.status.toUpperCase()}</span></td></tr>`).join('');
+  const custRows = customers.map(c => `<tr><td>${c.acc}</td><td>${c.name}</td><td>${c.type}</td><td style="text-align:right;font-weight:600;">${fmt(c.bal)}</td><td><span class="pill ${c.kyc==='verified'?'pill-green':'pill-amber'}">${c.kyc}</span></td><td><span class="pill ${c.status==='active'?'pill-green':'pill-red'}">${c.status}</span></td></tr>`).join('');
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Daily Summary — ${dateStr}</title><style>${pdfStyles()}</style></head><body>${reportHeader('DAILY SUMMARY REPORT', dateStr)}<h1>Daily Transaction Summary — ${dateStr}</h1><p>All branch transactions processed today.</p><div class="summary-grid"><div class="summary-box"><div class="label">Total Volume</div><div class="value">${fmtL(totalAmt)}</div></div><div class="summary-box"><div class="label">Total TXNs</div><div class="value">${txns.length}</div></div><div class="summary-box"><div class="label">Successful</div><div class="value" style="color:#16a34a;">${txns.filter(t=>t.status==='success').length}</div></div><div class="summary-box"><div class="label">Failed/Pending</div><div class="value" style="color:#dc2626;">${txns.filter(t=>t.status!=='success').length}</div></div></div><h2>Customer Accounts</h2><table><thead><tr><th>Account</th><th>Holder</th><th>Type</th><th style="text-align:right;">Balance</th><th>KYC</th><th>Status</th></tr></thead><tbody>${custRows}</tbody></table><h2>Transaction Log</h2><table><thead><tr><th>TXN ID</th><th>From</th><th>To</th><th style="text-align:right;">Amount</th><th>Mode</th><th>Time</th><th>Status</th></tr></thead><tbody>${txnRows}</tbody></table>${reportFooter()}</body></html>`;
+  downloadReport('NexBank_Daily_Summary_' + dateStr.replace(/ /g,'_') + '.html', html);
+  toast('Daily summary downloaded', 'success');
+}
+
+function downloadBranchPLPDF() {
+  const now = new Date();
+  const month = now.toLocaleDateString('en-IN', { month:'long', year:'numeric' });
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Branch P&L — ${month}</title><style>${pdfStyles()}</style></head><body>${reportHeader('BRANCH P&L REPORT', month)}<h1>Profit & Loss Statement — ${month}</h1><p>Financial performance for Pune — MG Road branch.</p><div class="summary-grid"><div class="summary-box"><div class="label">Revenue</div><div class="value" style="color:#16a34a;">₹14.2L</div></div><div class="summary-box"><div class="label">Expenses</div><div class="value" style="color:#dc2626;">₹8.7L</div></div><div class="summary-box"><div class="label">Net Profit</div><div class="value" style="color:#16a34a;">₹5.5L</div></div><div class="summary-box"><div class="label">Margin</div><div class="value">38.7%</div></div></div><h2>Revenue Breakdown</h2><table><thead><tr><th>Category</th><th style="text-align:right;">Amount (₹)</th><th style="text-align:right;">% Share</th></tr></thead><tbody><tr><td>Interest Income — Loans</td><td style="text-align:right;">₹6,80,000</td><td style="text-align:right;">47.9%</td></tr><tr><td>Interest Income — Overdrafts</td><td style="text-align:right;">₹2,10,000</td><td style="text-align:right;">14.8%</td></tr><tr><td>Service Charges & Fees</td><td style="text-align:right;">₹1,85,000</td><td style="text-align:right;">13.0%</td></tr><tr><td>Forex & Remittance</td><td style="text-align:right;">₹1,45,000</td><td style="text-align:right;">10.2%</td></tr><tr><td>Locker Rent & Misc</td><td style="text-align:right;">₹1,00,000</td><td style="text-align:right;">7.0%</td></tr><tr style="font-weight:700;background:#f8f6f0;"><td>TOTAL REVENUE</td><td style="text-align:right;">₹14,20,000</td><td style="text-align:right;">100%</td></tr></tbody></table><h2>Key Performance Indicators</h2><table><thead><tr><th>KPI</th><th>Value</th><th>Target</th><th>Status</th></tr></thead><tbody><tr><td>CASA Ratio</td><td>62.4%</td><td>55%</td><td><span class="pill pill-green">ABOVE TARGET</span></td></tr><tr><td>NPA Ratio</td><td>1.8%</td><td>&lt;2.5%</td><td><span class="pill pill-green">WITHIN LIMIT</span></td></tr><tr><td>Loan Disbursals</td><td>₹2.4Cr</td><td>₹2.0Cr</td><td><span class="pill pill-green">ABOVE TARGET</span></td></tr><tr><td>Customer Complaints</td><td>7</td><td>&lt;5</td><td><span class="pill pill-red">ABOVE LIMIT</span></td></tr></tbody></table>${reportFooter()}</body></html>`;
+  downloadReport('NexBank_Branch_PnL_' + month.replace(' ','_') + '.html', html);
+  toast('Branch P&L report downloaded', 'success');
+}
+
+function downloadAuditTrailPDF() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+  const timeStr = now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  const auditEntries = [
+    { time:'09:01:12', user:'EMP-001', action:'LOGIN', detail:'Session initiated — Anjali Kapoor', module:'Auth', level:'INFO' },
+    { time:'09:02:34', user:'EMP-001', action:'VIEW_CUSTOMERS', detail:'Retrieved customer records ('+customers.length+')', module:'CustStore', level:'INFO' },
+    { time:'09:12:08', user:'EMP-004', action:'TRANSFER', detail:'NB-10042024 → NB-10042025 · ₹50,000 · IMPS', module:'CustStore', level:'WARN' },
+    { time:'09:18:33', user:'EMP-001', action:'APPROVE', detail:'Approved loan APR-1 (Home Loan ₹5L)', module:'ApprovalQ', level:'INFO' },
+    { time:'09:45:19', user:'EMP-001', action:'FREEZE_ACCOUNT', detail:'Froze NB-10042027 — KYC incomplete', module:'CustStore', level:'WARN' },
+    { time:'10:15:30', user:'EMP-001', action:'PROCESS_PAYROLL', detail:'Batch payroll — all employees', module:'Payroll', level:'INFO' },
+    { time:'10:28:44', user:'SYS', action:'MUTEX_LOCK', detail:'Per-account mutex acquired: NB-10042024', module:'OS-Mutex', level:'DEBUG' },
+    { time:'10:28:45', user:'SYS', action:'SEMAPHORE', detail:'Transfer semaphore slot acquired (2/5)', module:'OS-Semaphore', level:'DEBUG' },
+    { time:'10:28:46', user:'SYS', action:'BANKERS_ALG', detail:'Safe state verified — transfer approved', module:'OS-Deadlock', level:'DEBUG' },
+    { time:timeStr, user:'EMP-001', action:'GENERATE_REPORT', detail:'Audit trail generated', module:'Reports', level:'INFO' },
+  ];
+  const auditRows = auditEntries.map(e => {
+    const lvl = e.level==='WARN'?'pill-amber':e.level==='DEBUG'?'pill-blue':'pill-green';
+    return `<tr><td style="font-family:monospace;">${e.time}</td><td><span class="badge">${e.user}</span></td><td style="font-weight:600;">${e.action}</td><td>${e.detail}</td><td style="color:#666;">${e.module}</td><td><span class="pill ${lvl}">${e.level}</span></td></tr>`;
+  }).join('');
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Audit Trail — ${dateStr}</title><style>${pdfStyles()}</style></head><body>${reportHeader('AUDIT TRAIL REPORT', dateStr)}<h1>Audit Trail — ${dateStr}</h1><p>All employee actions and system events. Logged via <strong>IPC Pipe</strong> (OS Concept).</p><div class="summary-grid"><div class="summary-box"><div class="label">Total Events</div><div class="value">${auditEntries.length}</div></div><div class="summary-box"><div class="label">Info</div><div class="value" style="color:#16a34a;">${auditEntries.filter(e=>e.level==='INFO').length}</div></div><div class="summary-box"><div class="label">Warnings</div><div class="value" style="color:#d97706;">${auditEntries.filter(e=>e.level==='WARN').length}</div></div><div class="summary-box"><div class="label">Debug / OS</div><div class="value" style="color:#2563eb;">${auditEntries.filter(e=>e.level==='DEBUG').length}</div></div></div><h2>Event Log</h2><table><thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Details</th><th>Module</th><th>Level</th></tr></thead><tbody>${auditRows}</tbody></table><h2>OS Concepts Demonstrated</h2><table><thead><tr><th>Concept</th><th>Implementation</th><th>Usage</th></tr></thead><tbody><tr><td><strong>Thread per Client</strong></td><td>pthread_create for each TCP connection</td><td>Each API request in separate thread</td></tr><tr><td><strong>Mutex Locks</strong></td><td>Per-account & global map mutexes</td><td>MUTEX_LOCK / MUTEX_UNLOCK events</td></tr><tr><td><strong>Semaphores</strong></td><td>Counting semaphore (max 5 transfers)</td><td>SEMAPHORE slot acquisition</td></tr><tr><td><strong>Banker's Algorithm</strong></td><td>Safe-state check before transfers</td><td>BANKERS_ALG verification</td></tr><tr><td><strong>IPC Pipes</strong></td><td>Audit logger uses pipe() for async logging</td><td>All events logged via pipes</td></tr><tr><td><strong>Memory Pool</strong></td><td>Slab allocator for Employee/Customer</td><td>Object allocation without fragmentation</td></tr></tbody></table>${reportFooter()}</body></html>`;
+  downloadReport('NexBank_Audit_Trail_' + dateStr.replace(/ /g,'_') + '.html', html);
+  toast('Audit trail downloaded', 'success');
+}
+
+// ── BACKEND-WIRED ACTIONS ───────────────────────────────────────────────────
+// Helper: true only when we have a real backend session (not demo)
+function hasRealSession() {
+  return backendOnline && curSession && curSession.session_id && curSession.session_id !== 'DEMO';
+}
+
+async function approveItem(id, btn){
+  const card = document.getElementById('appr-'+id);
+  if (card) { card.style.opacity='0.5'; card.style.pointerEvents='none'; }
+  // Best-effort backend call — only when we have a verified session
+  if (hasRealSession()) {
+    await callApi('approve', { req_id: id });
+  }
+  // Always process locally regardless of backend result
+  recordApprovalHistory(id, 'APPROVED');
+  toast('✓ Request ' + id + ' approved', 'success');
+  approvals = approvals.filter(a => a.id !== id);
+  approvedCount++;
+  renderAll();
+}
+
+async function rejectItem(id, btn){
+  const card = document.getElementById('appr-'+id);
+  if (card) { card.style.opacity='0.5'; card.style.pointerEvents='none'; }
+  // Best-effort backend call — only when we have a verified session
+  if (hasRealSession()) {
+    await callApi('reject', { req_id: id });
+  }
+  // Always process locally regardless of backend result
+  recordApprovalHistory(id, 'REJECTED');
+  toast('✗ Request ' + id + ' rejected', 'warn');
+  approvals = approvals.filter(a => a.id !== id);
+  rejectedCount++;
+  renderAll();
+}
+
+async function toggleFreeze(accNo, currentStatus, btn) {
+  const action = currentStatus === 'active' ? 'freeze_account' : 'unfreeze_account';
+  const label = currentStatus === 'active' ? 'frozen' : 'unfrozen';
+  btn.disabled = true;
+  if (backendOnline) {
+    const result = await callApi(action, { acc_no: accNo, emp_id: curSession.emp_id });
+    if (!result) { toast('⚠ Failed to update account', 'error'); btn.disabled=false; return; }
+  }
+  const cust = customers.find(c => c.acc === accNo);
+  if (cust) cust.status = currentStatus === 'active' ? 'frozen' : 'active';
+  toast(`✓ Account ${accNo} ${label}`, 'success');
+  renderAll();
+}
+
+async function processAllPayroll() {
+  if (backendOnline) { await callApi('process_payroll', { emp_id: 'ALL', by_emp: curSession.emp_id }); }
+  payroll.forEach(p => p.status = 'paid');
+  toast('✓ All payroll processed', 'success');
+  renderAll();
+}
+
+// ── APPROVAL DETAIL MODAL ────────────────────────────────────────────────────
+function showApprovalDetail(id) {
+  const a = approvals.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('amd-id').textContent = a.id;
+  document.getElementById('amd-title').textContent = a.title;
+  document.getElementById('amd-detail').textContent = a.detail || '—';
+  document.getElementById('amd-type').textContent = a.type || '—';
+  const priorityMap = { 1: '🔴 High (P1)', 2: '🟡 Medium (P2)', 3: '🟢 Low (P3)' };
+  document.getElementById('amd-priority').textContent = priorityMap[a.priority] || 'P' + a.priority;
+  document.getElementById('amd-role').textContent = a.required_role || (a.priority === 1 ? 'Branch Manager' : a.priority === 2 ? 'Asst. Manager' : 'Teller');
+  document.getElementById('amd-reqby').textContent = a.requested_by || 'System / Auto-generated';
+  // Wire the action buttons inside modal
+  document.getElementById('amd-approve-btn').onclick = () => { hideModal('apprDetail'); approveItem(id, null); };
+  document.getElementById('amd-reject-btn').onclick  = () => { hideModal('apprDetail'); rejectItem(id, null); };
+  showModal('apprDetail');
+}
+
+function recordApprovalHistory(id, action) {
+  const a = approvals.find(x => x.id === id);
+  if (!a) return;
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false });
+  approvalHistory.unshift({ id: a.id, title: a.title, type: a.type, action, time: timeStr });
+  // Update history table
+  const tbody = document.getElementById('appr-history-tbody');
+  const card  = document.getElementById('appr-history-card');
+  if (!tbody || !card) return;
+  card.style.display = 'block';
+  tbody.innerHTML = approvalHistory.map(h => {
+    const col = h.action === 'APPROVED' ? 'var(--green)' : 'var(--red)';
+    const icon = h.action === 'APPROVED' ? '✓' : '✗';
+    return `<tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 12px;font-family:monospace;color:var(--blue);font-size:0.78rem;">${h.id}</td>
+      <td style="padding:8px 12px;font-size:0.82rem;">${h.title}</td>
+      <td style="padding:8px 12px;"><span class="pill b" style="font-size:0.7rem;">${h.type}</span></td>
+      <td style="padding:8px 12px;"><span style="color:${col};font-weight:700;font-size:0.82rem;">${icon} ${h.action}</span></td>
+      <td style="padding:8px 12px;color:var(--text-muted);font-size:0.78rem;font-family:monospace;">${h.time}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── MODAL ACTIONS ───────────────────────────────────────────────────────────
+function showModal(id) { document.getElementById('modal-'+id).classList.add('show'); }
+function hideModal(id) { document.getElementById('modal-'+id).classList.remove('show'); }
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('show'); });
+});
+
+function createNewAccount() {
+  const name = document.getElementById('na-name').value.trim();
+  const mobile = document.getElementById('na-mobile').value.trim();
+  const type = document.getElementById('na-type').value;
+  const deposit = parseFloat(document.getElementById('na-deposit').value) || 0;
+  if (!name) { toast('⚠ Name is required', 'error'); return; }
+  if (!mobile || mobile.length < 10) { toast('⚠ Valid mobile required', 'error'); return; }
+  if (deposit < 1000) { toast('⚠ Minimum deposit is ₹1,000', 'error'); return; }
+  const accNo = 'NB-' + (10042024 + customers.length + 7).toString();
+  customers.push({ acc: accNo, name, type, bal: deposit, kyc:'pending', status:'active', mobile });
+  hideModal('newAccount');
+  toast(`✓ Account ${accNo} created for ${name}`, 'success');
+  document.getElementById('na-name').value = '';
+  document.getElementById('na-mobile').value = '';
+  document.getElementById('na-deposit').value = '';
+  renderAll();
+}
+
+function addNewEmployee() {
+  const name = document.getElementById('ne-name').value.trim();
+  const role = document.getElementById('ne-role').value;
+  const dept = document.getElementById('ne-dept').value.trim() || 'General';
+  const salary = parseFloat(document.getElementById('ne-salary').value) || 0;
+  if (!name) { toast('⚠ Name is required', 'error'); return; }
+  if (salary < 15000) { toast('⚠ Minimum salary is ₹15,000', 'error'); return; }
+  const id = 'EMP-' + String(employees.length + 1).padStart(3,'0');
+  const today = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  employees.push({ id, name, role, dept, joined: today, status:'active' });
+  const hra = salary * 0.40;
+  const ded = Math.round(salary * 0.22);
+  const net = salary + hra - ded;
+  payroll.push({ id, name, role, basic: salary, hra, ded, net, status:'pending' });
+  hideModal('newEmployee');
+  toast(`✓ Employee ${name} added as ${role}`, 'success');
+  document.getElementById('ne-name').value = '';
+  document.getElementById('ne-dept').value = '';
+  document.getElementById('ne-salary').value = '';
+  renderAll();
+}
+
+async function doTransfer() {
+  const from = document.getElementById('nt-from').value.trim();
+  const to = document.getElementById('nt-to').value.trim();
+  const amount = parseFloat(document.getElementById('nt-amount').value) || 0;
+  const mode = document.getElementById('nt-mode').value;
+  if (!from || !to) { toast('⚠ Both accounts required', 'error'); return; }
+  if (amount <= 0) { toast('⚠ Amount must be positive', 'error'); return; }
+  if (backendOnline) {
+    const result = await callApi('transfer', { from, to, amount, mode, emp_id: curSession.emp_id });
+    if (result && result.status === 'success') { toast(`✓ Transfer ${result.txn_id} successful`, 'success'); }
+    else { toast('⚠ Transfer failed — check account details', 'error'); }
+  }
+  const txnId = 'TXN' + String(txns.length + 1).padStart(7, '0');
+  const now = new Date();
+  txns.unshift({ id: txnId, from, to, amt: amount, mode, time: now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false}), status:'success' });
+  const srcAcc = customers.find(c => c.acc === from);
+  const dstAcc = customers.find(c => c.acc === to);
+  if (srcAcc) srcAcc.bal -= amount;
+  if (dstAcc) dstAcc.bal += amount;
+  hideModal('newTransfer');
+  toast(`✓ ${mode} Transfer ${txnId}: ${fmt(amount)}`, 'success');
+  document.getElementById('nt-from').value = '';
+  document.getElementById('nt-to').value = '';
+  document.getElementById('nt-amount').value = '';
+  renderAll();
+}
+
+// ── UI HELPERS ───────────────────────────────────────────────────────────────
+function toggleMenu() {
+  document.querySelector('.sb').classList.toggle('show');
+  document.querySelector('.backdrop').classList.toggle('show');
+}
+
+function nav(id, el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.sb-i').forEach(i=>i.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  if(el) el.classList.add('on');
+  document.getElementById('tbtitle').textContent = titles[id]||id;
+  if(window.innerWidth <= 768 && document.querySelector('.sb').classList.contains('show')) {
+    toggleMenu();
+  }
+}
+
+function submitAttendance() {
+  const empSelect = document.getElementById('att-emp');
+  const statSelect = document.getElementById('att-status');
+  const inTime = document.getElementById('att-in');
+  const outTime = document.getElementById('att-out');
+  const remarks = document.getElementById('att-remarks');
+  if(!empSelect || !statSelect) return;
+  const selectedText = empSelect.options[empSelect.selectedIndex].text;
+  const name = selectedText.split(' (')[0];
+  const empId = empSelect.value;
+  const statVal = statSelect.value.toLowerCase();
+  const emp = employees.find(e => e.id === empId);
+  if (attendance.some(a => a.name === name)) {
+    toast('⚠ Attendance already marked for ' + name, 'error');
+    return;
+  }
+  attendance.push({
+    name: name,
+    role: emp ? emp.role : 'Staff',
+    in: (statVal === 'absent' || statVal === 'on leave') ? '—' : (inTime.value || '09:00'),
+    status: statVal === 'on leave' ? 'leave' : statVal === 'half day' ? 'half_day' : statVal
+  });
+  if (backendOnline) {
+    callApi('mark_attendance', {
+      emp_id: empId,
+      date: new Date().toISOString().split('T')[0],
+      in_time: inTime.value || '09:00',
+      out_time: outTime.value || '18:00',
+      by_emp: curSession.emp_id
+    });
+  }
+  toast(`✓ Attendance marked for ${name}`, 'success');
+  renderAll();
+  if (remarks) remarks.value = '';
+}
+
+function toast(msg, type = 'info'){
+  const el = document.getElementById('toastEl');
+  const icon = document.querySelector('.toast-icon');
+  const msgEl = document.getElementById('toastMsg');
+  const icons = { success:'✓', error:'✗', warn:'⚠', info:'ℹ' };
+  const colors = { success:'var(--green)', error:'var(--red)', warn:'var(--amber)', info:'var(--blue)' };
+  icon.textContent = icons[type] || 'ℹ';
+  icon.style.color = colors[type] || 'var(--blue)';
+  msgEl.textContent = msg.replace(/^[✓✗⚠⚡ℹ📊📈🔍📄📥📋👤●]+\s*/,'');
+  el.classList.add('show');
+  clearTimeout(el._timeout);
+  el._timeout = setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+async function initApp() {
+  const d = new Date();
+  document.getElementById('dateLabel').textContent = 
+    d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', weekday: 'short' });
+  const [c, e, a, p, appr] = await Promise.all([
+    callApi('get_customers'),
+    callApi('get_employees'),
+    callApi('get_attendance', { date: d.toISOString().split('T')[0] }),
+    callApi('get_payroll'),
+    callApi('get_approvals')
+  ]);
+  transformData(c, e, a, p, appr);
+  if (!backendOnline) { loadFallbackData(); }
+  const emp = employees.find(x => x.id === curSession.emp_id);
+  if (emp) {
+    document.getElementById('sbName').textContent = emp.name;
+    document.getElementById('sbRole').textContent = emp.role || 'Employee';
+    document.getElementById('sbAvatar').textContent = emp.name.split(' ').map(n=>n[0]).join('');
+  }
+  renderAll();
+}
+
+function init() {
+  const saved = localStorage.getItem('nexSession');
+  if (saved) {
+    curSession = JSON.parse(saved);
+    document.getElementById('loginOverlay').style.display = 'none';
+    initApp();
+  }
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Compiled Object files
+*.o
+*.obj
+
+# Executables
+*.exe
+*.out
+*.app
+nexbank_emp
+
+# Build directories
+build/
+bin/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Cache and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
